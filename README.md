@@ -134,6 +134,14 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 
 ---
 
+### ✍️ 8. Writing & Anti-AI Prose (`skills/writing/`)
+
+| Skill | Focus & Core Value | Key Highlights | Links |
+|---|---|---|---|
+| [**Humanizer**](./skills/writing/humanizer/) | **Remove AI Writing Patterns** | Rewrites AI-sounding prose into natural human writing without altering facts, stripping 26 common AI tells (based on Wikipedia's Signs of AI writing). | [Guide](./skills/writing/humanizer/README.md) · [Source ↗](https://github.com/blader/humanizer) |
+
+---
+
 ## 🌐 Inspiration Vaults (`resources/`)
 
 - [**MotionSites Showcase**](./resources/design-inspiration/motion-sites/): Curated gallery of award-winning, motion-driven websites with 40+ prompt blueprints and 50+ hosted cinematic video backgrounds.
@@ -154,7 +162,8 @@ agent-arsenal/
 │   ├── gateways/           # OmniRoute & FreeLLMAPI multi-model routers
 │   ├── memory/             # Mem0 continuous memory layer
 │   ├── automation/         # CleanYourTV device debloater
-│   └── academic/           # Academic Research Skills suite & CS Master's/PhD Agent
+│   ├── academic/           # Academic Research Skills suite & CS Master's/PhD Agent
+│   └── writing/            # Humanizer (remove AI writing tells)
 └── resources/              # Design inspiration vaults and video assets
 ```
 

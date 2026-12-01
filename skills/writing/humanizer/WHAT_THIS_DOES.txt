@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Rewrites AI-sounding prose so it reads like a real person wrote it, without changing what it says. Based on Wikipedia's "Signs of AI writing" guide, it strips 26 common AI tells (not-X-but-Y contrasts, one-line closers, staged openers, forced triads, em-dash overuse, inflated claims, and stock AI vocabulary).
+
+REAL EXAMPLE:
+You say: "Humanize this blog draft and remove any AI writing tells."
+The agent marks the AI tells, drafts a direct rewrite preserving every fact, checks that no claims were dropped, and outputs clean, natural prose.
