@@ -71,6 +71,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**gstack**](./skills/coding/gstack/) | **Startup Engineering & Ship Ethos** | Opinionated YC-style engineering workflow covering plan reviews, paranoid code analysis, QA, and shipping discipline. | [Guide](./skills/coding/gstack/README.md) · [Source ↗](https://github.com/garrytan/gstack) |
 | [**Find Skills**](./skills/coding/find-skills/) | **Open Ecosystem Skill Discovery** | Searches and installs community agent skills on demand via `npx skills find` / `npx skills add`. | [Guide](./skills/coding/find-skills/SKILL.md) · [Source ↗](https://github.com/vercel-labs/skills) |
 | [**Paperclip**](./skills/coding/paperclip/) | **AI Agent Virtual Company Control Plane** | Self-hosted Node.js/React platform to orchestrate teams of AI agents with org charts, issue queues, and API cost tracking. | [Guide](./skills/coding/paperclip/README.md) · [Source ↗](https://github.com/paperclipai/paperclip) |
+| [**Arena Skill**](./skills/coding/arena-skill/) | **Parallel Multi-Strategy Solver** | Spawns competing sub-agent strategies on hard tasks, pits outputs in a bracket, and picks the strongest solution. | [Guide](./skills/coding/arena-skill/README.md) · [Source ↗](https://github.com/Jakeschincariol/arena-skill) |
 
 ---
 
@@ -143,6 +144,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Academic Research Skills**](./skills/academic/academic-research-skills/) | **Full Academic & Paper Lifecycle** | 5-skill suite for deep research, literature reviews, thesis drafting, and multi-perspective peer review simulation. | [Guide](./skills/academic/academic-research-skills/README.md) · [Source ↗](https://github.com/Imbad0202/academic-research-skills) |
 | [**Academic Research Agent**](./skills/academic/academic-research-agent/) | **CS Master's & PhD Technical Research** | Formal problem definition, Research Reality Gates, novelty validation, and experiment planning for engineering degrees. | [Guide](./skills/academic/academic-research-agent/README.md) · [Source ↗](https://github.com/ngtiendong/Academic-Research-Agent-Skill) |
 | [**Last 30 Days**](./skills/academic/last30days/) | **Recent Web & Social Trend Synthesis** | Aggregates and ranks discussions from the last 30 days across Reddit, X, Hacker News, YouTube, and GitHub. | [Guide](./skills/academic/last30days/SKILL.md) · [Source ↗](https://github.com/mvanhorn/last30days-skill) |
+| [**Book to Skill**](./skills/academic/book-to-skill/) | **Books & PDFs → Modular Agent Skills** | Converts textbooks, PDFs, and docs into on-demand markdown skills (chapter index, glossary, techniques, decision rules). | [Guide](./skills/academic/book-to-skill/README.md) · [Source ↗](https://github.com/virgiliojr94/book-to-skill) |
 
 ---
 

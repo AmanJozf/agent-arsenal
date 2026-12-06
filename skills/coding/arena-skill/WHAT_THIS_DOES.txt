@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Runs parallel sub-agents with different strategies on the same hard task (Jakeschincariol/arena-skill), pits their outputs in a bracket, and picks the strongest answer.
+
+REAL EXAMPLE:
+You say: "Use arena to solve this tricky race condition with multiple approaches and pick the best fix."
+The agent spawns competing strategies in parallel, evaluates them head-to-head, and returns the winning solution.

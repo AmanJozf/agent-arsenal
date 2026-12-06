@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Converts books, textbooks, and PDFs (virgiliojr94/book-to-skill) into structured, on-demand Agent Skills (chapter index, core mental models, glossary, techniques, and decision rules).
+
+REAL EXAMPLE:
+You say: "Use book-to-skill to turn this distributed systems PDF into a reference skill for my thesis."
+The agent extracts modular markdown files loaded on-demand so it can cite and apply concepts accurately without blowing up context.
