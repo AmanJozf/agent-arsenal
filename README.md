@@ -66,6 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Vercel Suite**](./skills/coding/vercel-suite/) | **React 19 & Next.js Best Practices** | Production rules for Server Components, Suspense streaming, view transitions, and composition patterns. | [Guide](./skills/coding/vercel-suite/README.md) · [Source ↗](https://github.com/vercel-labs/agent-skills) |
 | [**Agent Skills**](./skills/coding/agent-skills/) | **Production-Grade Engineering Skills** | 25 battle-tested senior engineering skills by Addy Osmani: TDD, spec design, code review, debugging, and security. | [Guide](./skills/coding/agent-skills/README.md) · [Source ↗](https://github.com/addyosmani/agent-skills) |
 | [**Craft Anything**](./skills/coding/craft-anything/) | **Clean-Room Inspection & Rebuild Engine** | Pure-Rust reverse-engineering engine with 320 CLI/MCP tools to study websites, apps, games, and binaries, then rebuild with parity checks. | [Guide](./skills/coding/craft-anything/README.md) · [Source ↗](https://github.com/storytold/craft-anything) |
+| [**Graphify**](./skills/coding/graphify/) | **AST Knowledge Graph for Codebases** | Turns code, docs, SQL schemas, configs, and PDFs into a deterministic local knowledge graph (`tree-sitter`) for caller tracing & PR blast radius. | [Guide](./skills/coding/graphify/README.md) · [Source ↗](https://github.com/Graphify-Labs/graphify) |
 
 ---
 
@@ -156,7 +157,7 @@ agent-arsenal/
 ├── README.md               # Main catalog & quick-start matrix
 ├── LICENSE                 # Open-source MIT License
 ├── skills/
-│   ├── coding/             # Ponytail, Caveman, Vercel Suite, Addy Osmani skills, Craft Anything
+│   ├── coding/             # Ponytail, Caveman, Vercel Suite, Addy Osmani skills, Craft Anything, Graphify
 │   ├── design/             # Taste-Skill, UI/UX Pro Max, Brand Tokens, Framer Motion
 │   ├── browser-automation/ # Playwright CLI/MCP, Apify Scrapers
 │   ├── video-media/        # HyperFrames, Watch, Brag Video Generator, VoiceStudio

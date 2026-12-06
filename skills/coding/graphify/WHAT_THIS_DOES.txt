@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Converts any codebase—along with its docs, SQL schemas, configs, and PDFs—into a queryable local knowledge graph using deterministic AST parsing (tree-sitter) with no vector store. Helps agents trace callers, data flow, and PR blast radius without burning tokens grepping large repos.
+
+REAL EXAMPLE:
+You say: "Use graphify to map this codebase and show the blast radius before I refactor auth."
+The agent builds or queries the local knowledge graph, traces every caller and dependency with explained edges, and plans safe edits.
