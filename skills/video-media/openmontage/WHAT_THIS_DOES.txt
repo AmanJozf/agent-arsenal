@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Open-source agentic video production studio (OpenMontageInc/OpenMontage) with multi-agent pipelines for research, scripting, scene planning, assets, editing, and rendering.
+
+REAL EXAMPLE:
+You say: "Set up OpenMontage to build a multi-scene explainer video from this script."
+The agent clones or connects OpenMontage's pipeline stages (research -> script -> scene plan -> edit -> compose) to render the final video.

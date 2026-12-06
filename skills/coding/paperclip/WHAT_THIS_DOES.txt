@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Open-source, self-hosted control plane (paperclipai/paperclip) for orchestrating teams of AI agents as a virtual company with org charts, issue queues, and API cost tracking.
+
+REAL EXAMPLE:
+You say: "Set up Paperclip locally so I can assign issues and track costs across my coding agents."
+The agent guides you through cloning and starting the Paperclip dashboard and connecting your agent backends.

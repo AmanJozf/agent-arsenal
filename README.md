@@ -70,6 +70,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Superpowers**](./skills/coding/superpowers/) | **15-Skill Structured Dev Workflow** | Enforces brainstorming, implementation planning, subagent-driven dev, TDD, systematic debugging, and verification-before-completion. | [Guide](./skills/coding/superpowers/README.md) · [Source ↗](https://github.com/obra/superpowers) |
 | [**gstack**](./skills/coding/gstack/) | **Startup Engineering & Ship Ethos** | Opinionated YC-style engineering workflow covering plan reviews, paranoid code analysis, QA, and shipping discipline. | [Guide](./skills/coding/gstack/README.md) · [Source ↗](https://github.com/garrytan/gstack) |
 | [**Find Skills**](./skills/coding/find-skills/) | **Open Ecosystem Skill Discovery** | Searches and installs community agent skills on demand via `npx skills find` / `npx skills add`. | [Guide](./skills/coding/find-skills/SKILL.md) · [Source ↗](https://github.com/vercel-labs/skills) |
+| [**Paperclip**](./skills/coding/paperclip/) | **AI Agent Virtual Company Control Plane** | Self-hosted Node.js/React platform to orchestrate teams of AI agents with org charts, issue queues, and API cost tracking. | [Guide](./skills/coding/paperclip/README.md) · [Source ↗](https://github.com/paperclipai/paperclip) |
 
 ---
 
@@ -112,6 +113,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**VoiceStudio**](./skills/video-media/voicestudio/) | **Local-First Voice Studio & ElevenLabs Alternative** | Instant voice cloning, zero-cost TTS, multi-speaker audiobooks, video dubbing, Whisper STT, and built-in MCP server. | [Guide](./skills/video-media/voicestudio/README.md) · [Source ↗](https://github.com/debpalash/VoiceStudio) |
 | [**Watch**](./skills/video-media/watch/) | **Video Understanding for Agents** | Pulls timestamped frames and transcripts from YouTube, Loom, or local video to diagnose UI bugs. | [Guide](./skills/video-media/watch/README.md) · [Source ↗](https://github.com/bradautomates/claude-video) |
 | [**Brag**](./skills/video-media/brag/) | **Automated Launch Videos** | Inspects your codebase and UI to compose and render an animated product demo video automatically. | [Guide](./skills/video-media/brag/README.md) · [Source ↗](https://github.com/latent-spaces/brag) |
+| [**OpenMontage**](./skills/video-media/openmontage/) | **Multi-Agent Video Production Studio** | Full agentic video pipeline (research, script, scene plan, assets, edit, compose) with Python, Node.js, and Remotion. | [Guide](./skills/video-media/openmontage/README.md) · [Source ↗](https://github.com/OpenMontageInc/OpenMontage) |
 
 ---
 
@@ -130,6 +132,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 |---|---|---|:---:|
 | [**Mem0**](./skills/memory/mem0/) | **Persistent Cross-Session Memory** | Remembers your personal coding preferences, habits, and stack requirements across all chats. | [Guide](./skills/memory/mem0/README.md) · [Source ↗](https://github.com/mem0ai/mem0) |
 | [**CleanYourTV**](./skills/automation/cleanyourtv/) | **Smart TV Debloater & Ad Cleaner** | Connects via Wi-Fi ADB to Android TV / Google TV to disable ads and manufacturer telemetry safely. | [Guide](./skills/automation/cleanyourtv/README.md) · [Source ↗](https://github.com/Gathin23/cleanyourtv) |
+| [**Handy**](./skills/automation/handy/) | **Offline Speech-to-Text Desktop App** | Free, local Whisper/Parakeet voice dictation into any active text field without cloud subscriptions. | [Guide](./skills/automation/handy/README.md) · [Source ↗](https://github.com/cjpais/Handy) |
 
 ---
 

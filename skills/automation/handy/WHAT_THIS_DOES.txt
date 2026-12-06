@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Free, open-source, offline speech-to-text desktop app (Tauri + Rust) using local Whisper/Parakeet models to dictate into any active text field without a cloud subscription.
+
+REAL EXAMPLE:
+You say: "Help me install Handy and configure a global push-to-talk shortcut on Windows."
+The agent guides you through grabbing the Windows release from cjpais/Handy and picking a fast local transcription model.
