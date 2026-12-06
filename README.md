@@ -11,7 +11,7 @@ A battle-tested personal catalog of high-impact AI coding skills, agent prompt r
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/AmanJozf/agent-arsenal/pulls)
 [![Compatible With](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Codex-purple)](README.md)
-[![Skills Count](https://img.shields.io/badge/Curated%20Skills-200+-orange.svg)](skills/)
+[![Skills Count](https://img.shields.io/badge/Curated%20Skills-260+-orange.svg)](skills/)
 
 <br/>
 
@@ -72,6 +72,10 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Find Skills**](./skills/coding/find-skills/) | **Open Ecosystem Skill Discovery** | Searches and installs community agent skills on demand via `npx skills find` / `npx skills add`. | [Guide](./skills/coding/find-skills/SKILL.md) · [Source ↗](https://github.com/vercel-labs/skills) |
 | [**Paperclip**](./skills/coding/paperclip/) | **AI Agent Virtual Company Control Plane** | Self-hosted Node.js/React platform to orchestrate teams of AI agents with org charts, issue queues, and API cost tracking. | [Guide](./skills/coding/paperclip/README.md) · [Source ↗](https://github.com/paperclipai/paperclip) |
 | [**Arena Skill**](./skills/coding/arena-skill/) | **Parallel Multi-Strategy Solver** | Spawns competing sub-agent strategies on hard tasks, pits outputs in a bracket, and picks the strongest solution. | [Guide](./skills/coding/arena-skill/README.md) · [Source ↗](https://github.com/Jakeschincariol/arena-skill) |
+| [**Karpathy Skills**](./skills/coding/karpathy-skills/) | **Anti-Overengineering LLM Guidelines** | Stops silent assumptions, scope creep, dead code, and unrequested abstractions. | [Guide](./skills/coding/karpathy-skills/README.md) · [Source ↗](https://github.com/multica-ai/andrej-karpathy-skills) |
+| [**GSD**](./skills/coding/gsd/) | **Spec-Driven Phase Execution** | Prevents context rot by breaking large builds into isolated milestones, plans, and verified phases. | [Guide](./skills/coding/gsd/README.md) · [Source ↗](https://github.com/gsd-build/get-shit-done) |
+| [**Anthropic Skills**](./skills/coding/anthropic-skills/) | **19 Official Reference Skills** | Official Anthropic skills for PDF, DOCX, PPTX, XLSX, MCP server building, frontend design, and webapp testing. | [Guide](./skills/coding/anthropic-skills/README.md) · [Source ↗](https://github.com/anthropics/skills) |
+| [**Matt Pocock Skills**](./skills/coding/matt-pocock-skills/) | **Daily TypeScript & Engineering Skills** | Practical TypeScript, planning, and engineering workflow skills. | [Guide](./skills/coding/matt-pocock-skills/README.md) · [Source ↗](https://github.com/mattpocock/skills) |
 
 ---
 
@@ -92,6 +96,8 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Image-to-Code**](./skills/design/image-to-code-skill/) | **Spacious Hero & Viewport Layouts** | Enforces clean viewport hierarchy, avoiding cluttered card-in-card nesting. | [Guide](./skills/design/image-to-code-skill/README.md) · [Source ↗](https://github.com/Leonxlnx/taste-skill) |
 | [**Impeccable**](./skills/design/impeccable/) | **Design Critique & Anti-Slop Quality** | Structured UI critique, audit, polish, and `DESIGN.md` enforcement to eliminate generic AI aesthetics. | [Guide](./skills/design/impeccable/README.md) · [Source ↗](https://github.com/pbakaus/impeccable) |
 | [**Emil Design Eng**](./skills/design/emil-design-eng/) | **21 UI Craft & Animation Skills** | Emil Kowalski's animation curves, spring physics, layout-shift fixes, gestures, and UI/performance cheatsheets. | [Guide](./skills/design/emil-design-eng/README.md) · [Source ↗](https://github.com/emilkowalski/skills) |
+| [**PPT Master**](./skills/design/ppt-master/) | **Editable PowerPoint Deck Generator** | Generates real `.pptx` slide decks with structured layouts and speaker notes directly from documents. | [Guide](./skills/design/ppt-master/README.md) · [Source ↗](https://github.com/hugohe3/ppt-master) |
+| [**Diagram Design**](./skills/design/diagram-design/) | **Magazine-Style Architecture Diagrams** | Turns codebases and system specs into crisp, readable technical and architecture diagrams. | [Guide](./skills/design/diagram-design/README.md) · [Source ↗](https://github.com/cathrynlavery/diagram-design) |
 
 ---
 
@@ -103,6 +109,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Playwright MCP**](./skills/browser-automation/playwright-mcp/) | **Direct Browser Control Protocol** | Click elements, fill forms, navigate pages, and capture screenshots directly via MCP server. | [Guide](./skills/browser-automation/playwright-mcp/README.md) · [Source ↗](https://github.com/microsoft/playwright-mcp) |
 | [**Apify MCP**](./skills/browser-automation/apify/) | **Web Scraping & Cloud Actors** | Extract clean data from any site, search Google in real-time, and run 1,500+ pre-built cloud scrapers safely. | [Guide](./skills/browser-automation/apify/README.md) · [Source ↗](https://github.com/apify/apify-mcp-server) |
 | [**Firecrawl**](./skills/browser-automation/firecrawl/) | **Clean URL-to-Markdown Extraction** | 5 skills for scraping, crawling, searching, and interacting with sites to extract clean LLM-ready markdown. | [Guide](./skills/browser-automation/firecrawl/README.md) · [Source ↗](https://github.com/mendableai/firecrawl) |
+| [**Agent Reach**](./skills/browser-automation/agent-reach/) | **Zero-Fee Web & Social Reader** | Cleanly reads Reddit, X/Twitter, YouTube transcripts, GitHub, and web pages without API fees. | [Guide](./skills/browser-automation/agent-reach/README.md) · [Source ↗](https://github.com/Panniantong/Agent-Reach) |
 
 ---
 
@@ -134,6 +141,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Mem0**](./skills/memory/mem0/) | **Persistent Cross-Session Memory** | Remembers your personal coding preferences, habits, and stack requirements across all chats. | [Guide](./skills/memory/mem0/README.md) · [Source ↗](https://github.com/mem0ai/mem0) |
 | [**CleanYourTV**](./skills/automation/cleanyourtv/) | **Smart TV Debloater & Ad Cleaner** | Connects via Wi-Fi ADB to Android TV / Google TV to disable ads and manufacturer telemetry safely. | [Guide](./skills/automation/cleanyourtv/README.md) · [Source ↗](https://github.com/Gathin23/cleanyourtv) |
 | [**Handy**](./skills/automation/handy/) | **Offline Speech-to-Text Desktop App** | Free, local Whisper/Parakeet voice dictation into any active text field without cloud subscriptions. | [Guide](./skills/automation/handy/README.md) · [Source ↗](https://github.com/cjpais/Handy) |
+| [**Career Ops**](./skills/automation/career-ops/) | **AI Job Search & CV Tailoring** | Evaluates job descriptions, checks ATS fit, and tailors CVs and interview prep. | [Guide](./skills/automation/career-ops/README.md) · [Source ↗](https://github.com/career-ops-hq/career-ops) |
 
 ---
 

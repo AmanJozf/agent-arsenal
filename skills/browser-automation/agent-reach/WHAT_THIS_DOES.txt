@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Zero-API-fee social & web reader (Panniantong/Agent-Reach) for extracting clean content from Reddit, X/Twitter, YouTube, GitHub, and web pages.
+
+REAL EXAMPLE:
+You say: "Use agent-reach to pull the transcript and discussion from this YouTube video and Reddit thread."
+The agent fetches clean structured text for synthesis without heavy scraping setup.

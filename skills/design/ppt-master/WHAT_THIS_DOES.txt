@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Generates real, editable PowerPoint (.pptx) decks directly from documents and structured outlines (hugohe3/ppt-master).
+
+REAL EXAMPLE:
+You say: "Use ppt-master to turn my thesis summary into a clean 10-slide PowerPoint presentation."
+The agent structures slide layouts, speaker notes, and visual hierarchy into a ready-to-present deck.

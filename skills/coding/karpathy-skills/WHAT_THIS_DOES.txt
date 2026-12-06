@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Andrej Karpathy's LLM coding guidelines (multica-ai/andrej-karpathy-skills) that stop common AI coding bad habits: silent assumptions, over-engineering, unrequested edits, and dead code.
+
+REAL EXAMPLE:
+You say: "Apply karpathy-guidelines while refactoring this module."
+The agent states assumptions explicitly, touches only what's requested, and avoids speculative abstractions.

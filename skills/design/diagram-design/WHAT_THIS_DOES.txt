@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Creates clean, magazine-style system architecture and technical diagrams from codebases or specs (cathrynlavery/diagram-design).
+
+REAL EXAMPLE:
+You say: "Use diagram-design to map our backend architecture into a crisp technical diagram."
+The agent generates clean, well-structured architectural visuals with clear hierarchy and labels.

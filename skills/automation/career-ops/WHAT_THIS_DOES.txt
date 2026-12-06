@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+AI-powered job search, JD scoring, ATS checking, and CV/cover-letter tailoring workflow (career-ops-hq/career-ops).
+
+REAL EXAMPLE:
+You say: "Use career-ops to evaluate this working-student JD against my CV and tailor my bullet points."
+The agent scores skill fit, flags gaps, and drafts ATS-friendly tailored CV updates.

@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Official Anthropic reference skills (anthropics/skills): 19 production skills covering PDF, DOCX, PPTX, XLSX, MCP server building, frontend design, webapp testing, and skill creation.
+
+REAL EXAMPLE:
+You say: "Use the anthropic mcp-builder / pdf skill to build an MCP server or parse this PDF cleanly."
+The agent follows Anthropic's official reference patterns and helper scripts.

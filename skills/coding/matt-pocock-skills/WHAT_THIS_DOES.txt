@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Matt Pocock's practical daily engineering, TypeScript, and productivity skills (mattpocock/skills).
+
+REAL EXAMPLE:
+You say: "Use matt-pocock-skills to design clean TypeScript types and break down this feature."
+The agent applies practical TS/engineering patterns focused on clarity and maintainability.

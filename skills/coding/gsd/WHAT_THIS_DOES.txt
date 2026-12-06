@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Get Shit Done (gsd-build/get-shit-done): spec-driven, phase-by-phase planning and execution system that prevents context rot on large multi-step builds.
+
+REAL EXAMPLE:
+You say: "Plan and execute this multi-phase feature using GSD."
+The agent structures requirements into isolated milestone phases with explicit verification gates.
