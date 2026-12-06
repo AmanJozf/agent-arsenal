@@ -1,4 +1,4 @@
-﻿# Windows version of disable.sh: disable every package listed in a debloat file on the TV
+# Windows version of disable.sh: disable every package listed in a debloat file on the TV
 # (one package per line, # comments allowed). Packages are disabled for user 0, never uninstalled.
 # Undo with tools\restore.ps1 <same file>.
 #
@@ -62,7 +62,7 @@ if (-not $pkgs -or $pkgs.Count -eq 0) {
 # (com.cltv.mal, com.mediatek.tis / tv.service / tv.agent) is guarded too (#1578, a Haier boot loop).
 # Protect the exact SDK sandbox package (#2557); the reported boot-failure cause is unconfirmed.
 # And com.android.location.fused: a TCL 43S5400A (V325) boot-looped into recovery with only it off (#2803).
-$coreRe = '^(android|android\.ext\.(services|shared)|com\.android\.sdksandbox|com\.android\.location\.fused|com\.android\.systemui|com\.android\.shell|com\.android\.phone|com\.android\.settings|com\.android\.tv\.settings|com\.(google\.)?android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata)|com\.google\.android\.overlay\.modules.*|com\.android\.providers\..*|com\.cltv\.mal|com\.mediatek\.(tis|tv\.service|tv\.agent))$'
+$coreRe = '^(android|android\.ext\.(services|shared)|com\.(google\.)?android\.sdksandbox|com\.android\.location\.fused|com\.android\.systemui|com\.android\.shell|com\.android\.phone|com\.android\.settings|com\.android\.tv\.settings|com\.(google\.)?android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata)|com\.google\.android\.overlay\.modules.*|com\.android\.providers\..*|com\.cltv\.mal|com\.mediatek\.(tis|tv\.service|tv\.agent))$'
 $coreOk = '^com\.android\.providers\.(calendar|contacts|userdictionary|blockednumber)$'
 $core = @($pkgs | Where-Object { $_ -cmatch $coreRe -and $_ -cnotmatch $coreOk })
 if ($core.Count -gt 0) {
@@ -338,4 +338,3 @@ if ($batchExit -ne 0) { throw "tv.py --batch failed (exit code $batchExit): the 
 # Last, so the warnings above are printed either way: a listed package the TV left enabled fails the
 # run, as in disable.sh.
 if ($stillOn.Count -gt 0) { exit 1 }
-

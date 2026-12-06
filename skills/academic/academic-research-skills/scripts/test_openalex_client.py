@@ -2,6 +2,7 @@
 """Tests for OpenAlex client per deep-research/references/openalex_api_protocol.md."""
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 from unittest.mock import MagicMock, patch
@@ -396,6 +397,30 @@ def test_title_search_prefers_matching_year(monkeypatch):
 # ---------- v3.9.1: #129 response-read failure wrapping ----------
 
 
+@pytest.mark.parametrize(
+    "exc",
+    [
+        http.client.RemoteDisconnected("closed before status"),
+        http.client.BadStatusLine("garbled status"),
+        OSError("connection failed"),
+    ],
+    ids=["RemoteDisconnected", "BadStatusLine", "OSError"],
+)
+def test_urlopen_transport_failure_raises_unavailable(exc):
+    """urlopen itself raises before a response arrives. A drop before the
+    status line, a garbled status line, or a bare OSError must become
+    OpenAlexUnavailable, with the injected instance as the cause."""
+    from openalex_client import OpenAlexClient, OpenAlexUnavailable
+
+    with patch("urllib.request.urlopen", side_effect=exc) as urlopen:
+        client = OpenAlexClient()
+        with pytest.raises(OpenAlexUnavailable) as raised:
+            client.title_search("any title")
+
+    assert raised.value.__cause__ is exc
+    assert urlopen.call_count == 1
+
+
 def test_oserror_during_read_raises_unavailable(monkeypatch):
     """urlopen succeeds, but resp.read() raises OSError (socket drop / timeout
     mid-stream). Per v3.9.0 spec §3.7 degradation contract, this MUST be
@@ -549,3 +574,96 @@ def test_rejects_non_openalex_api_url_before_urlopen(monkeypatch):
             client.title_search("anything")
 
     assert urlopen.call_count == 0
+
+
+def _openalex_200(body: bytes) -> MagicMock:
+    resp = MagicMock()
+    resp.read.return_value = body
+    resp.__enter__ = MagicMock(return_value=resp)
+    resp.__exit__ = MagicMock(return_value=None)
+    return resp
+
+
+# ---------- #1184 items 3-4: 200 bodies the client cannot use ----------
+
+
+@pytest.mark.parametrize("body", [b"null", b"[]", b'"maintenance"'])
+def test_non_object_json_body_raises_unavailable(body):
+    from openalex_client import OpenAlexClient, OpenAlexUnavailable
+
+    with patch("urllib.request.urlopen", return_value=_openalex_200(body)):
+        client = OpenAlexClient()
+        with pytest.raises(OpenAlexUnavailable):
+            client.title_search("Attention Is All You Need")
+        with pytest.raises(OpenAlexUnavailable):
+            client.doi_lookup_with_title_check("10.1/x", "Attention Is All You Need")
+
+
+@pytest.mark.parametrize("payload", [{"error": "maintenance"}, {}, {"results": None}])
+def test_title_search_error_object_raises_unavailable(payload):
+    """A 200 error object has no results list; it is not an empty result."""
+    from openalex_client import OpenAlexClient, OpenAlexUnavailable
+
+    body = json.dumps(payload).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_openalex_200(body)):
+        with pytest.raises(OpenAlexUnavailable):
+            OpenAlexClient().title_search("Attention Is All You Need")
+
+
+def test_title_search_empty_results_and_404_stay_a_miss():
+    from openalex_client import OpenAlexClient
+
+    body = json.dumps({"meta": {"count": 0}, "results": []}).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_openalex_200(body)):
+        assert OpenAlexClient().title_search("Attention Is All You Need") is None
+    not_found = urllib.error.HTTPError("u", 404, "Not Found", {}, None)
+    with patch("urllib.request.urlopen", side_effect=not_found):
+        assert OpenAlexClient().title_search("Attention Is All You Need") is None
+
+
+# ---------- #1184 items 19–20: DOI error objects and non-object hits ----------
+
+
+@pytest.mark.parametrize("payload", [
+    {"error": "maintenance"},
+    {"id": "https://openalex.org/W1", "doi": "https://doi.org/10.1/x"},
+])
+def test_doi_lookup_without_title_field_raises_unavailable(payload):
+    """A 200 DOI body without a title field is not a work record, so it is not a miss."""
+    from openalex_client import OpenAlexClient, OpenAlexUnavailable
+
+    body = json.dumps(payload).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_openalex_200(body)):
+        with pytest.raises(OpenAlexUnavailable):
+            OpenAlexClient().doi_lookup_with_title_check("10.1/x", "Attention Is All You Need")
+
+
+def test_doi_lookup_work_record_and_404_keep_their_results():
+    from openalex_client import OpenAlexClient
+
+    work = {"id": "https://openalex.org/W1", "title": "Attention Is All You Need"}
+    body = json.dumps(work).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_openalex_200(body)):
+        assert OpenAlexClient().doi_lookup_with_title_check(
+            "10.1/x", "Attention Is All You Need") == work
+    untitled = json.dumps({"id": "https://openalex.org/W1", "title": None}).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_openalex_200(untitled)):
+        assert OpenAlexClient().doi_lookup_with_title_check(
+            "10.1/x", "Attention Is All You Need") is None
+    not_found = urllib.error.HTTPError("u", 404, "Not Found", {}, None)
+    with patch("urllib.request.urlopen", side_effect=not_found):
+        assert OpenAlexClient().doi_lookup_with_title_check(
+            "10.1/x", "Attention Is All You Need") is None
+
+
+@pytest.mark.parametrize("entry", [None, "Attention Is All You Need", ["W1"], 7])
+def test_title_search_non_object_result_raises_unavailable(entry):
+    """A non-object entry raised AttributeError on cand.get, even beside a valid hit."""
+    from openalex_client import OpenAlexClient, OpenAlexUnavailable
+
+    hit = {"id": "https://openalex.org/W1", "title": "Attention Is All You Need"}
+    for results in ([entry], [hit, entry]):
+        body = json.dumps({"results": results}).encode("utf-8")
+        with patch("urllib.request.urlopen", return_value=_openalex_200(body)):
+            with pytest.raises(OpenAlexUnavailable):
+                OpenAlexClient().title_search("Attention Is All You Need")

@@ -2,6 +2,7 @@
 """Tests for Crossref client per deep-research/references/crossref_api_protocol.md."""
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 from unittest.mock import MagicMock, patch
@@ -348,6 +349,30 @@ def test_polite_pool_email_in_user_agent(monkeypatch):
 # ---------- v3.9.1: #129 response-read failure wrapping (Crossref) ----------
 
 
+@pytest.mark.parametrize(
+    "exc",
+    [
+        http.client.RemoteDisconnected("closed before status"),
+        http.client.BadStatusLine("garbled status"),
+        OSError("connection failed"),
+    ],
+    ids=["RemoteDisconnected", "BadStatusLine", "OSError"],
+)
+def test_urlopen_transport_failure_raises_unavailable(exc):
+    """urlopen itself raises before a response arrives. A drop before the
+    status line, a garbled status line, or a bare OSError must become
+    CrossrefUnavailable, with the injected instance as the cause."""
+    from crossref_client import CrossrefClient, CrossrefUnavailable
+
+    with patch("urllib.request.urlopen", side_effect=exc) as urlopen:
+        client = CrossrefClient()
+        with pytest.raises(CrossrefUnavailable) as raised:
+            client.title_search("any title")
+
+    assert raised.value.__cause__ is exc
+    assert urlopen.call_count == 1
+
+
 def test_oserror_during_read_raises_unavailable(monkeypatch):
     """urlopen succeeds, but resp.read() raises OSError (socket drop / timeout
     mid-stream). Per v3.9.0 spec §3.7 degradation contract, this MUST be
@@ -603,3 +628,124 @@ def test_title_search_does_not_match_a_cross_script_shadow_title():
         result = CrossrefClient().title_search(_CN_CITED)
 
     assert result is None
+
+
+def test_title_search_matches_an_en_dash_title_typed_with_a_hyphen():
+    """Crossref serves this 1961 Nature title with an en dash
+    (10.1038/189151a0); a reference typed with an ASCII hyphen is the same
+    title and must not fall through to `unresolvable`."""
+    from crossref_client import CrossrefClient
+
+    response = _crossref_response(
+        {"message": {"items": [{
+            "title": ["Dose\u2013Response Relationship in Radiation Carcinogenesis"],
+            "DOI": "10.1038/189151a0",
+        }]}}
+    )
+    with patch("urllib.request.urlopen", return_value=response):
+        result = CrossrefClient().title_search(
+            "Dose-Response Relationship in Radiation Carcinogenesis")
+
+    assert result is not None, "hyphen spelling of an en-dash title fell through to unresolvable"
+    assert result["DOI"] == "10.1038/189151a0"
+
+
+def _crossref_200(body: bytes) -> MagicMock:
+    resp = MagicMock()
+    resp.read.return_value = body
+    resp.__enter__ = MagicMock(return_value=resp)
+    resp.__exit__ = MagicMock(return_value=None)
+    return resp
+
+
+# ---------- #1184 items 3-4: 200 bodies the client cannot use ----------
+
+
+@pytest.mark.parametrize("body", [b"null", b"[]", b'"maintenance"'])
+def test_non_object_json_body_raises_unavailable(body):
+    """A null or [] DOI body used to read as a miss, and title search raised
+    AttributeError."""
+    from crossref_client import CrossrefClient, CrossrefUnavailable
+
+    with patch("urllib.request.urlopen", return_value=_crossref_200(body)):
+        client = CrossrefClient()
+        with pytest.raises(CrossrefUnavailable):
+            client.title_search("Attention Is All You Need")
+        with pytest.raises(CrossrefUnavailable):
+            client.doi_lookup_with_title_check("10.1/x", "Attention Is All You Need")
+
+
+@pytest.mark.parametrize("payload", [
+    {"status": "error", "message": "maintenance"},
+    {"status": "ok", "message": {"total-results": 0}},
+    {"status": "ok", "message": {"items": None}},
+    {},
+])
+def test_title_search_without_items_raises_unavailable(payload):
+    from crossref_client import CrossrefClient, CrossrefUnavailable
+
+    body = json.dumps(payload).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_crossref_200(body)):
+        with pytest.raises(CrossrefUnavailable):
+            CrossrefClient().title_search("Attention Is All You Need")
+
+
+def test_title_search_empty_items_and_404_stay_a_miss():
+    from crossref_client import CrossrefClient
+
+    body = json.dumps({"status": "ok", "message": {"items": []}}).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_crossref_200(body)):
+        assert CrossrefClient().title_search("Attention Is All You Need") is None
+    not_found = urllib.error.HTTPError("u", 404, "Not Found", {}, None)
+    with patch("urllib.request.urlopen", side_effect=not_found):
+        assert CrossrefClient().title_search("Attention Is All You Need") is None
+
+
+# ---------- #1184 items 19–21: DOI error objects, non-object messages and items ----------
+
+
+@pytest.mark.parametrize("payload", [
+    {"status": "error"},
+    {"status": "error", "message": None},
+    {"status": "ok", "message": ["10.1/x"]},
+    {"status": "ok", "message": "maintenance"},
+])
+def test_doi_lookup_without_message_object_raises_unavailable(payload):
+    """A missing or non-object message used to read as a miss or raise AttributeError."""
+    from crossref_client import CrossrefClient, CrossrefUnavailable
+
+    body = json.dumps(payload).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_crossref_200(body)):
+        with pytest.raises(CrossrefUnavailable):
+            CrossrefClient().doi_lookup_with_title_check("10.1/x", "Attention Is All You Need")
+
+
+def test_doi_lookup_message_object_and_404_keep_their_results():
+    from crossref_client import CrossrefClient
+
+    message = {"DOI": "10.1/x", "title": ["Attention Is All You Need"]}
+    body = json.dumps({"status": "ok", "message": message}).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_crossref_200(body)):
+        assert CrossrefClient().doi_lookup_with_title_check(
+            "10.1/x", "Attention Is All You Need") == message
+    untitled = json.dumps({"status": "ok", "message": {"DOI": "10.1/x"}}).encode("utf-8")
+    with patch("urllib.request.urlopen", return_value=_crossref_200(untitled)):
+        assert CrossrefClient().doi_lookup_with_title_check(
+            "10.1/x", "Attention Is All You Need") is None
+    not_found = urllib.error.HTTPError("u", 404, "Not Found", {}, None)
+    with patch("urllib.request.urlopen", side_effect=not_found):
+        assert CrossrefClient().doi_lookup_with_title_check(
+            "10.1/x", "Attention Is All You Need") is None
+
+
+@pytest.mark.parametrize("entry", [None, "Attention Is All You Need", ["10.1/x"], 7])
+def test_title_search_non_object_item_raises_unavailable(entry):
+    """A non-object item raised AttributeError in _extract_title, even beside a valid hit."""
+    from crossref_client import CrossrefClient, CrossrefUnavailable
+
+    hit = {"DOI": "10.1/x", "title": ["Attention Is All You Need"]}
+    for items in ([entry], [hit, entry]):
+        body = json.dumps({"status": "ok", "message": {"items": items}}).encode("utf-8")
+        with patch("urllib.request.urlopen", return_value=_crossref_200(body)):
+            with pytest.raises(CrossrefUnavailable):
+                CrossrefClient().title_search("Attention Is All You Need")

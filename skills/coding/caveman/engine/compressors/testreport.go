@@ -61,7 +61,11 @@ func parseTestReport(input []byte) (*testReport, bool) {
 			report, err = parseJestJSON(input)
 		}
 	} else {
-		return nil, false // not a recognized format
+		// Plain-text verbose test runners: `go test -v` and `cargo test`.
+		report, err = parseGoTestVerbose(input)
+		if err != nil {
+			report, err = parseCargoTest(input)
+		}
 	}
 
 	if err != nil || report == nil {
@@ -299,6 +303,14 @@ func parsePytestJSON(input []byte) (*testReport, error) {
 			Call     pytestStage `json:"call"`
 			Teardown pytestStage `json:"teardown"`
 		} `json:"tests"`
+		// A module pytest could not collect is recorded only here: tests[]
+		// never gets an entry for it and the json-report summary has no error
+		// key, so this is the sole record that the run was red.
+		Collectors []struct {
+			NodeID   string `json:"nodeid"`
+			Outcome  string `json:"outcome"`
+			Longrepr string `json:"longrepr"`
+		} `json:"collectors"`
 	}
 
 	if err := json.Unmarshal(input, &doc); err != nil {
@@ -384,7 +396,57 @@ func parsePytestJSON(input []byte) (*testReport, error) {
 		}
 	}
 
+	// A collector pytest could not run — an unimportable test module, a module
+	// body that raises, a broken conftest — is "failed" with no entry in
+	// tests[], so without this a run pytest itself reported as red ("2 passed,
+	// 1 error", exit 1) summarized as all-passing. Reachable under
+	// --continue-on-collection-errors, which leaves the surviving tests in
+	// tests[] so the payload is compressed rather than passed through on the
+	// 0-tests check.
+	//
+	// Only "failed" counts. Parent collectors of a failed module stay "passed",
+	// so a failure is reported once, by the node that produced it; a module
+	// skipped at collection is "skipped", which pytest counts as a skip and not
+	// as an error.
+	for _, col := range doc.Collectors {
+		if col.Outcome != "failed" {
+			continue
+		}
+		report.Errors++
+		report.Failures = append(report.Failures, pytestCollectionFailure(col.NodeID, col.Longrepr))
+	}
+
 	return report, nil
+}
+
+// pytestCollectionFailure turns a failed collector's longrepr into an error
+// entry. pytest's own short summary names the exception, so the "E " line is
+// preferred as the reason; a longrepr without one (a plain collection message)
+// falls back to its first non-frame line. Frames are the ".py:" lines, matching
+// the two branches above.
+func pytestCollectionFailure(nodeID, longrepr string) testFailure {
+	msg, fallback := "", ""
+	stack := []string{}
+	for _, line := range strings.Split(longrepr, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		switch {
+		case strings.HasPrefix(line, "E "):
+			if msg == "" {
+				msg = strings.TrimSpace(strings.TrimPrefix(line, "E "))
+			}
+		case strings.Contains(line, ".py:"):
+			stack = append(stack, line)
+		case fallback == "":
+			fallback = line
+		}
+	}
+	if msg == "" {
+		msg = fallback
+	}
+	return testFailure{Name: nodeID, Message: msg, Type: "error", Stack: trimStack(stack)}
 }
 
 type pytestStage struct {
@@ -399,6 +461,8 @@ func parseJestJSON(input []byte) (*testReport, error) {
 		NumPendingTests int `json:"numPendingTests"`
 		TestResults     []struct {
 			Name             string `json:"name"`
+			Status           string `json:"status"`
+			Message          string `json:"message"`
 			AssertionResults []struct {
 				AncestorTitles  []string `json:"ancestorTitles"`
 				Title           string   `json:"title"`
@@ -425,8 +489,10 @@ func parseJestJSON(input []byte) (*testReport, error) {
 	}
 
 	for _, suite := range doc.TestResults {
+		failedTests := 0
 		for _, test := range suite.AssertionResults {
 			if test.Status == "failed" {
+				failedTests++
 				name := test.FullName
 				if name == "" {
 					name = strings.Join(append(test.AncestorTitles, test.Title), " › ")
@@ -457,9 +523,37 @@ func parseJestJSON(input []byte) (*testReport, error) {
 				})
 			}
 		}
+		// A suite Jest could not run (a module that fails to load, a throwing
+		// beforeAll/afterAll) is "failed" with no failed test of its own. Its
+		// reason lives only in the suite message and it never reaches
+		// numFailedTests, so without this a red run summarizes as all-passing.
+		if suite.Status == "failed" && failedTests == 0 {
+			report.Errors++
+			report.Failures = append(report.Failures, jestSuiteFailure(suite.Name, suite.Message))
+		}
 	}
 
 	return report, nil
+}
+
+// jestSuiteFailure turns a suite-level Jest message into an error entry. The
+// first line after Jest's "● Test suite failed to run" header is the reason;
+// "at …" lines are the stack. Jest colors the message when stdout is a TTY or
+// FORCE_COLOR is set.
+func jestSuiteFailure(name, message string) testFailure {
+	msg := ""
+	stack := []string{}
+	for _, line := range strings.Split(ansiRe.ReplaceAllString(message, ""), "\n") {
+		line = strings.TrimSpace(line)
+		switch {
+		case line == "", strings.HasSuffix(line, "Test suite failed to run"):
+		case strings.HasPrefix(line, "at "):
+			stack = append(stack, line)
+		case msg == "":
+			msg = line
+		}
+	}
+	return testFailure{Name: name, Message: msg, Type: "error", Stack: trimStack(stack)}
 }
 
 // trimStack keeps first + last few frames, eliding the middle if too long.
@@ -499,4 +593,194 @@ func trimStack(frames []string) []string {
 	out = append(out, fmt.Sprintf("... (%d frames omitted)", elided))
 	out = append(out, clean[len(clean)-keepTail:]...)
 	return out
+}
+
+// parseGoTestVerbose parses plain-text `go test -v` output, collapsing all
+// passing `=== RUN` / `--- PASS:` lines while keeping 100% of failure messages,
+// assertion details, and file:line diagnostics for every failing test.
+func parseGoTestVerbose(input []byte) (*testReport, error) {
+	clean := ansiRe.ReplaceAll(input, nil)
+	if !bytes.Contains(clean, []byte("=== RUN")) ||
+		(!bytes.Contains(clean, []byte("--- PASS:")) && !bytes.Contains(clean, []byte("--- FAIL:"))) {
+		return nil, fmt.Errorf("not go test -v output")
+	}
+	lines := strings.Split(string(clean), "\n")
+	report := &testReport{}
+	var currentTest string
+	var currentBuf []string
+	var buildPkg string
+	var buildLines []string
+	pkgFailedTests := 0
+	flushFailed := func(name string) {
+		msgLines := make([]string, 0, len(currentBuf))
+		for _, l := range currentBuf {
+			if t := strings.TrimSpace(l); t != "" {
+				msgLines = append(msgLines, t)
+			}
+		}
+		report.Failures = append(report.Failures, testFailure{
+			Name:    name,
+			Message: strings.Join(msgLines, "\n"),
+			Type:    "failure",
+		})
+	}
+	for _, raw := range lines {
+		trimmed := strings.TrimSpace(raw)
+		switch {
+		case strings.HasPrefix(trimmed, "# "):
+			if buildPkg != "" && len(buildLines) > 0 {
+				// Multiple packages failed to build before any FAIL summary line;
+				// emit the previous package's compiler diagnostics verbatim.
+				report.Failed++
+				report.Failures = append(report.Failures, testFailure{
+					Name:    buildPkg + " [build failed]",
+					Message: strings.Join(buildLines, "\n"),
+					Type:    "error",
+				})
+			}
+			buildPkg = strings.TrimSpace(strings.TrimPrefix(trimmed, "# "))
+			buildLines = []string{raw}
+			currentTest = ""
+			currentBuf = currentBuf[:0]
+		case strings.HasPrefix(trimmed, "=== RUN "):
+			currentTest = strings.TrimSpace(strings.TrimPrefix(trimmed, "=== RUN "))
+			currentBuf = currentBuf[:0]
+		case strings.HasPrefix(trimmed, "=== PAUSE "), strings.HasPrefix(trimmed, "=== CONT "):
+			continue
+		case strings.HasPrefix(trimmed, "--- PASS: "):
+			report.Passed++
+			currentBuf = currentBuf[:0]
+		case strings.HasPrefix(trimmed, "--- SKIP: "):
+			report.Skipped++
+			currentBuf = currentBuf[:0]
+		case strings.HasPrefix(trimmed, "--- FAIL: "):
+			report.Failed++
+			pkgFailedTests++
+			rest := strings.TrimSpace(strings.TrimPrefix(trimmed, "--- FAIL: "))
+			name := rest
+			if sp := strings.IndexByte(rest, ' '); sp > 0 {
+				name = rest[:sp]
+			}
+			if name == "" {
+				name = currentTest
+			}
+			flushFailed(name)
+			currentBuf = currentBuf[:0]
+		case strings.HasPrefix(trimmed, "ok  \t") || strings.HasPrefix(trimmed, "?\t") || strings.HasPrefix(trimmed, "?   \t"):
+			if fields := strings.Fields(trimmed); len(fields) >= 3 && strings.HasSuffix(fields[2], "s") {
+				var d float64
+				if _, err := fmt.Sscanf(strings.TrimSuffix(fields[2], "s"), "%f", &d); err == nil {
+					report.Duration += d
+				}
+			}
+			pkgFailedTests = 0
+		case strings.HasPrefix(trimmed, "FAIL\t"):
+			if fields := strings.Fields(trimmed); len(fields) >= 3 && strings.HasSuffix(fields[2], "s") {
+				var d float64
+				if _, err := fmt.Sscanf(strings.TrimSuffix(fields[2], "s"), "%f", &d); err == nil {
+					report.Duration += d
+				}
+			}
+			if strings.Contains(trimmed, "[build failed]") || strings.Contains(trimmed, "[setup failed]") {
+				report.Failed++
+				report.Failures = append(report.Failures, testFailure{
+					Name:    strings.TrimSpace(strings.TrimPrefix(trimmed, "FAIL\t")),
+					Message: strings.Join(buildLines, "\n"),
+					Type:    "error",
+				})
+				buildPkg = ""
+				buildLines = nil
+			} else if pkgFailedTests == 0 {
+				// Package failed without any individual `--- FAIL:` test (e.g.
+				// panic in TestMain or init). Fail closed to the original output
+				// so stack traces and diagnostics are never dropped.
+				return nil, fmt.Errorf("go test package failure without test-level failure: %s", trimmed)
+			}
+			pkgFailedTests = 0
+		case trimmed == "PASS" || trimmed == "FAIL" || trimmed == "":
+			continue
+		default:
+			if buildPkg != "" {
+				buildLines = append(buildLines, raw)
+			} else if currentTest != "" {
+				currentBuf = append(currentBuf, raw)
+			}
+		}
+	}
+	if buildPkg != "" && len(buildLines) > 0 {
+		report.Failed++
+		report.Failures = append(report.Failures, testFailure{
+			Name:    buildPkg + " [build failed]",
+			Message: strings.Join(buildLines, "\n"),
+			Type:    "error",
+		})
+	}
+	total := report.Passed + report.Failed + report.Skipped
+	if total < 4 {
+		return nil, fmt.Errorf("too few go test results (%d)", total)
+	}
+	return report, nil
+}
+
+// parseCargoTest parses plain-text `cargo test` output, collapsing passing
+// `test ... ok` lines while keeping failure details from the `failures:` section.
+func parseCargoTest(input []byte) (*testReport, error) {
+	clean := ansiRe.ReplaceAll(input, nil)
+	if !bytes.Contains(clean, []byte("running ")) || !bytes.Contains(clean, []byte("test result:")) {
+		return nil, fmt.Errorf("not cargo test output")
+	}
+	lines := strings.Split(string(clean), "\n")
+	report := &testReport{}
+	inFailures := false
+	var curFailName string
+	var curFailLines []string
+	flushFail := func() {
+		if curFailName == "" {
+			return
+		}
+		report.Failures = append(report.Failures, testFailure{
+			Name:    curFailName,
+			Message: strings.TrimSpace(strings.Join(curFailLines, "\n")),
+			Type:    "failure",
+		})
+		curFailName = ""
+		curFailLines = curFailLines[:0]
+	}
+	for _, raw := range lines {
+		trimmed := strings.TrimSpace(raw)
+		if trimmed == "failures:" {
+			inFailures = true
+			continue
+		}
+		if strings.HasPrefix(trimmed, "test result:") {
+			flushFail()
+			inFailures = false
+			continue
+		}
+		if inFailures {
+			if strings.HasPrefix(trimmed, "---- ") && strings.HasSuffix(trimmed, " stdout ----") {
+				flushFail()
+				curFailName = strings.TrimSuffix(strings.TrimPrefix(trimmed, "---- "), " stdout ----")
+			} else if curFailName != "" {
+				curFailLines = append(curFailLines, raw)
+			}
+			continue
+		}
+		if strings.HasPrefix(trimmed, "test ") {
+			switch {
+			case strings.HasSuffix(trimmed, " ... ok"):
+				report.Passed++
+			case strings.HasSuffix(trimmed, " ... FAILED"):
+				report.Failed++
+			case strings.HasSuffix(trimmed, " ... ignored"):
+				report.Skipped++
+			}
+		}
+	}
+	flushFail()
+	total := report.Passed + report.Failed + report.Skipped
+	if total < 4 {
+		return nil, fmt.Errorf("too few cargo test results (%d)", total)
+	}
+	return report, nil
 }

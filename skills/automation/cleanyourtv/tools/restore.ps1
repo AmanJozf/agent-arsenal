@@ -1,4 +1,4 @@
-﻿# Windows version of restore.sh: put the TV back the way it was before disable.ps1, from the state
+# Windows version of restore.sh: put the TV back the way it was before disable.ps1, from the state
 # recorded at that time - packages that were already disabled stay disabled, Home goes back to the
 # component that owned it and the animation scales go back to their recorded values. Pass the same
 # list you used with disable.ps1.
@@ -67,4 +67,3 @@ if ($wantHome) {
     }
 }
 if ($failed) { exit 1 }
-
