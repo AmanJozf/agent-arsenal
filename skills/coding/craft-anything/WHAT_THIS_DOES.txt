@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Pure-Rust clean-room software inspection and reconstruction engine (49k+ stars) with 320 CLI and MCP tools. It studies websites, apps, games, and binaries with evidence-backed probes, then drives a coding agent through a Study -> Build -> Check -> Ready loop with parity checks.
+
+REAL EXAMPLE:
+You say: "Use craft-anything to inspect https://example.com and rebuild it in React with parity checks."
+The agent checks `craft-anything-cli` (or serves its 320 tools via `craft-anything-cli mcp`), captures layout/style evidence across screen widths in clean-room mode, and iterates on the generated app until it matches.

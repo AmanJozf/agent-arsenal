@@ -65,6 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Caveman**](./skills/coding/caveman/) | **Terse Mode & Token-Saving Suite** | Cuts 40–70% output tokens by stripping conversational filler while keeping code exact. Includes `/caveman-commit`. | [Guide](./skills/coding/caveman/README.md) · [Source ↗](https://github.com/JuliusBrussee/caveman) |
 | [**Vercel Suite**](./skills/coding/vercel-suite/) | **React 19 & Next.js Best Practices** | Production rules for Server Components, Suspense streaming, view transitions, and composition patterns. | [Guide](./skills/coding/vercel-suite/README.md) · [Source ↗](https://github.com/vercel-labs/agent-skills) |
 | [**Agent Skills**](./skills/coding/agent-skills/) | **Production-Grade Engineering Skills** | 25 battle-tested senior engineering skills by Addy Osmani: TDD, spec design, code review, debugging, and security. | [Guide](./skills/coding/agent-skills/README.md) · [Source ↗](https://github.com/addyosmani/agent-skills) |
+| [**Craft Anything**](./skills/coding/craft-anything/) | **Clean-Room Inspection & Rebuild Engine** | Pure-Rust reverse-engineering engine with 320 CLI/MCP tools to study websites, apps, games, and binaries, then rebuild with parity checks. | [Guide](./skills/coding/craft-anything/README.md) · [Source ↗](https://github.com/storytold/craft-anything) |
 
 ---
 
@@ -155,7 +156,7 @@ agent-arsenal/
 ├── README.md               # Main catalog & quick-start matrix
 ├── LICENSE                 # Open-source MIT License
 ├── skills/
-│   ├── coding/             # Ponytail, Caveman, Vercel Suite, Addy Osmani skills
+│   ├── coding/             # Ponytail, Caveman, Vercel Suite, Addy Osmani skills, Craft Anything
 │   ├── design/             # Taste-Skill, UI/UX Pro Max, Brand Tokens, Framer Motion
 │   ├── browser-automation/ # Playwright CLI/MCP, Apify Scrapers
 │   ├── video-media/        # HyperFrames, Watch, Brag Video Generator, VoiceStudio
