@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Paul Bakaus's anti-slop design system and quality framework with structured critique, audit, polish, and DESIGN.md point-of-view enforcement.
+
+REAL EXAMPLE:
+You say: "Run an impeccable critique and polish pass on this UI."
+The agent audits visual hierarchy, contrast, spacing, and AI-slop tells, then refines the interface cleanly.

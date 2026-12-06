@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Emil Kowalski's 21 frontend design-engineering and animation skills (spring physics, cubic-bezier curves, layout-shift fixes, gestures, and UI/performance cheatsheets).
+
+REAL EXAMPLE:
+You say: "Review these component transitions using emil-design-eng and fix any layout shift."
+The agent applies exact timing curves, interruptible animations, and before/after UI polish.

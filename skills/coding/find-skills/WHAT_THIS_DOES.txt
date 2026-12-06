@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Vercel's skill discovery helper (`npx skills find` / `npx skills add`) that lets your agent search and install community skills on demand.
+
+REAL EXAMPLE:
+You say: "Use find-skills to check if there's an existing skill for Stripe webhooks or Postgres migrations."
+The agent queries the open skills catalog and returns installable matches.

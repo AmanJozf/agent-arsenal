@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+15 structured engineering workflow skills by obra (brainstorming, writing plans, executing plans, subagent-driven dev, TDD, systematic debugging, git worktrees, and verification-before-completion).
+
+REAL EXAMPLE:
+You say: "Use superpowers to plan this feature, write the implementation plan, and execute it with TDD."
+The agent follows a disciplined brainstorm -> plan -> execute -> verify workflow instead of jumping straight into unverified edits.

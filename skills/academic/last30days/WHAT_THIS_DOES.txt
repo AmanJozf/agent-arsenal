@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Agentic recent-trend research skill that aggregates and ranks discussions from the last 30 days across Reddit, X, Hacker News, YouTube, GitHub, and the web.
+
+REAL EXAMPLE:
+You say: "Use last30days to research what developers are saying about local LLM inference tools this month."
+The agent gathers recent, engagement-ranked threads and synthesizes a grounded brief.

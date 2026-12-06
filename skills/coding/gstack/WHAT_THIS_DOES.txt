@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Garry Tan's opinionated startup engineering workflow and review ethos (plan reviews, paranoid code review, QA, and shipping discipline).
+
+REAL EXAMPLE:
+You say: "Review this feature plan and diff using gstack standards before we ship."
+The agent runs structured product, architecture, and pre-ship checks to catch edge cases early.

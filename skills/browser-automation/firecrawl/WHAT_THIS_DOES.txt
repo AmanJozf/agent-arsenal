@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Firecrawl's official agent skills for scraping, crawling, searching, and interacting with websites to extract clean LLM-ready markdown and structured data.
+
+REAL EXAMPLE:
+You say: "Use firecrawl to scrape the API docs from this URL into clean markdown."
+The agent uses Firecrawl's scrape/search/interact patterns to pull clean, structured content.

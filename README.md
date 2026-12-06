@@ -11,7 +11,7 @@ A battle-tested personal catalog of high-impact AI coding skills, agent prompt r
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/AmanJozf/agent-arsenal/pulls)
 [![Compatible With](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Codex-purple)](README.md)
-[![Skills Count](https://img.shields.io/badge/Curated%20Skills-150+-orange.svg)](skills/)
+[![Skills Count](https://img.shields.io/badge/Curated%20Skills-200+-orange.svg)](skills/)
 
 <br/>
 
@@ -67,6 +67,9 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Agent Skills**](./skills/coding/agent-skills/) | **Production-Grade Engineering Skills** | 25 battle-tested senior engineering skills by Addy Osmani: TDD, spec design, code review, debugging, and security. | [Guide](./skills/coding/agent-skills/README.md) · [Source ↗](https://github.com/addyosmani/agent-skills) |
 | [**Craft Anything**](./skills/coding/craft-anything/) | **Clean-Room Inspection & Rebuild Engine** | Pure-Rust reverse-engineering engine with 320 CLI/MCP tools to study websites, apps, games, and binaries, then rebuild with parity checks. | [Guide](./skills/coding/craft-anything/README.md) · [Source ↗](https://github.com/storytold/craft-anything) |
 | [**Graphify**](./skills/coding/graphify/) | **AST Knowledge Graph for Codebases** | Turns code, docs, SQL schemas, configs, and PDFs into a deterministic local knowledge graph (`tree-sitter`) for caller tracing & PR blast radius. | [Guide](./skills/coding/graphify/README.md) · [Source ↗](https://github.com/Graphify-Labs/graphify) |
+| [**Superpowers**](./skills/coding/superpowers/) | **15-Skill Structured Dev Workflow** | Enforces brainstorming, implementation planning, subagent-driven dev, TDD, systematic debugging, and verification-before-completion. | [Guide](./skills/coding/superpowers/README.md) · [Source ↗](https://github.com/obra/superpowers) |
+| [**gstack**](./skills/coding/gstack/) | **Startup Engineering & Ship Ethos** | Opinionated YC-style engineering workflow covering plan reviews, paranoid code analysis, QA, and shipping discipline. | [Guide](./skills/coding/gstack/README.md) · [Source ↗](https://github.com/garrytan/gstack) |
+| [**Find Skills**](./skills/coding/find-skills/) | **Open Ecosystem Skill Discovery** | Searches and installs community agent skills on demand via `npx skills find` / `npx skills add`. | [Guide](./skills/coding/find-skills/SKILL.md) · [Source ↗](https://github.com/vercel-labs/skills) |
 
 ---
 
@@ -85,6 +88,8 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Uiverse Galaxy**](./skills/design/uiverse/) | **Zero-Dependency Micro-Components** | 3,000+ pure CSS & Tailwind buttons, switches, animated loaders, and glassmorphic cards. | [Guide](./skills/design/uiverse/README.md) · [Source ↗](https://github.com/uiverse-io/galaxy) |
 | [**img2threejs**](./skills/design/img2threejs/) | **Procedural 3D Three.js Generator** | Turns 2D object images into interactive, code-only Three.js 3D models with PBR materials and studio lighting. | [Guide](./skills/design/img2threejs/README.md) · [Source ↗](https://github.com/img2threejs/img2threejs) |
 | [**Image-to-Code**](./skills/design/image-to-code-skill/) | **Spacious Hero & Viewport Layouts** | Enforces clean viewport hierarchy, avoiding cluttered card-in-card nesting. | [Guide](./skills/design/image-to-code-skill/README.md) · [Source ↗](https://github.com/Leonxlnx/taste-skill) |
+| [**Impeccable**](./skills/design/impeccable/) | **Design Critique & Anti-Slop Quality** | Structured UI critique, audit, polish, and `DESIGN.md` enforcement to eliminate generic AI aesthetics. | [Guide](./skills/design/impeccable/README.md) · [Source ↗](https://github.com/pbakaus/impeccable) |
+| [**Emil Design Eng**](./skills/design/emil-design-eng/) | **21 UI Craft & Animation Skills** | Emil Kowalski's animation curves, spring physics, layout-shift fixes, gestures, and UI/performance cheatsheets. | [Guide](./skills/design/emil-design-eng/README.md) · [Source ↗](https://github.com/emilkowalski/skills) |
 
 ---
 
@@ -95,6 +100,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Playwright CLI**](./skills/browser-automation/playwright-cli/) | **Token-Efficient Browser Testing** | Microsoft CLI-based browser testing and screenshots without bloating agent context with accessibility trees. | [Guide](./skills/browser-automation/playwright-cli/README.md) · [Source ↗](https://github.com/microsoft/playwright-cli) |
 | [**Playwright MCP**](./skills/browser-automation/playwright-mcp/) | **Direct Browser Control Protocol** | Click elements, fill forms, navigate pages, and capture screenshots directly via MCP server. | [Guide](./skills/browser-automation/playwright-mcp/README.md) · [Source ↗](https://github.com/microsoft/playwright-mcp) |
 | [**Apify MCP**](./skills/browser-automation/apify/) | **Web Scraping & Cloud Actors** | Extract clean data from any site, search Google in real-time, and run 1,500+ pre-built cloud scrapers safely. | [Guide](./skills/browser-automation/apify/README.md) · [Source ↗](https://github.com/apify/apify-mcp-server) |
+| [**Firecrawl**](./skills/browser-automation/firecrawl/) | **Clean URL-to-Markdown Extraction** | 5 skills for scraping, crawling, searching, and interacting with sites to extract clean LLM-ready markdown. | [Guide](./skills/browser-automation/firecrawl/README.md) · [Source ↗](https://github.com/mendableai/firecrawl) |
 
 ---
 
@@ -133,6 +139,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 |---|---|---|:---:|
 | [**Academic Research Skills**](./skills/academic/academic-research-skills/) | **Full Academic & Paper Lifecycle** | 5-skill suite for deep research, literature reviews, thesis drafting, and multi-perspective peer review simulation. | [Guide](./skills/academic/academic-research-skills/README.md) · [Source ↗](https://github.com/Imbad0202/academic-research-skills) |
 | [**Academic Research Agent**](./skills/academic/academic-research-agent/) | **CS Master's & PhD Technical Research** | Formal problem definition, Research Reality Gates, novelty validation, and experiment planning for engineering degrees. | [Guide](./skills/academic/academic-research-agent/README.md) · [Source ↗](https://github.com/ngtiendong/Academic-Research-Agent-Skill) |
+| [**Last 30 Days**](./skills/academic/last30days/) | **Recent Web & Social Trend Synthesis** | Aggregates and ranks discussions from the last 30 days across Reddit, X, Hacker News, YouTube, and GitHub. | [Guide](./skills/academic/last30days/SKILL.md) · [Source ↗](https://github.com/mvanhorn/last30days-skill) |
 
 ---
 
