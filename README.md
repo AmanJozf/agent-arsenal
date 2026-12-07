@@ -59,8 +59,6 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Arena Skill**](./skills/coding/arena-skill/) | Spawns competing sub-agent strategies on hard problems and picks the winner in a bracket. | [Jakeschincariol/arena-skill](https://github.com/Jakeschincariol/arena-skill) |
 | [**Paperclip**](./skills/coding/paperclip/) | Self-hosted Node.js/React control plane for orchestrating multi-agent teams with org charts and cost tracking. | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) |
 | [**Find Skills**](./skills/coding/find-skills/) | Searches and installs community skills on demand via `npx skills find` / `add`. | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
-| [**Shannon**](./skills/coding/shannon/) | Code-aware AI security tester for web apps and APIs before production. | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) |
-| [**HexStrike AI**](./skills/coding/hexstrike-ai/) | Python MCP server bridging AI agents to security CLI tools in Kali/WSL2/Docker. | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) |
 
 ### 2. Design, UI & Presentations (`skills/design/`)
 
@@ -128,6 +126,13 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Career Ops**](./skills/automation/career-ops/) | Job-description scoring, ATS checks, and CV tailoring pipeline. | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) |
 | [**CleanYourTV**](./skills/automation/cleanyourtv/) | Debloats Android TV / Google TV over Wi-Fi ADB. | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) |
 
+### 8. Security & AppSec (`skills/security/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Shannon**](./skills/security/shannon/) | Code-aware AI security tester for web apps and APIs before production. | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) |
+| [**HexStrike AI**](./skills/security/hexstrike-ai/) | Python MCP server bridging AI agents to security CLI tools in Kali/WSL2/Docker. | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) |
+
 ---
 
 ## Resources (`resources/`)
@@ -151,7 +156,8 @@ agent-arsenal/
 │   ├── academic/           # Academic Research Skills, Academic Research Agent, Last 30 Days, Book to Skill
 │   ├── writing/            # Humanizer
 │   ├── memory/             # Mem0
-│   └── automation/         # Handy, Career Ops, CleanYourTV
+│   ├── automation/         # Handy, Career Ops, CleanYourTV
+│   └── security/           # Shannon, HexStrike AI
 └── resources/
 ```
 
