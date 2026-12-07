@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Code-aware AI security tester for web apps and APIs (KeygraphHQ/shannon) that analyzes source code and verifies vulnerabilities against your own local or staging deployments before production.
+
+REAL EXAMPLE:
+You say: "Run a shannon pre-deploy security check against my local FastAPI staging server."
+The agent guides setup and runs code-aware vulnerability verification on your own app, filtering out noise and flagging real issues to patch.

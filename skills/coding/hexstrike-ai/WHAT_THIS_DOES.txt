@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Python MCP server (0x4m4/hexstrike-ai) bridging AI agents to 150+ security CLI tools inside Kali Linux, WSL2, or Docker for authorized security assessments.
+
+REAL EXAMPLE:
+You say: "Configure hexstrike-ai in WSL2 to audit my local staging container."
+The agent wires the MCP server in your authorized Linux/Docker environment to run structured defensive checks.
