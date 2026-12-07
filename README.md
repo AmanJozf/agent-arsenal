@@ -55,12 +55,29 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Matt Pocock Skills**](./skills/coding/matt-pocock-skills/) | Practical TypeScript, planning, and daily engineering workflow skills. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [**Vercel Suite**](./skills/coding/vercel-suite/) | React 19 and Next.js best practices, composition patterns, view transitions, and Vercel deploy. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | [**Graphify**](./skills/coding/graphify/) | Turns code, docs, SQL schemas, configs, and PDFs into a deterministic AST knowledge graph (`tree-sitter`). | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) |
-| [**Craft Anything**](./skills/coding/craft-anything/) | Pure-Rust clean-room inspection and rebuild engine with 320 CLI/MCP tools. | [storytold/craft-anything](https://github.com/storytold/craft-anything) |
-| [**Arena Skill**](./skills/coding/arena-skill/) | Spawns competing sub-agent strategies on hard problems and picks the winner in a bracket. | [Jakeschincariol/arena-skill](https://github.com/Jakeschincariol/arena-skill) |
-| [**Paperclip**](./skills/coding/paperclip/) | Self-hosted Node.js/React control plane for orchestrating multi-agent teams with org charts and cost tracking. | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) |
 | [**Find Skills**](./skills/coding/find-skills/) | Searches and installs community skills on demand via `npx skills find` / `add`. | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 
-### 2. Design, UI & Presentations (`skills/design/`)
+### 2. Multi-Agent Orchestration (`skills/orchestration/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Paperclip**](./skills/orchestration/paperclip/) | Self-hosted Node.js/React control plane for orchestrating multi-agent teams with org charts and cost tracking. | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) |
+| [**Arena Skill**](./skills/orchestration/arena-skill/) | Spawns competing sub-agent strategies on hard problems and picks the winner in a bracket. | [Jakeschincariol/arena-skill](https://github.com/Jakeschincariol/arena-skill) |
+
+### 3. Reverse Engineering (`skills/reverse-engineering/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Craft Anything**](./skills/reverse-engineering/craft-anything/) | Pure-Rust clean-room inspection and rebuild engine with 320 CLI/MCP tools. | [storytold/craft-anything](https://github.com/storytold/craft-anything) |
+
+### 4. Security & AppSec (`skills/security/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Shannon**](./skills/security/shannon/) | Code-aware AI security tester for web apps and APIs before production. | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) |
+| [**HexStrike AI**](./skills/security/hexstrike-ai/) | Python MCP server bridging AI agents to security CLI tools in Kali/WSL2/Docker. | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) |
+
+### 5. Design & UI (`skills/design/`)
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -76,62 +93,90 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Screenshot to Code**](./skills/design/screenshot-to-code/) | Converts screenshots, mockups, and wireframes into responsive HTML/React + Tailwind. | [abi/screenshot-to-code](https://github.com/abi/screenshot-to-code) |
 | [**Image-to-Code**](./skills/design/image-to-code-skill/) | Enforces clean viewport hierarchy and avoids cluttered card-in-card nesting. | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
 | [**Uiverse Galaxy**](./skills/design/uiverse/) | 3,000+ pure CSS and Tailwind micro-components with zero npm bloat. | [uiverse-io/galaxy](https://github.com/uiverse-io/galaxy) |
-| [**img2threejs**](./skills/design/img2threejs/) | Generates procedural, animation-ready Three.js 3D models from reference images. | [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) |
-| [**PPT Master**](./skills/design/ppt-master/) | Generates editable `.pptx` PowerPoint decks directly from documents and outlines. | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) |
-| [**Diagram Design**](./skills/design/diagram-design/) | Turns codebases and specs into clean architecture and system diagrams. | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
 
-### 3. Browser Automation & Scraping (`skills/browser-automation/`)
+### 6. Presentations & Diagrams (`skills/presentations-diagrams/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**PPT Master**](./skills/presentations-diagrams/ppt-master/) | Generates editable `.pptx` PowerPoint decks directly from documents and outlines. | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) |
+| [**Diagram Design**](./skills/presentations-diagrams/diagram-design/) | Turns codebases and specs into clean architecture and system diagrams. | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
+
+### 7. 3D Modeling (`skills/3d/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**img2threejs**](./skills/3d/img2threejs/) | Generates procedural, animation-ready Three.js 3D models from reference images. | [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) |
+
+### 8. Browser Automation & Scraping (`skills/browser-automation/`)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**Playwright CLI**](./skills/browser-automation/playwright-cli/) | Token-efficient browser testing and screenshots via CLI without context bloat. | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) |
 | [**Playwright MCP**](./skills/browser-automation/playwright-mcp/) | Structured browser control and accessibility snapshots over MCP. | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) |
 | [**Firecrawl**](./skills/browser-automation/firecrawl/) | 5 skills for scraping, crawling, searching, and turning URLs into clean markdown. | [mendableai/firecrawl](https://github.com/mendableai/firecrawl) |
-| [**Agent Reach**](./skills/browser-automation/agent-reach/) | Zero-API-fee reader for Reddit, X/Twitter, YouTube transcripts, GitHub, and web pages. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
 | [**Apify MCP**](./skills/browser-automation/apify/) | Web scraping, search, and 1,500+ cloud actors via MCP. | [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) |
 
-### 4. Video & Voice (`skills/video-media/`)
+### 9. Web & Social Research (`skills/research/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Last 30 Days**](./skills/research/last30days/) | Aggregates and ranks recent discussions across Reddit, X, Hacker News, YouTube, and GitHub. | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) |
+| [**Agent Reach**](./skills/research/agent-reach/) | Zero-API-fee reader for Reddit, X/Twitter, YouTube transcripts, GitHub, and web pages. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
+
+### 10. Academic & Thesis (`skills/academic/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Academic Research Skills**](./skills/academic/academic-research-skills/) | 5-skill suite for deep research, literature screening, thesis drafting, and peer review simulation. | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) |
+| [**Academic Research Agent**](./skills/academic/academic-research-agent/) | CS Master's/PhD problem definition, novelty validation, and experiment planning. | [ngtiendong/Academic-Research-Agent-Skill](https://github.com/ngtiendong/Academic-Research-Agent-Skill) |
+| [**Book to Skill**](./skills/academic/book-to-skill/) | Converts books, textbooks, and PDFs into modular, on-demand Agent Skills. | [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) |
+
+### 11. Video (`skills/video-media/`)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**HyperFrames**](./skills/video-media/hyperframes/) | HTML/CSS/GSAP-to-video engine for frame-accurate MP4/WebM renders and motion graphics. | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
 | [**OpenMontage**](./skills/video-media/openmontage/) | Multi-agent video production pipeline (research, script, scene plan, assets, edit, render). | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) |
 | [**Brag**](./skills/video-media/brag/) | Reads project code to compose and render automated product launch videos. | [latent-spaces/brag](https://github.com/latent-spaces/brag) |
-| [**VoiceStudio**](./skills/video-media/voicestudio/) | Local-first voice cloning, TTS, Whisper STT, and 600+ language video dubbing with MCP support. | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) |
 | [**Watch**](./skills/video-media/watch/) | Extracts timestamped frames and transcripts from YouTube, Loom, or local video. | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) |
 
-### 5. Gateways & Token Routing (`skills/gateways/`)
+### 12. Voice & Audio (`skills/voice-audio/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**VoiceStudio**](./skills/voice-audio/voicestudio/) | Local-first voice cloning, TTS, Whisper STT, and 600+ language video dubbing with MCP support. | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) |
+| [**Handy**](./skills/voice-audio/handy/) | Offline speech-to-text desktop app using local Whisper/Parakeet models. | [cjpais/Handy](https://github.com/cjpais/Handy) |
+
+### 13. Writing (`skills/writing/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Humanizer**](./skills/writing/humanizer/) | Strips 26 common AI writing tells while preserving facts and voice. | [blader/humanizer](https://github.com/blader/humanizer) |
+
+### 14. Career (`skills/career/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Career Ops**](./skills/career/career-ops/) | Job-description scoring, ATS checks, and CV tailoring pipeline. | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) |
+
+### 15. Gateways & Routing (`skills/gateways/`)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**OmniRoute**](./skills/gateways/omniroute/) | Unified OpenAI-compatible gateway for 375+ providers and 1,400+ models with RTK + Caveman compression. | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) |
 | [**FreeLLMAPI**](./skills/gateways/freellmapi/) | Aggregates free LLM provider endpoints behind a single `/v1` router. | [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) |
 
-### 6. Academic, Research & Writing (`skills/academic/`, `skills/writing/`)
-
-| Skill | What it does | Source |
-|---|---|---|
-| [**Academic Research Skills**](./skills/academic/academic-research-skills/) | 5-skill suite for deep research, literature screening, thesis drafting, and peer review simulation. | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) |
-| [**Academic Research Agent**](./skills/academic/academic-research-agent/) | CS Master's/PhD problem definition, novelty validation, and experiment planning. | [ngtiendong/Academic-Research-Agent-Skill](https://github.com/ngtiendong/Academic-Research-Agent-Skill) |
-| [**Last 30 Days**](./skills/academic/last30days/) | Aggregates and ranks recent discussions across Reddit, X, Hacker News, YouTube, and GitHub. | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) |
-| [**Book to Skill**](./skills/academic/book-to-skill/) | Converts books, textbooks, and PDFs into modular, on-demand Agent Skills. | [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) |
-| [**Humanizer**](./skills/writing/humanizer/) | Strips 26 common AI writing tells while preserving facts and voice. | [blader/humanizer](https://github.com/blader/humanizer) |
-
-### 7. Memory & Automation (`skills/memory/`, `skills/automation/`)
+### 16. Memory (`skills/memory/`)
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**Mem0**](./skills/memory/mem0/) | Persistent cross-session memory for user preferences and project context. | [mem0ai/mem0](https://github.com/mem0ai/mem0) |
-| [**Handy**](./skills/automation/handy/) | Offline speech-to-text desktop app using local Whisper/Parakeet models. | [cjpais/Handy](https://github.com/cjpais/Handy) |
-| [**Career Ops**](./skills/automation/career-ops/) | Job-description scoring, ATS checks, and CV tailoring pipeline. | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) |
-| [**CleanYourTV**](./skills/automation/cleanyourtv/) | Debloats Android TV / Google TV over Wi-Fi ADB. | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) |
 
-### 8. Security & AppSec (`skills/security/`)
+### 17. Device Automation (`skills/automation/`)
 
 | Skill | What it does | Source |
 |---|---|---|
-| [**Shannon**](./skills/security/shannon/) | Code-aware AI security tester for web apps and APIs before production. | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) |
-| [**HexStrike AI**](./skills/security/hexstrike-ai/) | Python MCP server bridging AI agents to security CLI tools in Kali/WSL2/Docker. | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) |
+| [**CleanYourTV**](./skills/automation/cleanyourtv/) | Debloats Android TV / Google TV over Wi-Fi ADB. | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) |
 
 ---
 
@@ -148,16 +193,23 @@ agent-arsenal/
 ├── README.md
 ├── LICENSE
 ├── skills/
-│   ├── coding/             # Ponytail, Caveman, Superpowers, Karpathy, GSD, gstack, Graphify, Craft Anything, Anthropic, Matt Pocock, Vercel, Arena, Paperclip, Find Skills
-│   ├── design/             # Taste-Skill, Unslop, Impeccable, Emil Design Eng, UI/UX Pro Max, Awesome Design MD, Framer Motion, 21st.dev, PPT Master, Diagram Design
-│   ├── browser-automation/ # Playwright CLI/MCP, Firecrawl, Agent Reach, Apify
-│   ├── video-media/        # HyperFrames, OpenMontage, Brag, VoiceStudio, Watch
-│   ├── gateways/           # OmniRoute, FreeLLMAPI
-│   ├── academic/           # Academic Research Skills, Academic Research Agent, Last 30 Days, Book to Skill
-│   ├── writing/            # Humanizer
-│   ├── memory/             # Mem0
-│   ├── automation/         # Handy, Career Ops, CleanYourTV
-│   └── security/           # Shannon, HexStrike AI
+│   ├── coding/                  # Ponytail, Caveman, Superpowers, Karpathy, GSD, gstack, Graphify, Anthropic, Matt Pocock, Vercel, Find Skills
+│   ├── orchestration/           # Paperclip, Arena Skill
+│   ├── reverse-engineering/     # Craft Anything
+│   ├── security/                # Shannon, HexStrike AI
+│   ├── design/                  # Taste-Skill, Unslop, Impeccable, Emil Design Eng, UI/UX Pro Max, Awesome Design MD, Framer Motion, 21st.dev
+│   ├── presentations-diagrams/  # PPT Master, Diagram Design
+│   ├── 3d/                      # img2threejs
+│   ├── browser-automation/      # Playwright CLI/MCP, Firecrawl, Apify
+│   ├── research/                # Last 30 Days, Agent Reach
+│   ├── academic/                # Academic Research Skills, Academic Research Agent, Book to Skill
+│   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch
+│   ├── voice-audio/             # VoiceStudio, Handy
+│   ├── writing/                 # Humanizer
+│   ├── career/                  # Career Ops
+│   ├── gateways/                # OmniRoute, FreeLLMAPI
+│   ├── memory/                  # Mem0
+│   └── automation/              # CleanYourTV
 └── resources/
 ```
 
