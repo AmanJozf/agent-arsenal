@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Self-hosted Google Photos alternative (immich-app/immich) deployed via Docker Compose with automatic phone backups, local ML face/object search, Tailscale remote access, and 3-2-1 backup setup.
+
+REAL EXAMPLE:
+You say: "Use immich to help me deploy a self-hosted photo server on my mini PC with Docker, Tailscale remote access, and automated backups."
+The agent walks you through downloading the official docker-compose.yml and .env, configuring UPLOAD_LOCATION, connecting the mobile app, and setting up automated backups.

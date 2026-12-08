@@ -182,6 +182,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**CleanYourTV**](./skills/automation/cleanyourtv/) | Debloats Android TV / Google TV over Wi-Fi ADB. | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) |
 | [**Homedroid**](./skills/automation/homedroid/) | Turns an old Android 8+ phone into a no-root self-hosted home server (Jellyfin, Immich, Home Assistant, Vaultwarden, Tailscale, etc.). | [sudiptacmd/homedroid](https://github.com/sudiptacmd/homedroid) |
 | [**RustDesk**](./skills/automation/rustdesk/) | Open-source, end-to-end encrypted remote desktop client and self-hosted relay server (`hbbs` + `hbbr`). | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) |
+| [**Immich**](./skills/automation/immich/) | Self-hosted Google Photos alternative via Docker Compose with mobile auto-backup, local ML search, Tailscale access, and 3-2-1 backups. | [immich-app/immich](https://github.com/immich-app/immich) |
 
 ---
 
@@ -214,7 +215,7 @@ agent-arsenal/
 │   ├── career/                  # Career Ops
 │   ├── gateways/                # OmniRoute, FreeLLMAPI
 │   ├── memory/                  # Mem0
-│   └── automation/              # CleanYourTV, Homedroid, RustDesk
+│   └── automation/              # CleanYourTV, Homedroid, RustDesk, Immich
 └── resources/
 ```
 
