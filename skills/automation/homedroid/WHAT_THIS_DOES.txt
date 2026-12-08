@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Guides setup, module selection, SSH/Alpine access, Tailscale/Cloudflare remote access, and battery/background-limit configuration for Homedroid—an open-source app that turns an old Android 8+ phone into a no-root self-hosted home server.
+
+REAL EXAMPLE:
+You have a spare Android phone with 4 GB+ RAM and want to run Jellyfin, Vaultwarden, and Syncthing on it.
+Invoke `homedroid` to follow the APK setup checklist, disable Android background killing, configure Battery guard, and expose services securely over Tailscale.

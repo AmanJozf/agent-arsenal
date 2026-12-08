@@ -177,6 +177,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | Skill | What it does | Source |
 |---|---|---|
 | [**CleanYourTV**](./skills/automation/cleanyourtv/) | Debloats Android TV / Google TV over Wi-Fi ADB. | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) |
+| [**Homedroid**](./skills/automation/homedroid/) | Turns an old Android 8+ phone into a no-root self-hosted home server (Jellyfin, Immich, Home Assistant, Vaultwarden, Tailscale, etc.). | [sudiptacmd/homedroid](https://github.com/sudiptacmd/homedroid) |
 
 ---
 
@@ -209,7 +210,7 @@ agent-arsenal/
 │   ├── career/                  # Career Ops
 │   ├── gateways/                # OmniRoute, FreeLLMAPI
 │   ├── memory/                  # Mem0
-│   └── automation/              # CleanYourTV
+│   └── automation/              # CleanYourTV, Homedroid
 └── resources/
 ```
 
