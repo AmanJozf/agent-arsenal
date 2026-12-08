@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Provides a citation-network literature discovery workflow using ResearchRabbit (researchrabbit.ai) + two-way Zotero sync, plus open-source Semantic Scholar/OpenAlex MCP options for programmatic citation-graph traversal.
+
+REAL EXAMPLE:
+You say: "Use research-rabbit to help me map out earlier and later papers from these 3 seed papers for my thesis literature review."
+The agent guides the seed-to-Zotero citation mapping workflow (or uses open-source Semantic Scholar MCP / Consensus / Exa to traverse references) and feeds results into your thesis bibliography.

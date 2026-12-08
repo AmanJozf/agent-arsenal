@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Connects your agent to Consensus (consensus.app) via its official MCP server (https://mcp.consensus.app/mcp) or REST API to search 400M+ peer-reviewed papers, filter by study quality, and verify academic claims with direct citations.
+
+REAL EXAMPLE:
+You say: "Use consensus to check what peer-reviewed studies say about RAG hallucination rates and verify the claims in my Related Work section."
+The agent queries Consensus, filters for high-quality studies, and returns cited evidence for or against each claim.

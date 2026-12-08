@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Connects your agent to Exa AI (exa.ai) via its official MCP server (https://mcp.exa.ai/mcp or npx exa-mcp-server) or REST API for neural, semantic search across arXiv papers, GitHub repos, and technical docs without SEO spam.
+
+REAL EXAMPLE:
+You say: "Use exa-search to find recent arXiv papers and GitHub implementations on KV-cache compression for long-context LLMs."
+The agent runs semantic search filtered to arxiv.org and github.com and returns primary papers, repos, and clean text excerpts.

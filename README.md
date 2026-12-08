@@ -122,6 +122,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 |---|---|---|
 | [**Last 30 Days**](./skills/research/last30days/) | Aggregates and ranks recent discussions across Reddit, X, Hacker News, YouTube, and GitHub. | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) |
 | [**Agent Reach**](./skills/research/agent-reach/) | Zero-API-fee reader for Reddit, X/Twitter, YouTube transcripts, GitHub, and web pages. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
+| [**Exa Search**](./skills/research/exa-search/) | Neural/semantic search across arXiv papers, GitHub repos, benchmarks, and docs via Exa MCP & API. | [exa.ai](https://exa.ai) |
 
 ### 10. Academic & Thesis (`skills/academic/`)
 
@@ -130,6 +131,8 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Academic Research Skills**](./skills/academic/academic-research-skills/) | 5-skill suite for deep research, literature screening, thesis drafting, and peer review simulation. | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) |
 | [**Academic Research Agent**](./skills/academic/academic-research-agent/) | CS Master's/PhD problem definition, novelty validation, and experiment planning. | [ngtiendong/Academic-Research-Agent-Skill](https://github.com/ngtiendong/Academic-Research-Agent-Skill) |
 | [**Book to Skill**](./skills/academic/book-to-skill/) | Converts books, textbooks, and PDFs into modular, on-demand Agent Skills. | [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) |
+| [**Consensus**](./skills/academic/consensus/) | Peer-reviewed academic search (400M+ papers), study-quality filters, and claim verification via Consensus MCP & API. | [consensus.app](https://consensus.app) |
+| [**ResearchRabbit**](./skills/academic/research-rabbit/) | Citation-network literature mapping (*Earlier/Later/Similar Work*) with Zotero sync and open-source MCP options. | [researchrabbit.ai](https://researchrabbit.ai) |
 
 ### 11. Video (`skills/video-media/`)
 
@@ -202,8 +205,8 @@ agent-arsenal/
 │   ├── presentations-diagrams/  # PPT Master, Diagram Design
 │   ├── 3d/                      # img2threejs
 │   ├── browser-automation/      # Playwright CLI/MCP, Firecrawl, Apify
-│   ├── research/                # Last 30 Days, Agent Reach
-│   ├── academic/                # Academic Research Skills, Academic Research Agent, Book to Skill
+│   ├── research/                # Last 30 Days, Agent Reach, Exa Search
+│   ├── academic/                # Academic Research Skills, Academic Research Agent, Book to Skill, Consensus, ResearchRabbit
 │   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch
 │   ├── voice-audio/             # VoiceStudio, Handy
 │   ├── writing/                 # Humanizer
