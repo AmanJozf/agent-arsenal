@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Guides client setup and Docker self-hosting (hbbs/hbbr) for RustDesk, an open-source TeamViewer/AnyDesk alternative with end-to-end encryption and key-enforced relay security.
+
+REAL EXAMPLE:
+You want private, lag-free remote desktop access between your laptop, home PC, and Android phone without TeamViewer's commercial-use lockouts.
+Invoke `rustdesk` to deploy a key-locked hbbs/hbbr Docker stack with the required TCP/UDP ports and configure your clients with `id_ed25519.pub`.
