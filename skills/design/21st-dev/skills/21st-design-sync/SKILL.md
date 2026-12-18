@@ -1,4 +1,4 @@
-﻿---
+---
 name: 21st-design-sync
 description: >-
   Look at the current project's design (its shadcn / Tailwind CSS variables and
@@ -118,4 +118,3 @@ Share it with the user.
 - Syncing a component **library** to a Claude Design project → that's the
   built-in `/design-sync` skill, a different destination.
 - Publishing a **component** (not a color theme) → use `21st-registry`.
-

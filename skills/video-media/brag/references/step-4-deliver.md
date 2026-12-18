@@ -1,4 +1,4 @@
-﻿# Step 4: Validate, render, and deliver
+# Step 4: Validate, render, and deliver
 
 ## Validate
 
@@ -168,4 +168,3 @@ After everything is done, tell the user:
 - Where the share copy is
 - One sentence on what the video does creatively
 - Optionally: offer to re-roll a scene, change tone, or try a different angle
-

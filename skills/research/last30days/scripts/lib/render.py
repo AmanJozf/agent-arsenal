@@ -24,6 +24,7 @@ from . import (
     meta_ads,
     patent_digest,
     person,
+    person_privacy,
     polymarket,
     proxy,
     reddit_refs,
@@ -239,6 +240,7 @@ def render_discovery(report: schema.DiscoveryReport) -> str:
 SOURCE_LABELS = {
     "reddit": "Reddit",
     "youtube": "YouTube",
+    "podcasts": "Podcasts",
     "tiktok": "TikTok",
     "instagram": "Instagram",
     "grounding": "Web",
@@ -376,7 +378,7 @@ def render_library_search(
         "",
     ]
     for (topic, published), run_matches in groups.items():
-        lines.extend([f"## {topic} - {published.isoformat()}", ""])
+        lines.extend([f"## {_safe_title(topic)} - {published.isoformat()}", ""])
         for match in run_matches:
             label = "Saved brief" if match.source_kind == "brief" else "Store sighting"
             engagement = ""
@@ -384,7 +386,7 @@ def render_library_search(
                 engagement = (
                     f"; {_format_library_engagement(match.engagement)} engagement"
                 )
-            lines.append(f"- **{label}:** {match.headline}{engagement}")
+            lines.append(f"- **{label}:** {_safe_title(match.headline)}{engagement}")
             if match.snippet and match.snippet != match.headline:
                 lines.append(f"  {match.snippet}")
             location = match.url or match.source_path
@@ -727,16 +729,18 @@ def _coerce_numeric(value: object) -> int | float | None:
     return None
 
 
-def _format_polymarket_pct(price: object) -> str | None:
+def _polymarket_probability(price: object) -> float | None:
     if not _is_finite_number(price):
         return None
-    try:
-        numeric = float(price)
-        scaled = numeric * 100.0
-    except OverflowError:
+    numeric = float(price)
+    return numeric if 0.0 <= numeric <= 1.0 else None
+
+
+def _format_polymarket_pct(price: object) -> str | None:
+    numeric = _polymarket_probability(price)
+    if numeric is None:
         return None
-    if not math.isfinite(scaled):
-        return None
+    scaled = numeric * 100.0
     return f"{scaled:.0f}%" if numeric >= 0.1 else f"{scaled:.1f}%"
 
 
@@ -839,6 +843,13 @@ def _clusters_for_register(
                 )
             )
         )
+        if getattr(report.query_plan, "person_run", False):
+            # Keep the pipeline's person-run order: Amazon product clusters
+            # rank after the person's own posts and company news.
+            clusters = (
+                [c for c in clusters if not schema.is_amazon_only_cluster(c)]
+                + [c for c in clusters if schema.is_amazon_only_cluster(c)]
+            )
     return clusters[: audience.budget_for("clusters", fallback_limit)]
 
 
@@ -2066,6 +2077,7 @@ def render_full(report: schema.Report, save_path: str | None = None) -> str:
         "reddit",
         "x",
         "youtube",
+        "podcasts",
         "tiktok",
         "instagram",
         "threads",
@@ -2802,8 +2814,15 @@ _PERSON_SHORT_CHARS = 120
 _PERSON_HEADLINE_CHARS = 200
 _PERSON_BIO_CHARS = 500
 _PERSON_POST_CHARS = 240
+_PERSON_ABOUT_CHARS = 800
+_PERSON_ROLE_DESC_CHARS = 800
+_PERSON_PRIOR_DESC_CHARS = 400
 _PERSON_ROLES_SHOWN = 2
+_PERSON_PRIOR_SHOWN = 4
+_PERSON_SIDE_SHOWN = 4
+_PERSON_EDUCATION_SHOWN = 2
 _PERSON_LINKS_SHOWN = 6
+# Dated posts shown in the block: in-window feed posts, then older activity.
 _PERSON_OLDER_SHOWN = 6
 # Fewer first-party items than this in the window and older activity shows.
 _PERSON_THIN_WINDOW = 3
@@ -2812,6 +2831,7 @@ _PERSON_BIO_FENCE = re.compile(r"^\s*<untrusted_content>\s*|\s*</untrusted_conte
 _LINKEDIN_STATUS_LINES = {
     person.LINKEDIN_CHECKED: "LinkedIn: checked",
     person.LINKEDIN_NO_KEY: "LinkedIn: not checked (no key)",
+    person.LINKEDIN_EXCLUDED: "LinkedIn: not checked (excluded)",
 }
 
 
@@ -2834,16 +2854,19 @@ def _person_links(profile_artifact: dict, profile: dict, bio: dict) -> list[str]
     """Handles and sites the profile or bio page named, each made safe."""
     links: list[str] = []
     handles = profile_artifact.get("derived_handles")
+    searched = profile_artifact.get("searched_handles")
+    searched = set(searched) if isinstance(searched, list) else set()
     for key, value in (handles if isinstance(handles, dict) else {}).items():
         value = str(value or "").strip()
         if not value:
             continue
+        hedge = " (likely match, found by name search)" if key in searched else ""
         if value.lower().startswith(("http://", "https://")):
             links.append(_markdown_url_link(value))
         elif key == "x":
-            links.append("X @" + _person_text(value.lstrip("@"), _PERSON_SHORT_CHARS))
+            links.append("X @" + _person_text(value.lstrip("@"), _PERSON_SHORT_CHARS) + hedge)
         elif key == "github":
-            links.append("GitHub " + _person_text(value, _PERSON_SHORT_CHARS))
+            links.append("GitHub " + _person_text(value, _PERSON_SHORT_CHARS) + hedge)
         else:
             links.append(_person_text(f"{key} {value}", _PERSON_SHORT_CHARS))
     for url in [*(bio.get("links") or []), *(profile.get("websites") or [])]:
@@ -2853,21 +2876,218 @@ def _person_links(profile_artifact: dict, profile: dict, bio: dict) -> list[str]
     return [link for link in links if link][:_PERSON_LINKS_SHOWN]
 
 
+def _person_quote(value: object, limit: int) -> str:
+    """Free text the person or a site wrote, sanitized of private details,
+    made inert, and fenced in quotes so it reads as quoted, not as fact."""
+    text = _person_text(
+        person_privacy.sanitize_text(_PERSON_BIO_FENCE.sub("", str(value or ""))), limit
+    )
+    return f'"{text}"' if text else ""
+
+
+def _person_role_text(role: dict) -> str:
+    title = _person_text(role.get("title"), _PERSON_SHORT_CHARS)
+    company = _person_text(role.get("company"), _PERSON_SHORT_CHARS)
+    return " at ".join(part for part in (title, company) if part)
+
+
+def _person_span(role: dict) -> str:
+    start, end = role.get("start") or "", role.get("end") or ""
+    if role.get("current") or not end:
+        return f"since {start}" if start else ""
+    return f"{start} - {end}" if start else f"until {end}"
+
+
+def _person_career_lines(profile: dict) -> list[str]:
+    """Current roles, dated prior roles, side roles, education, about and
+    location, each capped and inert."""
+    out: list[str] = []
+    career = person.career_roles(profile)
+    for role in career["current"][:_PERSON_ROLES_SHOWN]:
+        text = _person_role_text(role)
+        if not text:
+            continue
+        start = role.get("start")
+        out.append(f"- Current role: {text}{f', since {start}' if start else ''} (LinkedIn)")
+        description = _person_text(
+            person_privacy.sanitize_text(role.get("description")), _PERSON_ROLE_DESC_CHARS
+        )
+        if description:
+            out.append(f"  - {description}")
+    prior = []
+    for role in career["prior"][:_PERSON_PRIOR_SHOWN]:
+        text = _person_role_text(role)
+        if not text:
+            continue
+        span = _person_span(role)
+        line = f"  - {text}{f' ({span})' if span else ''}"
+        description = _person_text(
+            person_privacy.sanitize_text(role.get("description")), _PERSON_PRIOR_DESC_CHARS
+        )
+        prior.append(line + (f": {description}" if description else ""))
+    if prior:
+        out.append("- Earlier roles (LinkedIn), newest first:")
+        out.extend(prior)
+    side = []
+    for role in career["side"][:_PERSON_SIDE_SHOWN]:
+        text = _person_role_text(role)
+        span = _person_span(role)
+        if text:
+            side.append(f"  - {text} ({role['kind']}{f', {span}' if span else ''})")
+    if side:
+        out.append(
+            "- Board, advisor and investor roles (LinkedIn), not the person's operating job:"
+        )
+        out.extend(side)
+    schools = []
+    for row in [r for r in profile.get("education") or [] if isinstance(r, dict)]:
+        school = _person_text(row.get("school"), _PERSON_SHORT_CHARS)
+        if not school:
+            continue
+        parts = [school] + [
+            text for text in (
+                _person_text(row.get("degree"), _PERSON_SHORT_CHARS),
+                _person_text(row.get("field"), _PERSON_SHORT_CHARS),
+            ) if text
+        ]
+        years = "-".join(
+            str(year) for year in (row.get("start_year"), row.get("end_year"))
+            if isinstance(year, int) and not isinstance(year, bool)
+        )
+        schools.append(", ".join(parts) + (f" ({years})" if years else ""))
+        if len(schools) == _PERSON_EDUCATION_SHOWN:
+            break
+    if schools:
+        out.append("- Education: " + "; ".join(schools))
+    about = _person_quote(profile.get("about"), _PERSON_ABOUT_CHARS)
+    if about:
+        out.append(f"- About (LinkedIn), quoted as written: {about}")
+    location = _person_text(person_privacy.city_or_metro(profile.get("location")), _PERSON_SHORT_CHARS)
+    if location:
+        out.append(f"- Location: {location}")
+    return out
+
+
+def _person_feed_posts(profile_artifact: dict, report: schema.Report) -> tuple[list[dict], list[dict]]:
+    """The person's authored feed posts as (in the window, older), each
+    newest first. A post the pipeline did not mark is placed by its date."""
+    inside: list[dict] = []
+    older: list[dict] = []
+    for post in profile_artifact.get("feed_posts") or []:
+        if not isinstance(post, dict):
+            continue
+        day = _person_date(str(post.get("date") or "")[:10])
+        if not day:
+            continue
+        in_window = post.get("in_window")
+        if not isinstance(in_window, bool):
+            in_window = report.range_from <= day <= report.range_to
+        if in_window:
+            inside.append(post)
+        elif day < report.range_from:
+            older.append(post)
+    inside.sort(key=lambda post: str(post.get("date") or ""), reverse=True)
+    older.sort(key=lambda post: str(post.get("date") or ""), reverse=True)
+    return inside, older
+
+
+def _person_feed_line(post: dict, with_feed: bool) -> str:
+    parts = [_person_date(str(post.get("date") or "")[:10]) or "undated"]
+    title = _person_text(post.get("title"), _PERSON_POST_CHARS)
+    if with_feed:
+        feed = _person_text(post.get("feed"), _PERSON_SHORT_CHARS)
+        title = f"{feed}: {title}" if feed and title else (feed or title)
+    link = _markdown_url_link(str(post.get("url") or ""))
+    parts.extend(part for part in (title, link) if part)
+    return "  - " + " | ".join(parts)
+
+
+_PERSON_BACKGROUND_STATUS_LINES = {
+    "not checked": "- Older background: not checked, the web search was unavailable.",
+    "skipped, no time left": "- Older background: not checked, no time was left.",
+    "partly checked": "- Older background: partly checked, some web searches were unavailable.",
+}
+
+
+def _person_background_lines(background: object) -> list[str]:
+    """Open-web pages about the person, listed by the date their own
+    metadata gives, or as undated. Background, never this window's news."""
+    if not isinstance(background, dict):
+        return []
+    out: list[str] = []
+    status_line = _PERSON_BACKGROUND_STATUS_LINES.get(str(background.get("status") or ""))
+    if status_line:
+        out.append(status_line)
+    dated: list[tuple[str, str]] = []
+    undated: list[str] = []
+    for page in background.get("pages") or []:
+        if not isinstance(page, dict):
+            continue
+        parts = [
+            text for text in (
+                _person_text(page.get("title"), _PERSON_SHORT_CHARS),
+                _person_quote(page.get("snippet"), _PERSON_POST_CHARS),
+                _markdown_url_link(str(page.get("url") or "")),
+            ) if text
+        ]
+        if not parts:
+            continue
+        day = _person_date(page.get("date"))
+        if day:
+            dated.append((day, "  - " + " | ".join([day, *parts])))
+        else:
+            undated.append("  - " + " | ".join(parts))
+    if dated:
+        out.append(
+            "- Older background, dated (open web, dated by each page's own metadata; "
+            "background, not this window's news):"
+        )
+        out.extend(line for _day, line in sorted(dated, key=lambda pair: pair[0], reverse=True))
+    if undated:
+        out.append("- Older background, undated (open web, date unknown; background, not news):")
+        out.extend(undated)
+    return out
+
+
+def _hedge_detail(profile_artifact: dict) -> str:
+    """What a name-only match was, and was not, checked against."""
+    companies = [
+        _person_text(name, _PERSON_SHORT_CHARS) for name in profile_artifact.get("host_company_names") or []
+    ]
+    companies = [name for name in companies if name]
+    if companies and profile_artifact.get("host_company_unmatched"):
+        return "no current operating role matched " + ", ".join(companies)
+    if companies:
+        return "it was not checked against " + ", ".join(companies)
+    return "no employer or company was given to check the profile against"
+
+
 def _person_profile_block(report: schema.Report) -> list[str]:
     """What a person run's own lanes found, printed before the ranked evidence.
 
     Present only when the run carries the ``person_profile`` artifact. Every
-    field that came from LinkedIn, the employer's site or a post is remote
-    text: each goes through ``_person_text`` with its own cap, and each URL
-    through ``_markdown_url_link``. The LinkedIn line names the one status the
-    run reached; only "checked" makes an in-window post count of zero real.
-    Older posts are listed here and never join the ranked evidence.
+    field that came from LinkedIn, the employer's site, the person's own
+    site or a post is remote text: each goes through ``_person_text`` with
+    its own cap, free text through the privacy sanitizer too, and each URL
+    through ``_markdown_url_link``. The LinkedIn line names the one status
+    the run reached; only "checked" makes an in-window post count of zero
+    real. A hedged identity (a name-only likely match) is labeled as such
+    and otherwise shown like a confirmed one; an uncertain one shows no
+    profile facts at all. Older posts are listed here and
+    never join the ranked evidence.
     """
     profile_artifact = (report.artifacts or {}).get("person_profile")
     if not isinstance(profile_artifact, dict):
         return []
     profile = profile_artifact.get("profile") if isinstance(profile_artifact.get("profile"), dict) else {}
     bio = profile_artifact.get("bio") if isinstance(profile_artifact.get("bio"), dict) else {}
+    site = (
+        profile_artifact.get("personal_site")
+        if isinstance(profile_artifact.get("personal_site"), dict) else {}
+    )
+    identity = profile_artifact.get("identity_status")
+    hedged = identity == person.IDENTITY_HEDGED
+    uncertain = identity == person.IDENTITY_UNCERTAIN
     out = ["## Person Profile", ""]
 
     basis = []
@@ -2886,9 +3106,17 @@ def _person_profile_block(report: schema.Report) -> list[str]:
             _person_text(b, _PERSON_HEADLINE_CHARS) for b in profile_artifact.get("match_basis") or []
         ) if text
     )
-    if profile_artifact.get("identity_weak") or not basis:
-        line = (
-            "- Identity: uncertain. Nothing beyond the name ties these results to this "
+    reason = _person_text(profile_artifact.get("identity_reason"), _PERSON_HEADLINE_CHARS)
+    if hedged:
+        line = "- Identity: not verified, matched on name only; " + _hedge_detail(profile_artifact) + "."
+        if basis:
+            line += " Basis: " + "; ".join(basis) + "."
+        out.append(line)
+    elif uncertain or profile_artifact.get("identity_weak") or not basis:
+        line = "- Identity: uncertain"
+        line += f": {reason}." if uncertain and reason else "."
+        line += (
+            " Nothing beyond the name ties these results to this "
             "person; adding an employer (`--employer`) or a LinkedIn URL (`--linkedin`) "
             "would sharpen it."
         )
@@ -2898,37 +3126,50 @@ def _person_profile_block(report: schema.Report) -> list[str]:
     else:
         out.append("- Identity basis: " + "; ".join(basis) + ".")
 
-    roles = [role for role in profile.get("current_roles") or [] if isinstance(role, dict)]
-    for role in roles[:_PERSON_ROLES_SHOWN]:
-        title = _person_text(role.get("title"), _PERSON_SHORT_CHARS)
-        company = _person_text(role.get("company"), _PERSON_SHORT_CHARS)
-        text = " at ".join(part for part in (title, company) if part)
-        if text:
-            start = _person_date(role.get("start_date"))
-            out.append(f"- Current role: {text}{f', since {start}' if start else ''} (LinkedIn)")
-    headline = _person_text(profile.get("headline"), _PERSON_HEADLINE_CHARS)
-    if headline:
-        out.append(f"- LinkedIn headline: {headline}")
-
-    # The bio arrives fenced. The fence is dropped rather than copied or
-    # doubled; the text inside is made inert like every other remote field.
-    bio_text = _person_text(
-        _PERSON_BIO_FENCE.sub("", str(bio.get("bio") or "")), _PERSON_BIO_CHARS
-    )
-    if bio_text:
-        source = _markdown_url_link(str(bio.get("url") or ""))
-        out.append(f"- Bio: {bio_text}" + (f" (source: {source})" if source else ""))
-
-    links = _person_links(profile_artifact, profile, bio)
-    if links:
-        out.append(
-            "- Links found on the profile or bio page, not confirmed as this person's: "
-            + ", ".join(links)
+    trusted = not uncertain
+    if not uncertain:
+        out.extend(_person_career_lines(profile))
+        headline = _person_text(
+            person_privacy.sanitize_headline(profile.get("headline")), _PERSON_HEADLINE_CHARS
         )
+        if headline:
+            out.append(f"- LinkedIn headline: {headline}")
+
+    if trusted:
+        # The bio arrives fenced. The fence is dropped rather than copied or
+        # doubled; the text inside is made inert like every other remote field.
+        bio_text = _person_text(
+            _PERSON_BIO_FENCE.sub("", str(bio.get("bio") or "")), _PERSON_BIO_CHARS
+        )
+        if bio_text:
+            source = _markdown_url_link(str(bio.get("url") or ""))
+            out.append(f"- Bio: {bio_text}" + (f" (source: {source})" if source else ""))
+        site_bio = _person_quote(site.get("bio"), _PERSON_BIO_CHARS)
+        if site_bio:
+            source = _markdown_url_link(str(site.get("url") or ""))
+            out.append(
+                "- Bio from the person's own site"
+                + (f" ({source})" if source else "")
+                + f", quoted as written: {site_bio}"
+            )
+
+        links = _person_links(profile_artifact, profile, bio)
+        if links:
+            out.append(
+                (
+                    "- Links found on the profile, bio page or by name search, not confirmed as this person's: "
+                    if profile_artifact.get("searched_handles")
+                    else "- Links found on the profile or bio page, not confirmed as this person's: "
+                )
+                + ", ".join(links)
+            )
 
     status = profile_artifact.get("linkedin_status") or person.LINKEDIN_NO_KEY
     checked = status == person.LINKEDIN_CHECKED
+    posts_read = checked and trusted and bool(profile_artifact.get("posts_read"))
     line = "- " + _LINKEDIN_STATUS_LINES.get(status, f"LinkedIn: {_person_text(status, 40)}")
+    if posts_read:
+        line += ", posts read"
     if not checked:
         line += "; LinkedIn activity unknown"
     mismatch = _person_text(profile_artifact.get("linkedin_mismatch"), _PERSON_HEADLINE_CHARS)
@@ -2939,43 +3180,72 @@ def _person_profile_block(report: schema.Report) -> list[str]:
     out.append(line + ".")
 
     first_party = int(profile_artifact.get("first_party_in_window") or 0)
-    if checked and profile_artifact.get("posts_read"):
+    in_window_posts = int(profile_artifact.get("in_window_posts") or 0)
+    sources = "LinkedIn, the person's own blog feed, resolved X and GitHub"
+    if posts_read:
         out.append(
-            f"- LinkedIn posts in the window: {int(profile_artifact.get('in_window_posts') or 0):,}. "
-            f"First-party items in the window (LinkedIn, resolved X and GitHub): {first_party:,}."
+            f"- LinkedIn posts in the window: {in_window_posts:,}. "
+            f"First-party items in the window ({sources}): {first_party:,}."
         )
-    elif checked and int(profile_artifact.get("in_window_posts") or 0):
+    elif checked and in_window_posts:
         out.append(
-            f"- LinkedIn posts in the window: at least {int(profile_artifact.get('in_window_posts') or 0):,}, "
+            f"- LinkedIn posts in the window: at least {in_window_posts:,}, "
             "the posts read did not finish. "
-            f"First-party items in the window (LinkedIn, resolved X and GitHub): {first_party:,}."
+            f"First-party items in the window ({sources}): {first_party:,}."
         )
     elif checked:
         out.append(
             "- LinkedIn posts in the window: unknown, the posts read did not finish. "
-            f"First-party items in the window (resolved X and GitHub): {first_party:,}."
+            f"First-party items in the window ({sources}): {first_party:,}."
         )
     else:
         out.append(
             "- LinkedIn posts in the window: unknown, LinkedIn was not read. "
-            f"First-party items in the window (resolved X and GitHub): {first_party:,}."
+            f"First-party items in the window ({sources}): {first_party:,}."
         )
 
-    older = [post for post in profile_artifact.get("older_posts") or [] if isinstance(post, dict)]
+    if not trusted:
+        older_linkedin: list[dict] = []
+        feed_inside, feed_older = [], []
+    else:
+        older_linkedin = [post for post in profile_artifact.get("older_posts") or [] if isinstance(post, dict)]
+        feed_inside, feed_older = _person_feed_posts(profile_artifact, report)
+    shown = 0
+    feeds: dict[str, list[dict]] = {}
+    for post in feed_inside[:_PERSON_OLDER_SHOWN]:
+        feeds.setdefault(_person_text(post.get("feed"), _PERSON_SHORT_CHARS) or "the person's own feed", []).append(post)
+    for feed, posts in feeds.items():
+        out.append(f"- Posts from {feed} in this window:")
+        out.extend(_person_feed_line(post, with_feed=False) for post in posts)
+        shown += len(posts)
+
+    older = [("linkedin", post) for post in older_linkedin] + [("feed", post) for post in feed_older]
+    older.sort(key=lambda pair: _person_date(str(pair[1].get("date") or "")[:10]), reverse=True)
+    older = older[: max(0, _PERSON_OLDER_SHOWN - shown)]
     if older and first_party < _PERSON_THIN_WINDOW:
+        where = " and ".join(
+            name for name, kind in (("LinkedIn", "linkedin"), ("the person's own blog feed", "feed"))
+            if any(k == kind for k, _ in older)
+        )
         out.append(
-            f"- Older activity on LinkedIn, from before this window opened on {report.range_from} "
+            f"- Older activity on {where}, from before this window opened on {report.range_from} "
             "and not part of this window's findings:"
         )
-        for post in older[:_PERSON_OLDER_SHOWN]:
+        for kind, post in older:
+            if kind == "feed":
+                out.append(_person_feed_line(post, with_feed=True))
+                continue
             parts = [
                 (_person_date(post.get("date")) or "undated")
                 + (" (reshare)" if post.get("is_reshare") else "")
             ]
-            text = _person_text(post.get("text"), _PERSON_POST_CHARS)
+            text = _person_text(person_privacy.sanitize_text(post.get("text")), _PERSON_POST_CHARS)
             link = _markdown_url_link(str(post.get("url") or ""))
             parts.extend(part for part in (text, link) if part)
             out.append("  - " + " | ".join(parts))
+
+    if trusted:
+        out.extend(_person_background_lines(profile_artifact.get("background")))
 
     counts = profile_artifact.get("dropped_counts")
     dropped = {
@@ -3218,10 +3488,18 @@ def _render_candidate(
     *,
     digest_urls: Collection[str] = (),
 ) -> list[str]:
-    primary = schema.candidate_primary_item(candidate)
+    search_item = schema.github_search_item(candidate)
+    primary = search_item or schema.candidate_primary_item(candidate)
+    duration_label = None
+    if primary and primary.source == "podcasts":
+        raw_dur = (primary.metadata or {}).get("duration_seconds")
+        if _is_finite_number(raw_dur) and int(raw_dur) >= 60:
+            duration_label = f"{int(raw_dur) // 60}m"
     detail_parts = [
         _format_date(primary),
+        schema.github_search_status(search_item),
         _format_actor(primary),
+        duration_label,
         _format_engagement(primary),
         f"score:{candidate.final_score:.0f}",
     ]
@@ -3264,40 +3542,74 @@ def _render_candidate(
     in_digest = bool(
         primary and primary.source == "jobs" and candidate.url in digest_urls
     )
-    if candidate.snippet and not in_digest:
+    comments = _top_comments_list(primary)
+    evidence = candidate.snippet
+    if search_item and comments:
+        body = search_item.metadata.get("github_search_body")
+        if isinstance(body, str):
+            evidence = body
+    if evidence and not in_digest:
         lines.append(
-            f"   - Evidence: {_format_untrusted_evidence(candidate.snippet, 360)}"
+            f"   - Evidence: {_format_untrusted_evidence(evidence, 360)}"
+        )
+    if review := schema.github_review_evidence(search_item):
+        label, excerpt, url = review
+        lines.append(
+            f"   - {_safe_title(label)}: {_format_untrusted_evidence(excerpt, 300)} — {_markdown_url_link(url)}"
         )
     comment_source = _comment_source(primary) if primary else None
-    for tc in _top_comments_list(primary):
+    for tc in comments:
         excerpt = str(tc.get("excerpt") or tc.get("body") or tc.get("text") or "")
         vote_label = _vote_label_for(comment_source) if comment_source else "upvotes"
         attribution = _comment_attribution(comment_source, tc.get("author"))
         vote_part = _format_vote_part(tc.get("score", ""), vote_label)
-        # HN comment lines carry their own link: the candidate URL above is
-        # the article, not where the quote was said.
-        hn_link = (
+        # Link feedback to its discussion, separately from the submission above.
+        comment_link = (
             _sanitize_url_for_single_line_output(_comment_link(primary, tc))
-            if primary is not None and primary.source == "hackernews"
+            if primary is not None and (primary.source == "hackernews" or search_item is not None)
             else ""
         )
         lines.append(
             f"   - {attribution}{vote_part}: "
             f"{_format_untrusted_evidence(excerpt.strip(), 240)}"
-            + (f" — {hn_link}" if hn_link else "")
+            + (f" — {comment_link}" if comment_link else "")
         )
     for post in _digg_posts_for(primary):
         lines.append(f"   - {_format_digg_quote(post)}")
     insight = _comment_insight(primary)
     if insight:
         lines.append(f"   - Insight: {_format_untrusted_evidence(insight, 220)}")
-    highlights = _transcript_highlights(primary)
-    if highlights:
+    ts_highlights = _timestamped_highlights(primary)
+    if ts_highlights:
         lines.append(
-            "   - Highlights (auto-generated transcript; may contain transcription errors):"
+            "   - Highlights (timestamped transcript; may contain transcription errors):"
         )
-        for hl in highlights:
-            lines.append(f'     - "{_format_untrusted_evidence(hl, 200)}"')
+        for entry in ts_highlights:
+            ts_label = _format_timestamp_mmss(entry.get("start_seconds"))
+            safe_url = _validated_youtube_timestamp_url(str(entry.get("url") or ""), "")
+            # ``ts_label`` is engine-formatted digits/colons only; gate link
+            # emission through ``_markdown_url_link`` so untrusted URLs never
+            # become active Markdown links.
+            if safe_url and _markdown_url_link(safe_url).startswith("["):
+                ts_part = f"[{ts_label}]({safe_url})"
+            else:
+                ts_part = f"[{ts_label}]"
+            chapter = _safe_title(str(entry.get("chapter") or ""))
+            if entry.get("chapter_only"):
+                label = chapter or _safe_title(str(entry.get("text") or ""))
+                lines.append(f"     - {ts_part} chapter: {label}")
+            else:
+                chapter_part = f" ({chapter})" if chapter else ""
+                excerpt_text = _format_untrusted_evidence(str(entry.get("text") or ""), 200)
+                lines.append(f'     - {ts_part}{chapter_part}: "{excerpt_text}"')
+    else:
+        highlights = _transcript_highlights(primary)
+        if highlights:
+            lines.append(
+                "   - Highlights (auto-generated transcript; may contain transcription errors):"
+            )
+            for hl in highlights:
+                lines.append(f'     - "{_format_untrusted_evidence(hl, 200)}"')
     return lines
 
 
@@ -3384,15 +3696,17 @@ def _polymarket_market_name(question: str, label: object) -> tuple[str, bool]:
         return "", True
     label = ("" if label is None else str(label)).strip()
     label_key = _polymarket_name_key(label)
+    if label_key == "no":
+        return f"{descriptor}: {label}", False
     descriptor_key = _polymarket_name_key(descriptor)
     descriptor_lead = descriptor_key.split()[0] if descriptor_key else ""
 
-    # The label adds nothing when it is empty, a binary Yes/No proxy, a bare
+    # The label adds nothing when it is empty, an affirmative Yes, a bare
     # article ("an"/"the"), the descriptor's leading token, or a copy of the
     # question cut short ("Jensen Huang announced resignation or re").
     if (
         not label_key
-        or label_key in ("yes", "no", "a", "an", "the")
+        or label_key in ("yes", "a", "an", "the")
         or label_key == descriptor_lead
         or descriptor_key.startswith(label_key)
         or _polymarket_name_key(question.rstrip("?")).startswith(label_key)
@@ -3451,10 +3765,10 @@ def _polymarket_headline(item: schema.SourceItem) -> tuple[str, float, str] | No
     if not isinstance(headline, dict):
         return None
     question = str(headline.get("question") or "").strip()
-    price = headline.get("price")
-    if not question or not _is_finite_number(price):
+    price = _polymarket_probability(headline.get("price"))
+    if not question or price is None:
         return None
-    return question, float(price), " ".join(str(headline.get("label") or "").split())
+    return question, price, " ".join(str(headline.get("label") or "").split())
 
 
 def _polymarket_names_topic(item: schema.SourceItem, topic: str) -> bool:
@@ -3867,6 +4181,13 @@ _FOOTER_SOURCES: list[tuple[str, str, str, str, list[tuple[str, str]]]] = [
         "video",
         [("views", "views")],
     ),  # transcripts appended below in _build_source_footer_lines
+    (
+        "podcasts",
+        "🎙️",
+        "Podcasts",
+        "episode",
+        [("views", "views")],
+    ),  # transcripts appended below in _build_source_footer_lines
     ("tiktok", "🎵", "TikTok", "video", [("views", "views"), ("likes", "likes")]),
     ("instagram", "📸", "Instagram", "reel", [("views", "views"), ("likes", "likes")]),
     ("threads", "🧵", "Threads", "post", [("likes", "likes"), ("replies", "replies")]),
@@ -3921,6 +4242,7 @@ _FOOTER_SOURCES: list[tuple[str, str, str, str, list[tuple[str, str]]]] = [
             ("open_issues", "open issues/PRs"),
             ("total_prs", "total PRs"),
             ("contributed_prs", "contributed PRs"),
+            ("sampled_contributed_prs", "sampled contributed PRs"),
             ("comments", "comments"),
         ],
     ),
@@ -4088,6 +4410,14 @@ def _build_source_footer_lines(
             continue
         parts: list[str] = []
         counted = _on_topic_items(report, items)
+        if source_key == "instagram":
+            kinds = [(item.metadata or {}).get("instagram_media_type", "reel") for item in items]
+            if any(kind in ("photo", "carousel", "video") for kind in kinds):
+                item_word = "post"
+                for kind in ("photo", "carousel", "video", "reel"):
+                    count = kinds.count(kind)
+                    if count:
+                        parts.append(f"{count} {kind}{'s' if count != 1 else ''}")
         for eng_key, word in engagement_fields:
             total = _sum_engagement(counted, eng_key)
             if total > 0 and _is_finite_number(total):
@@ -4099,12 +4429,16 @@ def _build_source_footer_lines(
         # (typically caused by a stale yt-dlp binary) is visible at the conclusion
         # surface. Hiding zero converts a problem signal into an absence; the very
         # case that needs to be loud is the one previously omitted from the footer.
-        if source_key == "youtube":
+        if source_key in ("youtube", "podcasts"):
             with_transcripts = sum(
                 1
                 for it in items
                 if (
-                    it.metadata.get("transcript_highlights")
+                    any(
+                        isinstance(h, dict) and not h.get("chapter_only")
+                        for h in (it.metadata.get("timestamped_highlights") or [])
+                    )
+                    or it.metadata.get("transcript_highlights")
                     or it.metadata.get("transcript_snippet")
                 )
             )
@@ -4808,6 +5142,7 @@ ENGAGEMENT_DISPLAY: dict[str, list[tuple[str, str]]] = {
     "reddit": [("score", "pts"), ("num_comments", "cmt")],
     "x": [("likes", "likes"), ("reposts", "rt"), ("replies", "re")],
     "youtube": [("views", "views"), ("likes", "likes"), ("comments", "cmt")],
+    "podcasts": [("views", "views"), ("likes", "likes"), ("comments", "cmt")],
     "tiktok": [("views", "views"), ("likes", "likes"), ("comments", "cmt")],
     "instagram": [("views", "views"), ("likes", "likes"), ("comments", "cmt")],
     "threads": [("likes", "likes"), ("replies", "re")],
@@ -4828,6 +5163,7 @@ ENGAGEMENT_DISPLAY: dict[str, list[tuple[str, str]]] = {
         ("open_issues", "open"),
         ("total_prs", "PRs"),
         ("contributed_prs", "contrib"),
+        ("sampled_contributed_prs", " sampled PRs"),
         ("comments", "cmt"),
     ],
     "perplexity": [("citations", "cite")],
@@ -4936,6 +5272,7 @@ def _top_actor_summary(
         "reddit": "communities",
         "grounding": "domains",
         "youtube": "channels",
+        "podcasts": "shows",
         "hackernews": "domains",
     }.get(source, "voices")
     if source in _STATS_VOICE_HANDLE_SOURCES:
@@ -5097,7 +5434,7 @@ def _raw_actor(item: schema.SourceItem) -> str | None:
         return f"r/{item.container}"
     if item.source in {"x", "bluesky", "truthsocial"} and item.author:
         return f"@{item.author.lstrip('@')}"
-    if item.source == "youtube" and item.author:
+    if item.source in ("youtube", "podcasts") and item.author:
         return item.author
     if item.container and item.container != "Polymarket":
         return item.container
@@ -5147,6 +5484,7 @@ def _format_explanation(candidate: schema.Candidate) -> str | None:
 _TOP_COMMENT_MIN_SCORE: dict[str, int] = {
     "reddit": 10,
     "youtube": 50,
+    "podcasts": 50,
     "tiktok": 500,
     "instagram": 5,
     # Zero, not a tuned floor: the Algolia items endpoint returns points=null
@@ -5168,6 +5506,7 @@ _TOP_COMMENT_VOTE_LABEL: dict[str, str] = {
     "devto": "replies",
     "juejin": "likes",
     "youtube": "likes",
+    "podcasts": "likes",
     "tiktok": "likes",
     "instagram": "likes",
 }
@@ -5355,12 +5694,58 @@ def _format_digg_quote(post: dict, body_limit: int = 200) -> str:
 
 
 def _transcript_highlights(item: schema.SourceItem | None) -> list[str]:
-    if not item or item.source != "youtube":
+    if not item or item.source not in ("youtube", "podcasts"):
         return []
     raw = (item.metadata or {}).get("transcript_highlights")
     if not isinstance(raw, (list, tuple)):
         return []
     return [hl for hl in raw if isinstance(hl, str) and hl.strip()][:5]
+
+
+def _format_timestamp_mmss(seconds: object) -> str:
+    """Format nonnegative seconds as MM:SS or H:MM:SS."""
+    if not _is_finite_number(seconds):
+        return "0:00"
+    total = max(0, int(seconds))
+    hours, rem = divmod(total, 3600)
+    minutes, secs = divmod(rem, 60)
+    if hours:
+        return f"{hours}:{minutes:02d}:{secs:02d}"
+    return f"{minutes}:{secs:02d}"
+
+
+def _validated_youtube_timestamp_url(raw_url: str, fallback: str) -> str:
+    """Return a sanitized https YouTube watch URL, or ``fallback`` when untrusted."""
+    candidate = _sanitize_url_for_single_line_output(raw_url or "").strip()
+    if candidate:
+        parsed = urlparse(candidate)
+        host = (parsed.hostname or "").lower()
+        if (
+            parsed.scheme == "https"
+            and host in ("youtube.com", "www.youtube.com", "m.youtube.com")
+            and parsed.path == "/watch"
+        ):
+            return candidate
+    return _sanitize_url_for_single_line_output(fallback or "").strip()
+
+
+def _timestamped_highlights(item: schema.SourceItem | None) -> list[dict]:
+    if not item or item.source != "podcasts":
+        return []
+    raw = (item.metadata or {}).get("timestamped_highlights")
+    if not isinstance(raw, (list, tuple)):
+        return []
+    out: list[dict] = []
+    for entry in raw:
+        if not isinstance(entry, dict):
+            continue
+        text = str(entry.get("text") or "").strip()
+        if not text:
+            continue
+        out.append(entry)
+        if len(out) >= 5:
+            break
+    return out
 
 
 def _source_label(source: str) -> str:
@@ -5545,8 +5930,9 @@ _QUOTABLE_POST_SOURCES = frozenset(
 # transcript highlight, a reel's or TikTok's spoken caption) joins the pool as
 # a ``said`` entry beside the comments on it. One per item, the extractor's
 # best, and only from a video with as many likes as a standalone post needs.
-_QUOTABLE_CONTENT_SOURCES = frozenset({"youtube", "tiktok", "instagram"})
+_QUOTABLE_CONTENT_SOURCES = frozenset({"youtube", "podcasts", "tiktok", "instagram"})
 _QUOTE_POOL_CONTENT_PER_ITEM = 1
+_QUOTE_POOL_PODCAST_MIN_VIEWS = 500
 # Short-form spoken captions run long sentences together.
 _SHORTFORM_HIGHLIGHT_MAX_WORDS = 70
 # A source author that only names the platform is no author to quote.
@@ -5559,8 +5945,8 @@ _PLACEHOLDER_POST_AUTHORS = frozenset({"linkedin"})
 # clusters are not the pool and keep their own per-source floors.
 _QUOTE_POOL_VOTE_COUNTING_SOURCES = frozenset(
     {
-        "instagram", "tiktok", "youtube", "x", "reddit", "threads", "bluesky",
-        "linkedin", "github",
+        "instagram", "tiktok", "youtube", "podcasts", "x", "reddit", "threads",
+        "bluesky", "linkedin", "github",
     }
 )
 _QUOTE_POOL_MIN_VOTES = 1
@@ -5695,6 +6081,12 @@ def _post_likes(item: schema.SourceItem):
     return likes if _is_finite_number(likes) else None
 
 
+def _post_views(item: schema.SourceItem):
+    engagement = item.engagement if isinstance(item.engagement, dict) else {}
+    views = engagement.get("views")
+    return views if _is_finite_number(views) else None
+
+
 def _render_subject_posts(
     report: schema.Report, limit: int = SUBJECT_POSTS_LIMIT,
 ) -> list[str]:
@@ -5797,7 +6189,7 @@ def _polymarket_odds(item: schema.SourceItem) -> dict | None:
             pair for pair in (raw_outcomes if isinstance(raw_outcomes, (list, tuple)) else [])
             if isinstance(pair, (list, tuple)) and len(pair) == 2
         )
-        if _format_polymarket_pct(price) is not None
+        if _polymarket_probability(price) is not None
     ]
     if not pairs:
         return None
@@ -5842,15 +6234,10 @@ def _polymarket_matched_part(
     matched = metadata.get("matched_market")
     if not isinstance(matched, dict):
         return None
-    price = matched.get("price")
-    if not _is_finite_number(price):
+    price = _polymarket_probability(matched.get("price"))
+    if price is None:
         return None
-    try:
-        scaled_price = float(price) * 100.0
-    except OverflowError:
-        return None
-    if not math.isfinite(scaled_price):
-        return None
+
     def _norm_id(value: object) -> str:
         return " ".join(str(value or "").split()).casefold()
 
@@ -5893,8 +6280,7 @@ def _polymarket_matched_part(
                 if isinstance(entry, dict)
                 and not _ids_present(entry)
                 and not " ".join(str(entry.get("label") or "").split())
-                and _is_finite_number(entry.get("price"))
-                and float(entry.get("price")) == float(price)
+                and _polymarket_probability(entry.get("price")) == price
             ),
             None,
         )
@@ -5914,7 +6300,7 @@ def _polymarket_matched_part(
         return None
     if related:
         label = f"{label} ({relation})"
-    percent = f"{scaled_price:.1f}".removesuffix(".0") + "%"
+    percent = f"{price * 100:.1f}".removesuffix(".0") + "%"
     text = f"{_odds_label(label)} {percent}" if label else percent
     if contender:
         text += f", #{rank} of {size}"
@@ -5954,7 +6340,10 @@ def _polymarket_odds_line(item: schema.SourceItem, window_year: str) -> str:
         if not matched or not subject:
             return ""
         return f"📊 Polymarket · {subject}: {matched[0]}"
-    shown_entries = [entry for entry in odds["parts"][:3] if isinstance(entry, dict)]
+    shown_entries = [
+        entry for entry in odds["parts"][:3]
+        if isinstance(entry, dict) and _polymarket_probability(entry.get("price")) is not None
+    ]
     entries = shown_entries
     parts: list[str] = []
     matched = _polymarket_matched_part(item, shown_entries)
@@ -6078,9 +6467,38 @@ def _clean_spoken(text: str) -> str:
 
 
 def _content_quotes(item: schema.SourceItem, topic: str) -> list[str]:
-    """Lines said in a video, best first: YouTube's transcript highlights, or
-    highlights drawn from a reel's or TikTok's spoken caption."""
+    """Lines said in a video or podcast, best first: YouTube/podcast transcript
+    highlights, or highlights drawn from a reel's or TikTok's spoken caption."""
+    return [text for text, _url in _content_quote_entries(item, topic)]
+
+
+def _content_quote_entries(item: schema.SourceItem, topic: str) -> list[tuple[str, str]]:
+    """``(text, url)`` pairs said in a video or podcast, best first."""
     metadata = item.metadata if isinstance(item.metadata, dict) else {}
+    fallback_url = item.url or ""
+    if item.source == "podcasts":
+        raw_ts = metadata.get("timestamped_highlights")
+        if isinstance(raw_ts, (list, tuple)):
+            entries: list[tuple[str, str]] = []
+            for entry in raw_ts:
+                if not isinstance(entry, dict) or entry.get("chapter_only"):
+                    continue
+                cleaned = _clean_spoken(entry.get("text") or "")
+                if not cleaned:
+                    continue
+                quote_url = _validated_youtube_timestamp_url(
+                    str(entry.get("url") or ""), fallback_url
+                )
+                entries.append((cleaned, quote_url))
+            if entries:
+                return entries
+        raw_hl = metadata.get("transcript_highlights")
+        lines = list(raw_hl) if isinstance(raw_hl, (list, tuple)) else []
+        return [
+            (_clean_spoken(line), fallback_url)
+            for line in lines
+            if isinstance(line, str) and line.strip()
+        ]
     if item.source == "youtube":
         raw_hl = metadata.get("transcript_highlights")
         lines = list(raw_hl) if isinstance(raw_hl, (list, tuple)) else []
@@ -6094,7 +6512,11 @@ def _content_quotes(item: schema.SourceItem, topic: str) -> list[str]:
         lines = youtube_yt.extract_transcript_highlights(
             spoken, topic, max_words=_SHORTFORM_HIGHLIGHT_MAX_WORDS
         )
-    return [_clean_spoken(line) for line in lines if isinstance(line, str) and line.strip()]
+    return [
+        (_clean_spoken(line), fallback_url)
+        for line in lines
+        if isinstance(line, str) and line.strip()
+    ]
 
 
 def _quote_pool_has_vote(source: str, score) -> bool:
@@ -6437,25 +6859,35 @@ def _render_top_comments(
             author_key = (item.author or "").strip().lstrip("@").lower()
             likes = _post_likes(item)
             text = (item.body or item.title or "").strip()
-            if (
-                item.source in _QUOTABLE_CONTENT_SOURCES
-                and (likes or 0) >= _QUOTE_POOL_POST_MIN_LIKES
-            ):
-                said = [
-                    body
-                    for body in (
-                        _quote_text(line, _QUOTE_TEXT_LIMIT)
-                        for line in _content_quotes(item, report.topic or "")
-                    )
-                    if _quotable(body)
-                ]
-                for body in said[:_QUOTE_POOL_CONTENT_PER_ITEM]:
-                    rows.append({
-                        "position": None, "cand": cand, "item": item, "funny": funny,
-                        "author": item.author, "score": int(likes),
-                        "vote_label": "likes", "body": body,
-                        "url": item.url or cand.url, "said": True,
-                    })
+            if item.source in _QUOTABLE_CONTENT_SOURCES:
+                views = _post_views(item) if item.source == "podcasts" else None
+                if (likes or 0) >= _QUOTE_POOL_POST_MIN_LIKES:
+                    content_score: int | None = int(likes)
+                    content_vote_label = "likes"
+                elif (
+                    item.source == "podcasts"
+                    and (views or 0) >= _QUOTE_POOL_PODCAST_MIN_VIEWS
+                ):
+                    content_score = int(views)
+                    content_vote_label = "views"
+                else:
+                    content_score = None
+                    content_vote_label = ""
+                if content_score is not None:
+                    said_entries: list[tuple[str, str]] = []
+                    for line, quote_url in _content_quote_entries(
+                        item, report.topic or ""
+                    ):
+                        body = _quote_text(line, _QUOTE_TEXT_LIMIT)
+                        if _quotable(body):
+                            said_entries.append((body, quote_url or item.url or cand.url))
+                    for body, quote_url in said_entries[:_QUOTE_POOL_CONTENT_PER_ITEM]:
+                        rows.append({
+                            "position": None, "cand": cand, "item": item, "funny": funny,
+                            "author": item.author, "score": content_score,
+                            "vote_label": content_vote_label, "body": body,
+                            "url": quote_url, "said": True,
+                        })
             if (
                 item.source in _QUOTABLE_POST_SOURCES
                 and author_key

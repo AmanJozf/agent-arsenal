@@ -1,4 +1,4 @@
-﻿# The look
+# The look
 
 Left alone, the same brief comes out with the same look run after run, and banning that look only moves it to the next default. Outside input breaks it, in this order: the project's design spec, a real brand, a reference image or film the person gave you, the subject's own world. Settle it before the first scene, as numbers in the LOOK line (below).
 
@@ -67,4 +67,3 @@ Declare palette and fonts as variables on the root `<html>` and use them everywh
 ```
 
 Reference them as `var(--color-accent)`; point a registry item's colour and font variables at the same values.
-

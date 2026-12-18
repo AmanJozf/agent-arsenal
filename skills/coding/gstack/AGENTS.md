@@ -33,6 +33,7 @@ CLIs (`gstack-ios-qa-daemon`, `gstack-ios-qa-mint`, `gstack-ios-qa-regen`) are i
 | `/deslop-shared-libs` | build + review |
 | `/write-skill` | build + review |
 | `/test-audit` | build + review |
+| `/port` | build + review |
 | `/digital-twin` | build + review |
 | `/codex` | build + review |
 | `/claude-code` | build + review |
@@ -41,6 +42,7 @@ CLIs (`gstack-ios-qa-daemon`, `gstack-ios-qa-mint`, `gstack-ios-qa-regen`) are i
 | `/design-shotgun` | build + review |
 | `/design-html` | build + review |
 | `/design-motion` | build + review |
+| `/design-taste` | build + review |
 | `/devex-review` | build + review |
 | `/qa` | build + review |
 | `/qa-only` | build + review |
@@ -51,6 +53,7 @@ CLIs (`gstack-ios-qa-daemon`, `gstack-ios-qa-mint`, `gstack-ios-qa-regen`) are i
 | `/modernize` | release + deploy |
 | `/canary` | release + deploy |
 | `/landing-report` | release + deploy |
+| `/merge-queue` | release + deploy |
 | `/document-release` | release + deploy |
 | `/document-generate` | release + deploy |
 | `/setup-deploy` | release + deploy |
@@ -61,6 +64,7 @@ CLIs (`gstack-ios-qa-daemon`, `gstack-ios-qa-mint`, `gstack-ios-qa-regen`) are i
 | `/retro` | operational + memory |
 | `/health` | operational + memory |
 | `/ci-audit` | operational + memory |
+| `/complexity-killer` | operational + memory |
 | `/captain` | operational + memory |
 | `/benchmark` | operational + memory |
 | `/ubicloud` | operational + memory |

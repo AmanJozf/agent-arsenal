@@ -1,10 +1,30 @@
-## Build and test
+## How this repo depends on Playwright
 
-The CLI source lives in `microsoft/playwright`, in `packages/playwright-core/src/tools/`. This repo
-ships `@playwright/cli`: `playwright-cli.js` runs the CLI of the `playwright-core` alpha that
-`package.json` pins, and adds the update check, with `skillCheck.js`. `skills/playwright-cli/` is a
-copy of the skill that `playwright-cli install --skills` writes, and `node scripts/update.js`
-refreshes it.
+This repo ships the npm package `@playwright/cli`. The CLI itself is in `microsoft/playwright`, in
+`packages/playwright-core/src/tools/`: `cli-client/` has the commands and their options,
+`cli-daemon/` has the daemon that keeps the browser open between commands, and `backend/` has the
+tools that the commands run.
+
+- **What this repo owns:** `playwright-cli.js`, which runs the CLI of the pinned `playwright-core`
+  and adds the update check, `skillCheck.js`, the README, and the tests of the packaged CLI.
+- **What is a copy:** `skills/playwright-cli/` is a copy of
+  `packages/playwright-core/src/tools/skills/playwright-cli/`. `node scripts/update.js` refreshes
+  it on a roll. Change it upstream.
+- **The pin:** `package.json` pins an alpha of `playwright` and `playwright-core`.
+  `npm view playwright-core@<alpha> gitHead` prints the upstream commit of an alpha, and
+  `npm view @playwright/cli@<version> dependencies.playwright-core` prints the alpha of a release.
+  The pin is older than the tip of upstream `main`.
+- **Where a fix goes:** most bugs and features are upstream. Work in a checkout of
+  `microsoft/playwright`, `~/code/playwright`, as its `AGENTS.md` says. The tests of
+  the CLI are its `tests/mcp/cli-*.spec.ts`, with the `cli` fixture of `tests/mcp/cli-fixtures.ts`,
+  and `npm run test-playwright-cli` runs them. Fix here only what this repo owns.
+- **How a fix arrives:** with a roll, after `playwright@next` has the upstream commit. The upstream
+  PR says `Refs <issue url>` for an issue of this repo, and the roll PR here says `Fixes`.
+
+Paths such as `~/code/playwright`
+in this file assume that you check the repos out in `~/code`.
+
+## Build and test
 
 ```bash
 npm ci
@@ -55,14 +75,14 @@ See [.claude/skills/dev/roll.md](.claude/skills/dev/roll.md) and [.claude/skills
 ## Bots
 
 The Playwright bot does the work below. It opens pull requests as the
-`microsoft-playwright-automation` app. [triage.yml](.github/workflows/triage.yml) and
-[review.yml](.github/workflows/review.yml) hand it the labels:
+`microsoft-playwright-automation` app. [agent-triage.yml](.github/workflows/agent-triage.yml) and
+[agent-review.yml](.github/workflows/agent-review.yml) hand it the labels:
 
-- `agent-triage` on an issue: finds the cause and fixes the issue if it can, with the skill in [.claude/skills/playwright-triage/](.claude/skills/playwright-triage/SKILL.md). A fix in `microsoft/playwright` opens as a draft PR there.
+- `agent-triage` on an issue: finds the cause and fixes the issue if it can. A fix in `microsoft/playwright` opens as a draft PR there.
 - `agent-implement` on an issue: implements what the issue and the maintainers' comments say.
-- `agent-task` on an issue: does what the issue asks, with the skills of this repo.
 - `agent-review` on a PR: revises the PR, as the maintainers' review comments say.
-- [roll.yml](.github/workflows/roll.yml) and [release.yml](.github/workflows/release.yml), from the Actions tab: they hand a task to the bot. Roll Playwright to `playwright@next`, as the roll skill says. Or open the `chore: mark v<version>` PR with the release notes as its description, as the release skill says. Copy the notes into the release draft.
-- [task.yml](.github/workflows/task.yml), from the Actions tab: hands the bot the task that you type, with the skills of this repo.
+- [weekly-roll-playwright.yml](.github/workflows/weekly-roll-playwright.yml), every Monday at night and from the Actions tab: hands a task to the bot. Roll Playwright to `playwright@next`, as the roll skill says. The roll also brings `README.md` up to date. A scheduled run skips while a roll PR of the bot is open.
+- [agent-release.yml](.github/workflows/agent-release.yml), from the Actions tab: hands a task to the bot. Open the `chore: mark v<version>` PR with the release notes as its description, as the release skill says. Copy the notes into the release draft.
+- [agent-task.yml](.github/workflows/agent-task.yml), from the Actions tab: hands the bot the task that you type, with the skills of this repo.
 
 Apply a label again to start another run.

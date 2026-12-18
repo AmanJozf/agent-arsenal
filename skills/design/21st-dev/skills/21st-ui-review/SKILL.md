@@ -1,9 +1,16 @@
-﻿---
+---
 name: 21st-ui-review
 description: Review existing UI against the project's design context, accessibility expectations, responsive behavior, interaction quality, and high-confidence production rules. Use for UI audits, design QA, frontend review, accessibility review, consistency checks, or requests to find and safely fix visual defects. Trigger for requests such as "review this UI", "audit this page", "find design issues", "check responsiveness", or "fix obvious UX problems". Use 21st-ui-build when the request is primarily to create new UI.
 ---
 
 # Review UI with evidence
+
+**Running 21st.** When the 21st MCP tools are connected (`search`,
+`get_component`, `get_theme`, `get_usage`), use them for search, code and
+account status: they need no install or login. For CLI steps, run
+`npx -y @21st-dev/cli <command>` when `21st` is not on PATH. Never skip a step
+only because the binary is missing. `init --design-context` and `review` work
+without signing in.
 
 Separate deterministic defects from subjective design recommendations.
 
@@ -47,4 +54,3 @@ Separate deterministic defects from subjective design recommendations.
 
 Lead with actionable findings ordered by severity. Keep subjective suggestions
 clearly labeled. If no issue is proven, say so and state what was inspected.
-

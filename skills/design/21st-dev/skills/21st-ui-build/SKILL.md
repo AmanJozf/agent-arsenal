@@ -1,9 +1,16 @@
-﻿---
+---
 name: 21st-ui-build
 description: Build or substantially change production UI using the current project's design context, existing components, and grounded 21st inspiration. Use when implementing a page, section, component, responsive redesign, or visual polish in an existing web project. Trigger for requests such as "build this UI", "implement this screen", "make this page production-ready", or "use 21st to create the interface". Use 21st-ui-explore first when the visual direction is intentionally undecided, and 21st-ui-review for critique-only work.
 ---
 
 # Build project-aware UI
+
+**Running 21st.** When the 21st MCP tools are connected (`search`,
+`get_component`, `get_theme`, `get_usage`), use them for search, code and
+account status: they need no install or login. For CLI steps, run
+`npx -y @21st-dev/cli <command>` when `21st` is not on PATH. Never skip a step
+only because the binary is missing. `init --design-context` and `review` work
+without signing in.
 
 Preserve the product's identity while using 21st supply to accelerate implementation.
 
@@ -58,4 +65,3 @@ Preserve the product's identity while using 21st supply to accelerate implementa
 Report the direction used, reused 21st/project components, files changed, and
 verification performed. Record a durable visual choice in
 `.21st/design.json` under `decisions` when the user selects a new direction.
-

@@ -1,10 +1,10 @@
-﻿# Storyboard recipe — plan a video as stills the person approves
+# Storyboard recipe — plan a video as stills the person approves
 
 Use it whenever a run makes or changes a storyboard: when the person asks for one, or when you want their go on the shots before animating. This file owns **how to make the board**; `storyboard-format.md` owns the `STORYBOARD.md` file the tools parse.
 
 A film's shots are planned in the SHOTS line of `SPEC.md` (`spec.md`); a storyboard turns those shots into stills when the person wants to approve them first, one frame per shot, carrying its `reads` and `sound` (`storyboard-format.md`).
 
-The person sees the plan as stills on the board, comments or draws on a frame, and says go. The board is `boards/storyboard.html`, and tools that show it find its frames by the classes in § 2; boxes marked any other way (`cell` boxes, `id="frame-NN"` markers) are not found. HyperFrames Desktop and the Studio of `npx hyperframes preview` show the board in a Storyboard tab beside the preview and bring it to the front when it is written, so hand it over as that tab: with no preview running, start one and give its link, never the file's path. In that Studio, Approve copies "The storyboard is approved. Build the video from it." for the person to paste to you: that is their go.
+The person sees the plan as stills on the board, comments or draws on a frame, and says go. The board is `boards/storyboard.html`, and tools that show it find its frames by the classes in § 2; boxes marked any other way (`cell` boxes, `id="frame-NN"` markers) are not found. HyperFrames Desktop and the Studio that `preview` serves show the board in a Storyboard tab beside the preview and bring it to the front when it is written, so hand it over as that tab: with no preview running, start one with `npx hyperframes preview --background` and give its link, never the file's path. In that Studio, Approve copies "The storyboard is approved. Build the video from it." for the person to paste to you: that is their go.
 
 ## 1. The run
 
@@ -34,4 +34,3 @@ Stills are written next to the page (`boards/stills/`), so `src` is relative to 
 ## 3. The plan beside it
 
 `STORYBOARD.md` at the project root (format: `storyboard-format.md`) names the same frames in the same order, and its words win over the page's: one heading per frame like `## Frame 1: The hook (0-3s)`, a `- act:` bullet for its act, and `- status: outline` until its still is posed.
-

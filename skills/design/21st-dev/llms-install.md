@@ -1,4 +1,4 @@
-﻿# Magic MCP Server Installation Guide (now the 21st MCP)
+# Magic MCP Server Installation Guide (now the 21st MCP)
 
 This guide is for AI agents installing the 21st MCP (formerly "Magic MCP").
 
@@ -16,12 +16,13 @@ Or add the HTTP server manually to the client's MCP config:
 {
   "mcpServers": {
     "21st": {
-      "url": "https://21st.dev/api/mcp",
-      "headers": { "x-api-key": "YOUR_21ST_API_KEY" }
+      "url": "https://21st.dev/api/mcp"
     }
   }
 }
 ```
+
+The client opens a 21st.dev sign-in page on first use (OAuth). If your client has no OAuth support, add `"headers": { "x-api-key": "YOUR_21ST_API_KEY" }` to the entry instead.
 
 For clients that only support stdio servers, the compatibility proxy works:
 
@@ -52,4 +53,3 @@ Check `get_usage.aiGenerationEnabled` before hosted generation. Builder with
 AI off supports component search and retrieval; use your own coding agent to
 adapt that code. Do not retry `ai_subscription_required` through legacy aliases
 or the CLI. Refresh tools or reconnect after enabling AI.
-

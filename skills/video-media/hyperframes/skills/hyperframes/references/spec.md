@@ -1,4 +1,4 @@
-﻿# The spec
+# The spec
 
 Adjectives are where the default look lives. Given "premium, modern, clean", the model fills every gap with its own defaults, and they look the same in every run: a dark void, a glow, small type floating in the middle, everything fading in. Every adjective you turn into a number is a decision taken back from those defaults.
 
@@ -74,4 +74,3 @@ A look holds together when it is the rules of one medium, not a palette. A risog
 - **halftone**: every gradient is dots.
 
 Motion comes from the same medium: the frame is printed, plate by plate, not faded in. Write any look this way: its parts, what each may carry, and how the medium itself moves (paper is cut and lifted, ink is printed, glass refracts, clay is pressed).
-

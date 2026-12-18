@@ -1,4 +1,4 @@
-﻿# Composition format
+# Composition format
 
 The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes docs compositions`, `docs data-attributes`, `docs troubleshooting`.
 
@@ -67,6 +67,7 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
 - Size the scene root with `inset: 0`, never hard-coded pixels; the canvas is `data-width` × `data-height`.
 - Keep ids unique across the assembled page (prefix them: `#intro-title`). A scene's timeline can't reach elements outside its file.
 - Use `fromTo`, not `from`, inside a scene: the host re-seeks the scene each time it shows, and `from` records its start state once, so it drifts on seek-back.
+- For an SVG line draw-on with `pathLength="100"`, hide the line in CSS (`stroke-dasharray: 100 120; stroke-dashoffset: 110`) and draw it with `tl.to(path, { strokeDashoffset: 0, autoRound: false })`. This avoids the cost of setting up thousands of `fromTo` tweens on the first seek.
 - Never `add()` a scene's timeline to the root's; the runtime drives each scene itself, and nesting seeks it twice.
 
 ## Attributes you'll use most
@@ -74,16 +75,25 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
 | Attribute                                      | Meaning                                                                                             |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `data-start`, `data-duration`                  | Seconds, local to the file that declares the element                                                |
-| `data-track-index`                             | Studio lane only; paint order is CSS `z-index`                                                      |
+| `data-track-index`                             | Studio lane only (see Lanes); paint order is CSS `z-index`                                          |
 | `data-track-kind`                              | `graphics` or `captions` on scene hosts (video and audio come from the tag)                         |
 | `data-composition-src`, `data-variable-values` | Mount a scene file; per-mount variable values (a JSON object)                                       |
 | `data-media-start`                             | Offset into the source media (a trim)                                                               |
-| `data-playback-rate`                           | Constant speed, 0.1–10                                                                              |
+| `data-playback-rate`                           | Constant speed, 0.1–10; speech 0.85–1.15 (`motion.md`)                                              |
 | `data-has-audio="true"`                        | A `<video>` keeps its own sound; a timed `<video>` with neither this nor `muted` fails lint         |
 | `data-volume`, `data-fade-in`, `data-fade-out` | Gain (1 = 0 dB, up to 3.98 = +12 dB) and edge fades; envelopes use `data-automation` (`/media-use`) |
 | `data-link`, `data-sync-origin`                | A video and audio edited as one (see Linked clips)                                                  |
 | `data-hidden`                                  | Hidden in preview and render; reversible                                                            |
 | `data-no-timeline`                             | On the root of a still composition: no timeline to wait for                                         |
+
+## Lanes
+
+`data-track-index` never changes the render; it is how the edit reads in Studio. Clips that never overlap in time share a lane:
+
+- Scenes and full-frame sections, back to back: one lane.
+- Overlays, cards and captions over a scene: the next lane; another only where two of them overlap.
+- Every sound effect: one lane; a second only where two of them overlap. Music: its own lane. Voice: its own lane.
+- A new clip goes on the lowest lane of its kind where it overlaps nothing, never on a new lane of its own.
 
 ## Variables
 
@@ -113,7 +123,7 @@ The detail behind the contract in `SKILL.md`. Full references: `npx hyperframes 
 
 Write what a Studio drop writes, so the clip behaves like one the person dropped:
 
-- `id`, `class="clip"`, `data-start` (the playhead or the requested time, never a silent 0) and `data-track-index`. Video with sound: `playsinline data-has-audio="true"`; silent footage: `muted playsinline`. Audio: `data-volume="1"`.
+- `id`, `class="clip"`, `data-start` (the playhead or the requested time, never a silent 0) and `data-track-index` (see Lanes). Video with sound: `playsinline data-has-audio="true"`; silent footage: `muted playsinline`. Audio: `data-volume="1"`.
 - Images and video fill the frame: `position: absolute; left: 0; top: 0`, width and height equal to the canvas, `object-fit: contain`.
 - `z-index` is the number of top-level clips already in that file plus one.
 - Raise the root's `data-duration` to cover the new clip's end, or it never plays.
@@ -157,4 +167,3 @@ Studio's Detach audio writes a muted `<video>` and an `<audio>` of the same file
 | `linked_clips_out_of_sync`, `linked_clip_orphan`       | Retime every linked member together; unlink from all of them                                           |
 | `sweep_static`                                         | A 3 s+ video with no visible change: spread the motion, or mark a still composition `data-no-timeline` |
 | `missing_data_no_timeline`                             | A root or host with no timeline: add `data-no-timeline`, or every render waits 45 s                    |
-

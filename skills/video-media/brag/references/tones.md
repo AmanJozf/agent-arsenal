@@ -1,4 +1,4 @@
-﻿# Tone reference
+# Tone reference
 
 Seven tones. Each changes scripting energy, pacing, typography personality, and transition style.
 
@@ -229,4 +229,3 @@ All chatbot models welcome.
 **Transitions:** Clean slide or wipe (0.35-0.45s). Nothing dramatic.
 
 **When to use:** Products that benefit from being taken seriously as a product, even if absurd. Good for anything B2B-parody or therapy/wellness adjacent.
-

@@ -1,4 +1,4 @@
-﻿---
+---
 name: 21st-registry
 description: >-
   Publish your own work to 21st.dev and manage it from the terminal with the
@@ -351,4 +351,3 @@ top-to-bottom, left-to-right in array order.
 
 21st init --client cursor|claude|codex|vscode|devin [--write]      # write MCP config
 ```
-

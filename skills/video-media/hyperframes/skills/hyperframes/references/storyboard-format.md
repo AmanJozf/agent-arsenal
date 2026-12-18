@@ -1,4 +1,4 @@
-﻿# Storyboard format — `STORYBOARD.md` + parsed manifest
+# Storyboard format — `STORYBOARD.md` + parsed manifest
 
 Defines the storyboard's **base data format** only: the `STORYBOARD.md` file shape and the `StoryboardManifest` it parses into. Planning the film itself is in [story.md](story.md); the optional narration/TTS file (`SCRIPT.md`) is a separate concern, not here.
 
@@ -105,4 +105,3 @@ The old way: prompt, wait, get something that misses. Establish the pain we remo
 - A frame with `status: outline` and no built `src` renders as an outline placeholder.
 - `built` is the middle rung: the frame's HTML exists and its **layout is confirmed** (a wireframe sketch or better) — motion not yet added. Nothing is drawn yet beyond the approved layout.
 - Multi-line `voiceover` values collapse to one line on save.
-
