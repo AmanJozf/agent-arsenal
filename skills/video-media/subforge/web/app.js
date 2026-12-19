@@ -555,6 +555,26 @@
     applyShift(Number($("custom-shift").value));
   });
 
+  $("btn-polish-srt").addEventListener("click", async () => {
+    if (!state.activeSrtPath) return;
+    const btn = $("btn-polish-srt");
+    btn.disabled = true;
+    btn.textContent = "Polishing...";
+    try {
+      const data = await api("/api/subtitle/polish", {
+        method: "POST",
+        body: JSON.stringify({ srt_path: state.activeSrtPath }),
+      });
+      $("editor-textarea").value = data.content;
+      showToast(`Polished ${data.updated_cues} subtitle cue(s).`);
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Polish Punctuation";
+    }
+  });
+
   $("job-drawer-toggle").addEventListener("click", () => {
     document.querySelectorAll("#job-list .job-card").forEach(() => {});
     api("/api/jobs").then((d) => {

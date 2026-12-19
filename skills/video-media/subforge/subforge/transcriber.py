@@ -14,6 +14,7 @@ import httpx
 import numpy as np
 
 from subforge.media import extract_audio_wav
+from subforge.polish import polish_srt_with_groq
 from subforge.srt_utils import segments_to_srt
 
 # NOTE: large-v3-turbo is intentionally excluded from translate models because its pruned 4-layer
@@ -248,6 +249,9 @@ def generate_subtitles_local(
             )
 
     srt_content = segments_to_srt(collected)
+    if srt_content and api_key:
+        emit({"stage": "running", "progress": 98.0, "latest_line": "Polishing punctuation..."})
+        srt_content, _ = polish_srt_with_groq(srt_content, api_key)
     output_path.write_text(srt_content, encoding="utf-8")
     emit({"stage": "done", "progress": 100.0, "detected_language": detected_lang})
     return {
@@ -427,6 +431,9 @@ def generate_subtitles_groq(
             )
 
     srt_content = segments_to_srt(collected)
+    if srt_content and api_key:
+        emit({"stage": "running", "progress": 98.0, "latest_line": "Polishing punctuation..."})
+        srt_content, _ = polish_srt_with_groq(srt_content, api_key)
     output_path.write_text(srt_content, encoding="utf-8")
     emit({"stage": "done", "progress": 100.0, "detected_language": detected_lang})
     return {

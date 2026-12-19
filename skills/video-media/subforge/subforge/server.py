@@ -21,6 +21,7 @@ from subforge.media import (
     scan_directory,
 )
 from subforge.online import download_subtitle, search_subtitles
+from subforge.polish import polish_srt_with_groq
 from subforge.srt_utils import normalize_subtitle_bytes, shift_srt
 from subforge.transcriber import MODEL_CATALOG
 
@@ -72,6 +73,10 @@ class SubtitleSaveRequest(BaseModel):
 class SubtitleShiftRequest(BaseModel):
     srt_path: str
     offset_seconds: float
+
+
+class SubtitlePolishRequest(BaseModel):
+    srt_path: str
 
 
 class MuxRequest(BaseModel):
@@ -249,6 +254,19 @@ def api_shift_subtitle(body: SubtitleShiftRequest) -> dict[str, Any]:
     shifted = shift_srt(raw, body.offset_seconds)
     srt_path.write_text(shifted, encoding="utf-8")
     return {"ok": True, "path": str(srt_path), "content": shifted}
+
+
+@app.post("/api/subtitle/polish")
+def api_polish_subtitle(body: SubtitlePolishRequest) -> dict[str, Any]:
+    cfg = load_config()
+    api_key = (cfg.get("groq_api_key") or "").strip()
+    if not api_key:
+        raise HTTPException(status_code=400, detail="Add your free Groq API key in Settings to polish punctuation.")
+    srt_path = _validate_srt_path(body.srt_path, must_exist=True)
+    raw = normalize_subtitle_bytes(srt_path.read_bytes())
+    polished, updated = polish_srt_with_groq(raw, api_key)
+    srt_path.write_text(polished, encoding="utf-8")
+    return {"ok": True, "path": str(srt_path), "updated_cues": updated, "content": polished}
 
 
 @app.post("/api/mux")

@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from subforge.media import compute_opensubtitles_hash, parse_media_filename
+from subforge.polish import is_suspect_cue_text, polish_srt_with_groq
 from subforge.server import app
 from subforge.srt_utils import (
     format_timestamp,
@@ -134,3 +135,47 @@ class TestApiEndpoints:
         shifted = client.post("/api/subtitle/shift", json={"srt_path": str(srt), "offset_seconds": 1.5})
         assert shifted.status_code == 200
         assert "00:00:03,500 --> 00:00:05,500" in shifted.json()["content"]
+
+
+class TestPolish:
+    def test_is_suspect_cue_text(self) -> None:
+        assert is_suspect_cue_text(
+            "I sure you like it You a real patent Hello sir This is the article Are you still holding it Come here now"
+        )
+        assert not is_suspect_cue_text("I'm glad you liked it.")
+        assert not is_suspect_cue_text("Wait a second!")
+        assert not is_suspect_cue_text("Hi")
+
+    def test_polish_preserves_timestamps_and_updates_suspect_only(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        raw = (
+            "1\n00:00:01,000 --> 00:00:03,000\nAlready good sentence.\n\n"
+            "2\n00:00:04,500 --> 00:00:08,250\n"
+            "Hello sir This is the article Are you still holding it\n"
+        )
+
+        def fake_batch(batch, api_key, client, model="openai/gpt-oss-20b"):
+            assert len(batch) == 1
+            assert batch[0]["pos"] == 1
+            return {1: "Hello, sir. This is the article.\nAre you still holding it?"}
+
+        monkeypatch.setattr("subforge.polish._polish_batch", fake_batch)
+        polished, count = polish_srt_with_groq(raw, api_key="fake-key")
+        assert count == 1
+        cues = parse_srt(polished)
+        assert len(cues) == 2
+        assert cues[0]["start"] == 1.0 and cues[0]["end"] == 3.0
+        assert cues[0]["text"] == "Already good sentence."
+        assert cues[1]["start"] == 4.5 and cues[1]["end"] == 8.25
+        assert "Hello, sir." in cues[1]["text"]
+        assert "holding it?" in cues[1]["text"]
+
+    def test_polish_fails_soft_on_api_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        raw = "1\n00:00:01,000 --> 00:00:04,000\nHello sir This is the article Are you still holding it\n"
+
+        def boom(*args, **kwargs):
+            raise RuntimeError("network timeout")
+
+        monkeypatch.setattr("subforge.polish._polish_batch", boom)
+        polished, count = polish_srt_with_groq(raw, api_key="fake-key")
+        assert count == 0
+        assert polished == raw
