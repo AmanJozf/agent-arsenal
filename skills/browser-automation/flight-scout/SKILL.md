@@ -33,6 +33,12 @@ Never report a headline "cheapest" price without verifying all four checks:
 - **Show Direct vs. OTA:** List both the airline-direct price and cheapest reputable OTA price.
 - **Flag brutal layovers:** Call out layovers over ~8 hours even when technically "1 stop", and note faster-layover alternatives if they are close in price.
 
+## 3.5 Finalist Cross-Check (Multi-Site & Preferred Airlines)
+
+Use **Google Flights** for fast discovery first — do **not** scrape 5 sites upfront (slower and triggers bot checks/CAPTCHAs). Once you have the **top 2–3 finalists**, cross-check them directly:
+- **Airline direct site (always recommended):** Confirm exact checked-bag allowance, seat rules, and **student / youth promos** that aggregators often miss (especially on preferred carriers like **Qatar Airways**, **Etihad**, and **Air India** on Europe ↔ India routes).
+- **1 optional meta-search fallback (Skyscanner / Momondo / ITA Matrix):** Check *only* when a low-cost carrier is missing from Google Flights or the user explicitly asks to compare OTAs. Stop immediately if a site presents a CAPTCHA or bot challenge (never bypass it).
+
 ## 4. Output Format
 
 Present **up to 6 qualifying options per category** (dropping anything over budget or failing baggage/stop/ticket rules), each with:
