@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subforge"
+version = "1.0.0"
+description = "Fast, local-first English subtitle creator and manager powered by faster-whisper and FFmpeg"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper>=1.1.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.12",
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+subforge = "subforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["subforge*"]

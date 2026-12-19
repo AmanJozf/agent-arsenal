@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SubForge — Local Subtitle Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span>CC</span>
+          </div>
+          <div>
+            <h1>SubForge</h1>
+            <p class="subtitle">Local Subtitle Mastering Studio</p>
+          </div>
+        </div>
+
+        <form id="folder-form" class="folder-bar" autocomplete="off">
+          <label for="folder-input" class="sr-only">Movies folder path</label>
+          <input
+            id="folder-input"
+            type="text"
+            spellcheck="false"
+            placeholder="C:\Users\...\Downloads\Telegram Desktop"
+          />
+          <button type="submit" class="btn btn-primary" id="btn-scan">Scan</button>
+          <button type="button" class="btn btn-ghost" id="btn-settings" title="Settings">Settings</button>
+        </form>
+      </header>
+
+      <section class="summary-strip" aria-label="Library overview">
+        <div class="stat-group" id="stats-row">
+          <button class="stat-pill active" data-filter="all">
+            <span class="stat-label">All</span>
+            <span class="stat-value" id="count-total">0</span>
+          </button>
+          <button class="stat-pill" data-filter="missing">
+            <span class="dot dot-missing"></span>
+            <span class="stat-label">Needs Subtitles</span>
+            <span class="stat-value" id="count-missing">0</span>
+          </button>
+          <button class="stat-pill" data-filter="embedded_text">
+            <span class="dot dot-embedded"></span>
+            <span class="stat-label">Embedded (1-Click)</span>
+            <span class="stat-value" id="count-embedded">0</span>
+          </button>
+          <button class="stat-pill" data-filter="ready">
+            <span class="dot dot-ready"></span>
+            <span class="stat-label">Ready (.srt)</span>
+            <span class="stat-value" id="count-ready">0</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <input id="filter-input" type="search" placeholder="Filter movies..." />
+        </div>
+      </section>
+
+      <main class="library-wrap">
+        <div id="library-status" class="library-status hidden"></div>
+        <div id="movie-list" class="movie-list" role="list"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <h2>No videos found</h2>
+          <p>Check your folder path above or drop movies into your Telegram Downloads directory.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Live Job Drawer -->
+    <aside id="job-drawer" class="job-drawer hidden" aria-live="polite">
+      <div class="job-drawer-header">
+        <span id="job-drawer-title">Active Jobs</span>
+        <button id="job-drawer-toggle" class="btn-icon" title="Hide finished">Clear</button>
+      </div>
+      <div id="job-list" class="job-list"></div>
+    </aside>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- AI Generate Modal -->
+    <div id="modal-ai" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Local faster-whisper · CPU int8</p>
+            <h2 id="ai-title">Generate Subtitles</h2>
+          </div>
+          <button class="btn-close" data-close="modal-ai" aria-label="Close">&times;</button>
+        </div>
+        <p id="ai-file-label" class="modal-meta mono"></p>
+
+        <form id="ai-form" class="modal-form">
+          <div class="field">
+            <label for="ai-task">Mode</label>
+            <select id="ai-task">
+              <option value="auto">Auto-detect Audio &rarr; Always English Subtitles</option>
+              <option value="transcribe">English Audio &rarr; English Subtitles</option>
+              <option value="translate">Other Language &rarr; English (Translate)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ai-language">Audio Language</label>
+              <select id="ai-language">
+                <option value="auto">Auto-detect</option>
+                <option value="en">English (en)</option>
+                <option value="ml">Malayalam (ml)</option>
+                <option value="hi">Hindi (hi)</option>
+                <option value="ta">Tamil (ta)</option>
+                <option value="te">Telugu (te)</option>
+                <option value="kn">Kannada (kn)</option>
+                <option value="ja">Japanese (ja)</option>
+                <option value="ko">Korean (ko)</option>
+                <option value="es">Spanish (es)</option>
+                <option value="fr">French (fr)</option>
+                <option value="de">German (de)</option>
+              </select>
+            </div>
+            <div class="field" id="ai-audio-track-wrap">
+              <label for="ai-audio-track">Audio Track</label>
+              <select id="ai-audio-track"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ai-model">Whisper Model</label>
+            <select id="ai-model"></select>
+            <p id="ai-model-hint" class="field-hint"></p>
+          </div>
+
+          <div class="modal-callout" id="ai-translate-note" style="display: none">
+            <strong>Note:</strong> Translate mode automatically hides English-only and Turbo models because
+            full-decoder multilingual models (<code>small</code>, <code>medium</code>, <code>large-v3</code>)
+            keep output reliably in English.
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close="modal-ai">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="ai-submit">Start Generation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Online Search Modal -->
+    <div id="modal-online" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="online-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Online Subtitle Lookup</p>
+            <h2 id="online-title">Search English Subtitles</h2>
+          </div>
+          <button class="btn-close" data-close="modal-online" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="online-search-form" class="online-search-bar">
+          <input id="online-query" type="text" placeholder="Movie title" required />
+          <input id="online-year" type="number" min="1900" max="2035" placeholder="Year" class="year-input" />
+          <button type="submit" class="btn btn-primary" id="online-search-btn">Search</button>
+        </form>
+
+        <div id="online-notes" class="online-notes"></div>
+        <div id="online-results" class="online-results"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modal-online">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtitle Editor & Sync Modal -->
+    <div id="modal-editor" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="modal-card modal-xl">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Edit &amp; Timing Sync</p>
+            <h2 id="editor-title">Subtitle File</h2>
+          </div>
+          <button class="btn-close" data-close="modal-editor" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="sync-toolbar">
+          <div class="sync-group">
+            <span class="sync-label">Shift timing:</span>
+            <button type="button" class="btn btn-sm btn-ghost" data-shift="-1.0">-1.0s</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-shift="-0.5">-0.5s</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-shift="0.5">+0.5s</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-shift="1.0">+1.0s</button>
+          </div>
+          <div class="sync-group">
+            <input id="custom-shift" type="number" step="0.1" value="0.0" class="shift-input" />
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-custom-shift">Apply (s)</button>
+          </div>
+        </div>
+
+        <textarea id="editor-textarea" class="editor-textarea mono" spellcheck="false"></textarea>
+
+        <div class="modal-actions space-between">
+          <button type="button" class="btn btn-secondary" id="btn-editor-mux">Mux into .subbed.mkv</button>
+          <div class="action-pair">
+            <button type="button" class="btn btn-ghost" data-close="modal-editor">Close</button>
+            <button type="button" class="btn btn-primary" id="btn-editor-save">Save .srt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Configuration</p>
+            <h2 id="settings-title">SubForge Settings</h2>
+          </div>
+          <button class="btn-close" data-close="modal-settings" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="settings-form" class="modal-form">
+          <div class="field">
+            <label for="cfg-watch-dir">Default Movies Folder</label>
+            <input id="cfg-watch-dir" type="text" spellcheck="false" />
+          </div>
+
+          <div class="field">
+            <label for="cfg-cpu-threads">CPU Threads (Match physical cores)</label>
+            <input id="cfg-cpu-threads" type="number" min="1" max="16" />
+            <p class="field-hint">Recommended: match your CPU's physical core count (e.g., <strong>4</strong> on typical laptops).</p>
+          </div>
+
+          <div class="field">
+            <label for="cfg-subdl">SubDL API Key <span class="opt">(optional, free)</span></label>
+            <input id="cfg-subdl" type="password" placeholder="Paste key from subdl.com/panel/api" />
+            <p class="field-hint">Best coverage for English, Bollywood, Malayalam &amp; Tamil releases.</p>
+          </div>
+
+          <div class="field">
+            <label for="cfg-os">OpenSubtitles API Key <span class="opt">(optional, free)</span></label>
+            <input id="cfg-os" type="password" placeholder="Paste key from opensubtitles.com" />
+            <p class="field-hint">Enables exact 64-bit moviehash matching.</p>
+          </div>
+
+          <div class="field">
+            <label for="cfg-groq">Groq API Key <span class="opt">(optional, ultra-fast cloud)</span></label>
+            <input id="cfg-groq" type="password" placeholder="gsk_... from console.groq.com" />
+            <p class="field-hint">Unlocks Whisper Large v3 cloud mode (~1-2 min per full movie).</p>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" data-close="modal-settings">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

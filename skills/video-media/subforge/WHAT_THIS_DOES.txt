@@ -1,0 +1,5 @@
+WHAT THIS DOES:
+SubForge is a local-first English subtitle studio for movies (especially Telegram/MKV downloads). It extracts embedded English subtitles in <1 second, searches online providers (SubDL, OpenSubtitles, YTS fallback), or auto-detects any spoken language and generates clean English .en.srt subtitles (~1-2 min/movie via free Groq Whisper Large v3, or offline on CPU via faster-whisper int8), complete with an inline timing-sync editor and lossless MKV muxing.
+
+EXAMPLE PROMPT:
+"Use subforge to generate or extract English subtitles for the missing movies in my Downloads folder."
