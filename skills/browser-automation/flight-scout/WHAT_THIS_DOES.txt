@@ -1,0 +1,6 @@
+WHAT THIS DOES:
+Runs a structured 3-way flight fare comparison (Round-trip, Multi-city open-jaw, and Alternate-hub Round-trip) on Google Flights with a pre-search Q&A, single-ticket filtering, and booking-page checked-bag verification so you never get burned by self-transfers or hidden luggage fees.
+
+REAL EXAMPLE:
+You say: "Compare Berlin to Kochi round-trip vs Berlin to Bangalore + Kochi to Berlin multi-city for Mar 13–20 returning Apr 21–29, 1 stop max, under €760, with a confirmed free checked bag."
+The agent locks in your constraints, scans the date grid across all 3 categories in parallel, verifies checked baggage on each booking summary, and returns the top qualifying options with a clear best pick.

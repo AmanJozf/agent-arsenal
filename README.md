@@ -1,9 +1,9 @@
 # Agent Arsenal
 
-Personal catalog of **71 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
+Personal catalog of **72 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Suites](https://img.shields.io/badge/Suites-71-blue.svg)](skills/)
+[![Suites](https://img.shields.io/badge/Suites-72-blue.svg)](skills/)
 [![Skills](https://img.shields.io/badge/SKILL.md-680%2B-orange.svg)](skills/)
 [![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-black)](README.md)
 
@@ -131,6 +131,7 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Playwright MCP**](./skills/browser-automation/playwright-mcp/) | Structured browser control and accessibility snapshots over MCP. | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) |
 | [**Firecrawl**](./skills/browser-automation/firecrawl/) | 5 skills for scraping, crawling, searching, and turning URLs into clean markdown. | [mendableai/firecrawl](https://github.com/mendableai/firecrawl) |
 | [**Apify MCP**](./skills/browser-automation/apify/) | Web scraping, search, and 1,500+ cloud actors via MCP. | [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) |
+| [**Flight Scout**](./skills/browser-automation/flight-scout/) | 3-way flight fare comparison (Round-trip, Multi-city, Alt-hub) with single-ticket and booking-page bag verification. | [AmanJozf/agent-arsenal](https://github.com/AmanJozf/agent-arsenal/tree/main/skills/browser-automation/flight-scout) |
 
 ### 9. Web & Social Research (`skills/research/`)
 
@@ -237,7 +238,7 @@ agent-arsenal/
 │   ├── design/                  # Taste-Skill, Unslop, Impeccable, Emil Design Eng, UI/UX Pro Max, Awesome Design MD, Framer Motion, 21st.dev, Web Asset Generator
 │   ├── presentations-diagrams/  # PPT Master, Diagram Design, Archify
 │   ├── 3d/                      # img2threejs
-│   ├── browser-automation/      # Playwright CLI/MCP, Firecrawl, Apify
+│   ├── browser-automation/      # Playwright CLI/MCP, Firecrawl, Apify, Flight Scout
 │   ├── research/                # Last 30 Days, Agent Reach, Exa Search
 │   ├── academic/                # Academic Research Skills, Academic Research Agent, Book to Skill, Consensus, ResearchRabbit
 │   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch, FFmpeg Skill
