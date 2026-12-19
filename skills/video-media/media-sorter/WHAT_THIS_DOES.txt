@@ -1,0 +1,5 @@
+WHAT THIS DOES:
+Losslessly inspects, renames, and sorts large photo and video folders (including iPhone .HEIC, Live Photo .HEIC+.MOV+.AAE pairs, and screenshots) by real capture date using EXIF/ffprobe metadata, two-stage SHA-256 duplicate quarantine, dry-run previews, and full undo manifests. Zero compression or quality loss.
+
+REAL EXAMPLE:
+"Inspect C:\Photos\PhoneDump, rename everything by date/time, sort into year folders, and move exact duplicate copies into _Duplicates."
