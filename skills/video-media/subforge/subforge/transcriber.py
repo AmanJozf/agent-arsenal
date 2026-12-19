@@ -332,7 +332,8 @@ def generate_subtitles_groq(
     if not api_key:
         raise RuntimeError("Groq API key is not configured. Add it in Settings.")
 
-    chunk_s = 600.0  # 10 min (~3.6 MB per chunk at 48kbps, safely under Groq 25MB limit)
+    chunk_s = 180.0  # 3 min (~1.1 MB per chunk at 48kbps): much tighter timestamps & far fewer skipped stretches than 10-min chunks
+    overlap_s = 4.0  # Small boundary overlap so lines aren't sliced between chunks
     num_chunks = max(1, int(math.ceil((total_duration or chunk_s) / chunk_s)))
 
     def emit(payload: dict[str, Any]) -> None:
@@ -380,7 +381,8 @@ def generate_subtitles_groq(
                 }
             )
             chunk_path = Path(tmp_dir) / f"chunk_{idx:03d}.mp3"
-            _extract_mp3_chunk(video_path, chunk_path, start_s, chunk_s, audio_stream_index)
+            extract_dur = chunk_s + (overlap_s if idx < num_chunks - 1 else 0.0)
+            _extract_mp3_chunk(video_path, chunk_path, start_s, extract_dur, audio_stream_index)
             if chunk_path.stat().st_size < 1024:
                 continue
 
@@ -406,14 +408,24 @@ def generate_subtitles_groq(
                 detected_lang = str(payload.get("language") or "")
 
             latest_line = ""
+            window_start = start_s
+            window_end = start_s + chunk_s
             for seg in payload.get("segments") or []:
                 text = (seg.get("text") or "").strip()
                 if not text:
                     continue
+                abs_start = start_s + float(seg.get("start", 0.0))
+                abs_end = start_s + float(seg.get("end", 0.0))
+                midpoint = (abs_start + abs_end) * 0.5
+                # Keep segments whose midpoint belongs to this chunk's non-overlapping core window
+                if idx > 0 and midpoint < window_start:
+                    continue
+                if idx < num_chunks - 1 and midpoint >= window_end:
+                    continue
                 collected.append(
                     {
-                        "start": start_s + float(seg.get("start", 0.0)),
-                        "end": start_s + float(seg.get("end", 0.0)),
+                        "start": abs_start,
+                        "end": abs_end,
                         "text": text,
                     }
                 )
