@@ -71,6 +71,16 @@ class TestSrtUtils:
         assert cues[1]["start"] > cues[0]["end"]
         assert cues[2]["end"] - cues[2]["start"] >= 0.79
 
+    def test_segments_to_srt_clamps_stretched_silence_cue(self) -> None:
+        # Regression test: "Get down!" stretched across 12.8s of silence before the line is spoken
+        segs = [{"start": 388.607, "end": 401.437, "text": "Get down!"}]
+        srt = segments_to_srt(segs)
+        cues = parse_srt(srt)
+        assert len(cues) == 1
+        assert abs(cues[0]["end"] - 401.437) < 0.002
+        assert cues[0]["end"] - cues[0]["start"] <= 3.51
+        assert cues[0]["start"] > 397.9
+
     def test_shift_srt_positive_and_negative_clamp(self) -> None:
         raw = "1\n00:00:01,000 --> 00:00:03,000\nFirst line\n\n2\n00:00:10,500 --> 00:00:12,000\nSecond line\n"
         shifted_pos = parse_srt(shift_srt(raw, 2.5))

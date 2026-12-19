@@ -94,6 +94,11 @@ def segments_to_srt(
         end = seg["end"]
         if prev_end >= 0.0 and start <= prev_end:
             start = prev_end + 0.01
+        # Prevent Whisper silence-stretch bugs where a short cue starts during a quiet walk
+        # long before the line is actually spoken (keep `end` anchored, pull `start` forward).
+        max_natural_dur = max(3.5, min(7.0, 1.2 + len(seg["text"]) * 0.08))
+        if end - start > max_natural_dur:
+            start = end - max_natural_dur
         if end - start < min_duration:
             desired_end = start + min_duration
             if idx < len(valid):
