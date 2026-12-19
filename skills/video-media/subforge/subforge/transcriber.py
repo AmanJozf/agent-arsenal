@@ -6,6 +6,7 @@ import math
 import subprocess
 import tempfile
 import threading
+import time
 import wave
 from pathlib import Path
 from typing import Any, Callable
@@ -332,7 +333,7 @@ def generate_subtitles_groq(
     if not api_key:
         raise RuntimeError("Groq API key is not configured. Add it in Settings.")
 
-    chunk_s = 180.0  # 3 min (~1.1 MB per chunk at 48kbps): much tighter timestamps & far fewer skipped stretches than 10-min chunks
+    chunk_s = 300.0  # 5 min (~1.8 MB per chunk at 48kbps): sweet spot between accuracy and Groq free-tier RPM limits
     overlap_s = 4.0  # Small boundary overlap so lines aren't sliced between chunks
     num_chunks = max(1, int(math.ceil((total_duration or chunk_s) / chunk_s)))
 
@@ -395,14 +396,38 @@ def generate_subtitles_groq(
             elif effective_task == "transcribe" and language and language != "auto":
                 data["language"] = language
 
-            with chunk_path.open("rb") as f:
-                resp = client.post(
-                    endpoint,
-                    headers={"Authorization": f"Bearer {api_key}"},
-                    data=data,
-                    files={"file": (chunk_path.name, f, "audio/mpeg")},
+            resp: httpx.Response | None = None
+            for attempt in range(5):
+                check_cancel()
+                with chunk_path.open("rb") as f:
+                    resp = client.post(
+                        endpoint,
+                        headers={"Authorization": f"Bearer {api_key}"},
+                        data=data,
+                        files={"file": (chunk_path.name, f, "audio/mpeg")},
+                    )
+                if resp.status_code != 429:
+                    break
+                retry_after = resp.headers.get("retry-after")
+                try:
+                    wait_s = max(2.0, min(90.0, float(retry_after))) if retry_after else float(min(60, 8 * (attempt + 1)))
+                except ValueError:
+                    wait_s = float(min(60, 8 * (attempt + 1)))
+                emit(
+                    {
+                        "stage": "running",
+                        "progress": round((idx / num_chunks) * 95.0, 1),
+                        "current_time": start_s,
+                        "duration": total_duration,
+                        "detected_language": detected_lang,
+                        "latest_line": f"Groq rate limit — waiting {int(wait_s)}s to continue...",
+                    }
                 )
+                time.sleep(wait_s)
+            assert resp is not None
             resp.raise_for_status()
+            if idx < num_chunks - 1:
+                time.sleep(0.8)
             payload = resp.json()
             if not detected_lang:
                 detected_lang = str(payload.get("language") or "")
