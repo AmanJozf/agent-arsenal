@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Multi-model council workflow inspired by Karpathy's LLM Council: gather diverse model perspectives, cross-critique blindly, and synthesize one final verdict.
+
+UPSTREAM:
+https://github.com/karpathy/llm-council
+
+REAL EXAMPLE:
+You say: "Use llm-council to evaluate these 3 architecture options and give one synthesized recommendation."

@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Generates favicons, app icons, manifests, and OpenGraph social preview images cleanly for web projects.
+
+UPSTREAM:
+https://github.com/alonw0/web-asset-generator
+
+REAL EXAMPLE:
+You say: "Use web-asset-generator to create favicon sizes and an OG preview card for this app."

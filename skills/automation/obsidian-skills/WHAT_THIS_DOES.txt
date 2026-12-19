@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Official Obsidian agent skills (obsidian-markdown, obsidian-bases, json-canvas, obsidian-cli, obsidian-headless) for reading, writing, and organizing vaults.
+
+UPSTREAM:
+https://github.com/kepano/obsidian-skills
+
+REAL EXAMPLE:
+You say: "Use obsidian-skills to structure this research note with Obsidian Bases frontmatter and canvas links."

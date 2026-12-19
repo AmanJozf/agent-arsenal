@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Turns codebases, plans, or ideas into interactive HTML architecture diagrams (10+ diagram types, dependency cycles, PR walkthroughs, SVG/PNG/PPTX export).
+
+UPSTREAM:
+https://github.com/tt-a1i/archify
+
+REAL EXAMPLE:
+You say: "Use archify to generate an interactive runtime architecture diagram for this repo."

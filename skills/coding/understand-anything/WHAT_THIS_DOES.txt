@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Turns unfamiliar or large codebases into interactive, explorable architecture maps for fast onboarding and impact analysis.
+
+UPSTREAM:
+https://github.com/Lum1104/Understand-Anything
+
+REAL EXAMPLE:
+You say: "Use understand-anything to map this repository architecture and explain how auth connects to the API."

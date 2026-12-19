@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Persistent file-based planning workflow (task_plan.md, findings.md, progress.md) so long coding or work sessions never lose state across context resets.
+
+UPSTREAM:
+https://github.com/OthmanAdi/planning-with-files
+
+REAL EXAMPLE:
+You say: "Use planning-with-files to track this multi-step migration across task_plan.md, findings.md, and progress.md."

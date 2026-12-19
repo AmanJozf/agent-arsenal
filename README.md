@@ -1,9 +1,9 @@
 # Agent Arsenal
 
-Personal catalog of **260+ AI agent skills, prompt rules, and MCP workflows** for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
+Personal catalog of **280+ AI agent skills, prompt rules, and MCP workflows** for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-260%2B-orange.svg)](skills/)
+[![Skills](https://img.shields.io/badge/Skills-280%2B-orange.svg)](skills/)
 [![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-black)](README.md)
 
 Every skill folder includes a `WHAT_THIS_DOES.txt` summary with a real prompt example.
@@ -56,6 +56,9 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Vercel Suite**](./skills/coding/vercel-suite/) | React 19 and Next.js best practices, composition patterns, view transitions, and Vercel deploy. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | [**Graphify**](./skills/coding/graphify/) | Turns code, docs, SQL schemas, configs, and PDFs into a deterministic AST knowledge graph (`tree-sitter`). | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) |
 | [**Find Skills**](./skills/coding/find-skills/) | Searches and installs community skills on demand via `npx skills find` / `add`. | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
+| [**Planning with Files**](./skills/coding/planning-with-files/) | Persistent file-based planning (`task_plan.md`, `findings.md`, `progress.md`) for long sessions. | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) |
+| [**Understand Anything**](./skills/coding/understand-anything/) | Turns unfamiliar or large codebases into interactive architecture maps for onboarding. | [Lum1104/Understand-Anything](https://github.com/Lum1104/Understand-Anything) |
+| [**Prompt Master**](./skills/coding/prompt-master/) | Tool-specific prompt optimizer covering 20+ AI tools (LLMs, coding agents, image/video, automation). | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) |
 
 ### 2. Multi-Agent Orchestration (`skills/orchestration/`)
 
@@ -63,6 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 |---|---|---|
 | [**Paperclip**](./skills/orchestration/paperclip/) | Self-hosted Node.js/React control plane for orchestrating multi-agent teams with org charts and cost tracking. | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) |
 | [**Arena Skill**](./skills/orchestration/arena-skill/) | Spawns competing sub-agent strategies on hard problems and picks the winner in a bracket. | [Jakeschincariol/arena-skill](https://github.com/Jakeschincariol/arena-skill) |
+| [**LLM Council**](./skills/orchestration/llm-council/) | Multi-perspective council workflow (propose, blind critique, chairman verdict) for tough decisions. | [karpathy/llm-council](https://github.com/karpathy/llm-council) |
 
 ### 3. Reverse Engineering (`skills/reverse-engineering/`)
 
@@ -76,6 +80,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 |---|---|---|
 | [**Shannon**](./skills/security/shannon/) | Code-aware AI security tester for web apps and APIs before production. | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) |
 | [**HexStrike AI**](./skills/security/hexstrike-ai/) | Python MCP server bridging AI agents to security CLI tools in Kali/WSL2/Docker. | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) |
+| [**Trail of Bits Skills**](./skills/security/trailofbits-skills/) | 100 security skills: CodeQL/Semgrep static analysis, differential review, sharp edges, insecure defaults, supply-chain audit. | [trailofbits/skills](https://github.com/trailofbits/skills) |
 
 ### 5. Design & UI (`skills/design/`)
 
@@ -93,6 +98,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Screenshot to Code**](./skills/design/screenshot-to-code/) | Converts screenshots, mockups, and wireframes into responsive HTML/React + Tailwind. | [abi/screenshot-to-code](https://github.com/abi/screenshot-to-code) |
 | [**Image-to-Code**](./skills/design/image-to-code-skill/) | Enforces clean viewport hierarchy and avoids cluttered card-in-card nesting. | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
 | [**Uiverse Galaxy**](./skills/design/uiverse/) | 3,000+ pure CSS and Tailwind micro-components with zero npm bloat. | [uiverse-io/galaxy](https://github.com/uiverse-io/galaxy) |
+| [**Web Asset Generator**](./skills/design/web-asset-generator/) | Generates favicons, app icons, manifests, and OpenGraph social preview images. | [alonw0/web-asset-generator](https://github.com/alonw0/web-asset-generator) |
 
 ### 6. Presentations & Diagrams (`skills/presentations-diagrams/`)
 
@@ -100,6 +106,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 |---|---|---|
 | [**PPT Master**](./skills/presentations-diagrams/ppt-master/) | Generates editable `.pptx` PowerPoint decks directly from documents and outlines. | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) |
 | [**Diagram Design**](./skills/presentations-diagrams/diagram-design/) | Turns codebases and specs into clean architecture and system diagrams. | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
+| [**Archify**](./skills/presentations-diagrams/archify/) | Interactive HTML architecture diagrams, codebase coupling analysis, PR walkthroughs, and SVG/PNG/PPTX exports. | [tt-a1i/archify](https://github.com/tt-a1i/archify) |
 
 ### 7. 3D Modeling (`skills/3d/`)
 
@@ -142,6 +149,7 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**OpenMontage**](./skills/video-media/openmontage/) | Multi-agent video production pipeline (research, script, scene plan, assets, edit, render). | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) |
 | [**Brag**](./skills/video-media/brag/) | Reads project code to compose and render automated product launch videos. | [latent-spaces/brag](https://github.com/latent-spaces/brag) |
 | [**Watch**](./skills/video-media/watch/) | Extracts timestamped frames and transcripts from YouTube, Loom, or local video. | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) |
+| [**FFmpeg Skill**](./skills/video-media/ffmpeg-skill/) | Local FFmpeg editing toolkit with 40+ workflows for trimming, resizing, captioning, and social exports. | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) |
 
 ### 12. Voice & Audio (`skills/voice-audio/`)
 
@@ -183,6 +191,20 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 | [**Homedroid**](./skills/automation/homedroid/) | Turns an old Android 8+ phone into a no-root self-hosted home server (Jellyfin, Immich, Home Assistant, Vaultwarden, Tailscale, etc.). | [sudiptacmd/homedroid](https://github.com/sudiptacmd/homedroid) |
 | [**RustDesk**](./skills/automation/rustdesk/) | Open-source, end-to-end encrypted remote desktop client and self-hosted relay server (`hbbs` + `hbbr`). | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) |
 | [**Immich**](./skills/automation/immich/) | Self-hosted Google Photos alternative via Docker Compose with mobile auto-backup, local ML search, Tailscale access, and 3-2-1 backups. | [immich-app/immich](https://github.com/immich-app/immich) |
+| [**Obsidian Skills**](./skills/automation/obsidian-skills/) | Official Obsidian agent skills (Markdown, Bases, JSON Canvas, CLI) for vault workflows. | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) |
+
+### 18. Work & Productivity (`skills/work/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Knowledge Work Plugins**](./skills/work/knowledge-work-plugins/) | Anthropic's department-level playbooks (engineering, product, ops, data, finance, legal, sales, HR, support). | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) |
+
+### 19. Marketing & SEO (`skills/marketing/`)
+
+| Skill | What it does | Source |
+|---|---|---|
+| [**Marketing Skills**](./skills/marketing/marketingskills/) | 53 skills for copywriting, SEO, CRO, pricing, launches, email, and A/B testing. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
+| [**Open SEO**](./skills/marketing/open-seo/) | Open-source SEO skill definitions for keyword research, rank tracking, and site audits. | [every-app/open-seo](https://github.com/every-app/open-seo) |
 
 ---
 
@@ -199,23 +221,25 @@ agent-arsenal/
 ├── README.md
 ├── LICENSE
 ├── skills/
-│   ├── coding/                  # Ponytail, Caveman, Superpowers, Karpathy, GSD, gstack, Graphify, Anthropic, Matt Pocock, Vercel, Find Skills
-│   ├── orchestration/           # Paperclip, Arena Skill
+│   ├── coding/                  # Ponytail, Caveman, Superpowers, Karpathy, GSD, gstack, Graphify, Anthropic, Matt Pocock, Vercel, Find Skills, Planning with Files, Understand Anything, Prompt Master
+│   ├── orchestration/           # Paperclip, Arena Skill, LLM Council
 │   ├── reverse-engineering/     # Craft Anything
-│   ├── security/                # Shannon, HexStrike AI
-│   ├── design/                  # Taste-Skill, Unslop, Impeccable, Emil Design Eng, UI/UX Pro Max, Awesome Design MD, Framer Motion, 21st.dev
-│   ├── presentations-diagrams/  # PPT Master, Diagram Design
+│   ├── security/                # Shannon, HexStrike AI, Trail of Bits Skills
+│   ├── design/                  # Taste-Skill, Unslop, Impeccable, Emil Design Eng, UI/UX Pro Max, Awesome Design MD, Framer Motion, 21st.dev, Web Asset Generator
+│   ├── presentations-diagrams/  # PPT Master, Diagram Design, Archify
 │   ├── 3d/                      # img2threejs
 │   ├── browser-automation/      # Playwright CLI/MCP, Firecrawl, Apify
 │   ├── research/                # Last 30 Days, Agent Reach, Exa Search
 │   ├── academic/                # Academic Research Skills, Academic Research Agent, Book to Skill, Consensus, ResearchRabbit
-│   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch
+│   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch, FFmpeg Skill
 │   ├── voice-audio/             # VoiceStudio, Handy
 │   ├── writing/                 # Humanizer
 │   ├── career/                  # Career Ops
 │   ├── gateways/                # OmniRoute, FreeLLMAPI
 │   ├── memory/                  # Mem0
-│   └── automation/              # CleanYourTV, Homedroid, RustDesk, Immich
+│   ├── automation/              # CleanYourTV, Homedroid, RustDesk, Immich, Obsidian Skills
+│   ├── work/                    # Knowledge Work Plugins
+│   └── marketing/               # Marketing Skills, Open SEO
 └── resources/
 ```
 

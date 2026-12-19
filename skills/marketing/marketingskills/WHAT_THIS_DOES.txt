@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+53 practical marketing, growth, SEO, copywriting, CRO, pricing, email, launch, and A/B testing skills.
+
+UPSTREAM:
+https://github.com/coreyhaines31/marketingskills
+
+REAL EXAMPLE:
+You say: "Use marketingskills to audit our landing page copy and suggest a pricing tier structure."

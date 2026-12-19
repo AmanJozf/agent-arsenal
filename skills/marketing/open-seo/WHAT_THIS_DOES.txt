@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Open-source SEO workflows and agent skill definitions for keyword research, rank tracking, and technical site audits.
+
+UPSTREAM:
+https://github.com/every-app/open-seo
+
+REAL EXAMPLE:
+You say: "Use open-seo to run a technical SEO audit and keyword gap plan for this site."

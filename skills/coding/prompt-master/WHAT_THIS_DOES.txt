@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Writes optimized, tool-specific prompts for 20+ AI tools (Claude, ChatGPT, Gemini, Cursor, Midjourney, Zapier) to eliminate trial-and-error and wasted tokens.
+
+UPSTREAM:
+https://github.com/nidhinjs/prompt-master
+
+REAL EXAMPLE:
+You say: "Use prompt-master to write a sharp prompt for Cursor to refactor my auth service."

@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Trail of Bits security engineering skill suite (CodeQL/Semgrep static analysis, differential PR review, sharp-edges, insecure-defaults, supply-chain-risk-auditor, variant-analysis, fp-check).
+
+UPSTREAM:
+https://github.com/trailofbits/skills
+
+REAL EXAMPLE:
+You say: "Use trailofbits-skills to run a differential security review and check for insecure defaults on this PR."

@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Local FFmpeg editing toolkit with 40+ workflows for cutting, resizing, captioning, compressing, and exporting Reels/Shorts/videos.
+
+UPSTREAM:
+https://github.com/kajisho5/ffmpeg-skill
+
+REAL EXAMPLE:
+You say: "Use ffmpeg-skill to trim this clip to 30s, convert to 9:16, and burn in subtitles."

@@ -1,0 +1,8 @@
+WHAT THIS DOES:
+Anthropic's official department-level knowledge-work playbooks across engineering, product, productivity, operations, data, design, finance, legal, marketing, sales, HR, and support.
+
+UPSTREAM:
+https://github.com/anthropics/knowledge-work-plugins
+
+REAL EXAMPLE:
+You say: "Use knowledge-work-plugins (product-management / operations) to draft a quarterly roadmap and risk log."
