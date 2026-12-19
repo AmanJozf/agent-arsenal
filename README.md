@@ -1,9 +1,10 @@
 # Agent Arsenal
 
-Personal catalog of **280+ AI agent skills, prompt rules, and MCP workflows** for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
+Personal catalog of **71 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-280%2B-orange.svg)](skills/)
+[![Suites](https://img.shields.io/badge/Suites-71-blue.svg)](skills/)
+[![Skills](https://img.shields.io/badge/SKILL.md-680%2B-orange.svg)](skills/)
 [![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-black)](README.md)
 
 Every skill folder includes a `WHAT_THIS_DOES.txt` summary with a real prompt example.
@@ -24,6 +25,14 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 # Anti-slop UI direction
 curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/design/taste-skill/AGENTS.md -o AGENTS.md
 ```
+
+### Sync on a Work Laptop
+
+```bash
+git clone --depth 1 https://github.com/AmanJozf/agent-arsenal.git
+```
+
+Then copy only the suites you want from `skills/<category>/<suite>/` into your agent's skills directory (for example `~/.gemini/config/skills/` for Antigravity or `~/.claude/skills/` for Claude Code).
 
 ---
 
