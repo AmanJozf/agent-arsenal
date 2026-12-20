@@ -1,9 +1,9 @@
 # Agent Arsenal
 
-Personal catalog of **73 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
+Personal catalog of **74 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Suites](https://img.shields.io/badge/Suites-73-blue.svg)](skills/)
+[![Suites](https://img.shields.io/badge/Suites-74-blue.svg)](skills/)
 [![Skills](https://img.shields.io/badge/SKILL.md-680%2B-orange.svg)](skills/)
 [![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-black)](README.md)
 
@@ -203,6 +203,7 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**RustDesk**](./skills/automation/rustdesk/) | Open-source, end-to-end encrypted remote desktop client and self-hosted relay server (`hbbs` + `hbbr`). | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) |
 | [**Immich**](./skills/automation/immich/) | Self-hosted Google Photos alternative via Docker Compose with mobile auto-backup, local ML search, Tailscale access, and 3-2-1 backups. | [immich-app/immich](https://github.com/immich-app/immich) |
 | [**Obsidian Skills**](./skills/automation/obsidian-skills/) | Official Obsidian agent skills (Markdown, Bases, JSON Canvas, CLI) for vault workflows. | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) |
+| [**CouchRemote**](./skills/automation/couch-remote/) | Zero-dependency Wi-Fi phone remote for VLC, KMPlayer, and Chrome on Windows with QR pairing & optional standalone `.exe` PyInstaller build. | Built-in |
 
 ### 18. Work & Productivity (`skills/work/`)
 
@@ -248,7 +249,7 @@ agent-arsenal/
 │   ├── career/                  # Career Ops
 │   ├── gateways/                # OmniRoute, FreeLLMAPI
 │   ├── memory/                  # Mem0
-│   ├── automation/              # CleanYourTV, Homedroid, RustDesk, Immich, Obsidian Skills
+│   ├── automation/              # CleanYourTV, Homedroid, RustDesk, Immich, Obsidian Skills, CouchRemote
 │   ├── work/                    # Knowledge Work Plugins
 │   └── marketing/               # Marketing Skills, Open SEO
 └── resources/

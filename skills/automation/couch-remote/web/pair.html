@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CouchRemote — Pair Your Phone</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #07080a;
+        color: #f3f4f6;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        padding: 24px;
+      }
+      .card {
+        width: min(460px, 100%);
+        background: #12141a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 32px 28px;
+        text-align: center;
+      }
+      h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
+      p { margin: 0 0 22px; color: #9aa0ae; font-size: 14px; }
+      .qr-box {
+        display: inline-grid;
+        place-items: center;
+        background: #ffffff;
+        padding: 16px;
+        border-radius: 16px;
+        margin-bottom: 18px;
+        min-width: 248px;
+        min-height: 248px;
+      }
+      .qr-box img { display: block; width: 220px; height: 220px; }
+      .url {
+        display: inline-block;
+        padding: 10px 16px;
+        background: #07080a;
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        color: #fbbf24;
+        border-radius: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        margin-bottom: 16px;
+      }
+      .tips {
+        text-align: left;
+        margin: 12px 0 0;
+        padding: 14px 16px 14px 32px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        color: #9aa0ae;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>CouchRemote</h1>
+      <p>Scan with your phone camera (same Wi-Fi) — no app needed.</p>
+      <div class="qr-box">
+        <img id="qr" alt="QR code to open CouchRemote on your phone" />
+      </div>
+      <div>
+        <a id="url-link" class="url" href="#">Loading...</a>
+      </div>
+      <ol class="tips">
+        <li>Connect your phone to the <strong>same Wi-Fi</strong> as this laptop.</li>
+        <li>Scan the QR code (or type the amber address above in Safari/Chrome).</li>
+        <li>Pick <strong>VLC</strong>, <strong>KMPlayer</strong>, or <strong>Chrome</strong> on your phone and hit play!</li>
+      </ol>
+    </main>
+    <script>
+      fetch("/api/info")
+        .then((r) => r.json())
+        .then((info) => {
+          const url = info.url;
+          const link = document.getElementById("url-link");
+          link.textContent = url;
+          link.href = url;
+          const qr = document.getElementById("qr");
+          qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(url)}`;
+          qr.onerror = () => {
+            qr.alt = "Type the URL below on your phone";
+          };
+        });
+    </script>
+  </body>
+</html>

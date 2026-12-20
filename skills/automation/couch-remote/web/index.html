@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#07080a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>CouchRemote</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="remote" aria-label="Couch Remote Control">
+      <header class="header">
+        <div class="brand">
+          <span class="status-dot" id="status-dot"></span>
+          <span class="brand-name">CouchRemote</span>
+        </div>
+        <div class="player-switch" role="group" aria-label="Player mode">
+          <button class="mode-btn active" data-player="vlc">VLC</button>
+          <button class="mode-btn" data-player="kmplayer">KMPlayer</button>
+          <button class="mode-btn" data-player="chrome">Chrome</button>
+        </div>
+      </header>
+
+      <section class="hero-pad">
+        <button class="btn-play" data-action="play_pause" aria-label="Play or Pause">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="currentColor" aria-hidden="true">
+            <path d="M12 10l18 14-18 14V10z" />
+            <rect x="31" y="11" width="5" height="26" rx="2" />
+            <rect x="39" y="11" width="5" height="26" rx="2" />
+          </svg>
+          <span>Play / Pause</span>
+        </button>
+      </section>
+
+      <section class="row row-2" aria-label="Seek controls">
+        <button class="btn-ctrl" data-action="back_10">
+          <span class="big">&larr; 10s</span>
+          <span class="small">Rewind</span>
+        </button>
+        <button class="btn-ctrl" data-action="fwd_10">
+          <span class="big">10s &rarr;</span>
+          <span class="small">Forward</span>
+        </button>
+      </section>
+
+      <section class="row row-2" aria-label="Jump controls">
+        <button class="btn-ctrl btn-subtle" data-action="back_60">
+          <span class="big">-1 min</span>
+        </button>
+        <button class="btn-ctrl btn-subtle" data-action="fwd_60">
+          <span class="big">+1 min</span>
+        </button>
+      </section>
+
+      <section class="row row-3" aria-label="Volume controls">
+        <button class="btn-ctrl" data-action="vol_down">
+          <span class="big">Vol &minus;</span>
+        </button>
+        <button class="btn-ctrl btn-mute" data-action="mute">
+          <span class="big">Mute</span>
+        </button>
+        <button class="btn-ctrl" data-action="vol_up">
+          <span class="big">Vol +</span>
+        </button>
+      </section>
+
+      <section class="row row-3" aria-label="Player utilities">
+        <button class="btn-ctrl btn-subtle" data-action="fullscreen">
+          <span class="big">Full</span>
+          <span class="small" id="hint-full">F</span>
+        </button>
+        <button class="btn-ctrl btn-subtle" data-action="subtitle">
+          <span class="big">Subs</span>
+          <span class="small" id="hint-subs">V</span>
+        </button>
+        <button class="btn-ctrl btn-subtle" data-action="escape">
+          <span class="big">Esc</span>
+          <span class="small">Exit</span>
+        </button>
+      </section>
+
+      <button class="btn-global" data-action="media_play_pause">
+        Global Media Play / Pause (even if unfocused)
+      </button>
+
+      <footer class="feedback" id="feedback" aria-live="polite">Ready</footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

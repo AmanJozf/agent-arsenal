@@ -1,0 +1,5 @@
+WHAT THIS DOES:
+CouchRemote turns any phone on the same Wi-Fi into a dark-mode movie remote for Windows (VLC, KMPlayer, Chrome) with zero app installs and zero Python dependencies. Double-click Start_CouchRemote.bat, scan the QR code, and control Play/Pause, -10s/+10s, Volume, Fullscreen, and Subtitles from bed — or bundle it into a single standalone CouchRemote.exe with PyInstaller.
+
+EXAMPLE PROMPT:
+"Use couch-remote to launch a Wi-Fi phone remote for VLC on my laptop, or build a standalone CouchRemote.exe for my friend."
