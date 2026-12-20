@@ -1,9 +1,9 @@
 # Agent Arsenal
 
-Personal catalog of **74 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
+Personal catalog of **73 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Suites](https://img.shields.io/badge/Suites-74-blue.svg)](skills/)
+[![Suites](https://img.shields.io/badge/Suites-73-blue.svg)](skills/)
 [![Skills](https://img.shields.io/badge/SKILL.md-680%2B-orange.svg)](skills/)
 [![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-black)](README.md)
 
@@ -161,7 +161,6 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Watch**](./skills/video-media/watch/) | Extracts timestamped frames and transcripts from YouTube, Loom, or local video. | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) |
 | [**FFmpeg Skill**](./skills/video-media/ffmpeg-skill/) | Local FFmpeg editing toolkit with 40+ workflows for trimming, resizing, captioning, and social exports. | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) |
 | [**Media Sorter**](./skills/video-media/media-sorter/) | Lossless photo/HEIC/Live Photo/video organizer & renamer using EXIF + `ffprobe` metadata, SHA-256 duplicate quarantine, dry-run previews, and undo manifests. | Built-in |
-| [**SubForge**](./skills/video-media/subforge/) | Local-first English subtitle studio: 1-click embedded extraction, online lookup (SubDL, OpenSubtitles, YTS fallback), auto-language Groq Whisper Large v3 / offline `faster-whisper` CPU `int8`, timing-sync editor, and lossless MKV muxing. | Built-in |
 
 ### 12. Voice & Audio (`skills/voice-audio/`)
 
@@ -243,7 +242,7 @@ agent-arsenal/
 │   ├── browser-automation/      # Playwright CLI/MCP, Firecrawl, Apify, Flight Scout
 │   ├── research/                # Last 30 Days, Agent Reach, Exa Search
 │   ├── academic/                # Academic Research Skills, Academic Research Agent, Book to Skill, Consensus, ResearchRabbit
-│   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch, FFmpeg Skill, Media Sorter, SubForge
+│   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch, FFmpeg Skill, Media Sorter
 │   ├── voice-audio/             # VoiceStudio, Handy
 │   ├── writing/                 # Humanizer
 │   ├── career/                  # Career Ops
