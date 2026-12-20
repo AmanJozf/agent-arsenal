@@ -1,19 +1,38 @@
 # Agent Arsenal
 
-Personal catalog of **74 curated skill suites (680+ `SKILL.md` playbooks)**, prompt rules, and MCP workflows for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible coding assistant.
+Curated library of **74 AI agent skill suites** (**686 `SKILL.md` playbooks** across **19 categories**) — plug-and-play workflows, prompt rules, MCP configs, and zero-dependency utilities for **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any `AGENTS.md`-compatible agent.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Suites](https://img.shields.io/badge/Suites-74-blue.svg)](skills/)
-[![Skills](https://img.shields.io/badge/SKILL.md-680%2B-orange.svg)](skills/)
-[![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-black)](README.md)
+[![Categories](https://img.shields.io/badge/Categories-19-informational.svg)](#browse-by-category)
+[![Suites](https://img.shields.io/badge/Suites-74-blue.svg)](#skills-catalog)
+[![Playbooks](https://img.shields.io/badge/SKILL.md-686-orange.svg)](#skills-catalog)
+[![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-111827)](#compatibility)
 
-Every skill folder includes a `WHAT_THIS_DOES.txt` summary with a real prompt example.
+Every suite includes a plain-English `WHAT_THIS_DOES.txt` summary with a real prompt example.
 
 ---
 
-## Quick Start
+## Install in One Prompt
 
-Drop any standalone rule file straight into a project:
+You don't need to clone anything manually — paste this into your AI agent:
+
+```text
+Install <skill-name> from https://github.com/AmanJozf/agent-arsenal into my skills folder.
+```
+
+Example:
+
+```text
+Install flight-scout from https://github.com/AmanJozf/agent-arsenal into my skills folder.
+```
+
+Or clone the whole repo and copy only the suites you want:
+
+```bash
+git clone --depth 1 https://github.com/AmanJozf/agent-arsenal.git
+```
+
+### One-Line Rule Drop-Ins (`AGENTS.md`)
 
 ```bash
 # Minimalist senior dev mode (smallest complete diff, no speculative bloat)
@@ -26,13 +45,17 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/design/taste-skill/AGENTS.md -o AGENTS.md
 ```
 
-### Sync on a Work Laptop
+---
 
-```bash
-git clone --depth 1 https://github.com/AmanJozf/agent-arsenal.git
-```
+## Built-In Originals
 
-Then copy only the suites you want from `skills/<category>/<suite>/` into your agent's skills directory (for example `~/.gemini/config/skills/` for Antigravity or `~/.claude/skills/` for Claude Code).
+Custom, zero-subscription tools built directly in this repo:
+
+| Skill | What it solves |
+|---|---|
+| [**Flight Scout**](./skills/browser-automation/flight-scout/) | 3-way Google Flights comparison (round-trip, open-jaw, alt origin/dest hubs) with currency lock, single-ticket protection, booking-page bag checks, fare-tier math, and student/direct-site cross-checks. |
+| [**CouchRemote**](./skills/automation/couch-remote/) | Zero-dependency Wi-Fi phone remote for VLC, KMPlayer, and Chrome on Windows with QR pairing and optional standalone `.exe` packaging. |
+| [**Media Sorter**](./skills/video-media/media-sorter/) | Lossless photo, HEIC, Live Photo, and video organizer using EXIF + `ffprobe` metadata, SHA-256 duplicate quarantine, dry-run previews, and undo manifests. |
 
 ---
 
@@ -41,15 +64,39 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | Assistant | How it loads | Location |
 |---|---|---|
 | **Antigravity / Gemini CLI** | Global skill or workspace rule | `~/.gemini/config/skills/` or `AGENTS.md` |
-| **Claude Code** | System rules or plugins | `CLAUDE.md` or `.claude-plugin/` |
+| **Claude Code** | Skills, system rules, or plugins | `~/.claude/skills/` or `CLAUDE.md` |
 | **Cursor / Windsurf** | Workspace rules | `.cursorrules` or `AGENTS.md` |
 | **Codex / Copilot / OpenCode** | Instruction file | `AGENTS.md` / `codex.toml` / `opencode.json` |
 
 ---
 
+## Browse by Category
+
+[Coding (15)](#1-coding--engineering) ·
+[Design & UI (13)](#5-design--ui) ·
+[Video (6)](#11-video--media) ·
+[Automation (6)](#17-device-automation) ·
+[Browser (5)](#8-browser-automation--scraping) ·
+[Academic (5)](#10-academic--thesis) ·
+[Orchestration (3)](#2-multi-agent-orchestration) ·
+[Security (3)](#4-security--appsec) ·
+[Diagrams & Slides (3)](#6-presentations--diagrams) ·
+[Research (3)](#9-web--social-research) ·
+[Voice & Audio (2)](#12-voice--audio) ·
+[Gateways (2)](#15-gateways--routing) ·
+[Marketing & SEO (2)](#19-marketing--seo) ·
+[Reverse Eng (1)](#3-reverse-engineering) ·
+[3D (1)](#7-3d-modeling) ·
+[Writing (1)](#13-writing) ·
+[Career (1)](#14-career) ·
+[Memory (1)](#16-memory) ·
+[Work (1)](#18-work--productivity)
+
+---
+
 ## Skills Catalog
 
-### 1. Coding & Engineering (`skills/coding/`)
+### 1. Coding & Engineering
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -69,7 +116,7 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Understand Anything**](./skills/coding/understand-anything/) | Turns unfamiliar or large codebases into interactive architecture maps for onboarding. | [Lum1104/Understand-Anything](https://github.com/Lum1104/Understand-Anything) |
 | [**Prompt Master**](./skills/coding/prompt-master/) | Tool-specific prompt optimizer covering 20+ AI tools (LLMs, coding agents, image/video, automation). | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) |
 
-### 2. Multi-Agent Orchestration (`skills/orchestration/`)
+### 2. Multi-Agent Orchestration
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -77,13 +124,13 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Arena Skill**](./skills/orchestration/arena-skill/) | Spawns competing sub-agent strategies on hard problems and picks the winner in a bracket. | [Jakeschincariol/arena-skill](https://github.com/Jakeschincariol/arena-skill) |
 | [**LLM Council**](./skills/orchestration/llm-council/) | Multi-perspective council workflow (propose, blind critique, chairman verdict) for tough decisions. | [karpathy/llm-council](https://github.com/karpathy/llm-council) |
 
-### 3. Reverse Engineering (`skills/reverse-engineering/`)
+### 3. Reverse Engineering
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**Craft Anything**](./skills/reverse-engineering/craft-anything/) | Pure-Rust clean-room inspection and rebuild engine with 320 CLI/MCP tools. | [storytold/craft-anything](https://github.com/storytold/craft-anything) |
 
-### 4. Security & AppSec (`skills/security/`)
+### 4. Security & AppSec
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -91,7 +138,7 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**HexStrike AI**](./skills/security/hexstrike-ai/) | Python MCP server bridging AI agents to security CLI tools in Kali/WSL2/Docker. | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) |
 | [**Trail of Bits Skills**](./skills/security/trailofbits-skills/) | 100 security skills: CodeQL/Semgrep static analysis, differential review, sharp edges, insecure defaults, supply-chain audit. | [trailofbits/skills](https://github.com/trailofbits/skills) |
 
-### 5. Design & UI (`skills/design/`)
+### 5. Design & UI
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -109,7 +156,7 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Uiverse Galaxy**](./skills/design/uiverse/) | 3,000+ pure CSS and Tailwind micro-components with zero npm bloat. | [uiverse-io/galaxy](https://github.com/uiverse-io/galaxy) |
 | [**Web Asset Generator**](./skills/design/web-asset-generator/) | Generates favicons, app icons, manifests, and OpenGraph social preview images. | [alonw0/web-asset-generator](https://github.com/alonw0/web-asset-generator) |
 
-### 6. Presentations & Diagrams (`skills/presentations-diagrams/`)
+### 6. Presentations & Diagrams
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -117,13 +164,13 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Diagram Design**](./skills/presentations-diagrams/diagram-design/) | Turns codebases and specs into clean architecture and system diagrams. | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
 | [**Archify**](./skills/presentations-diagrams/archify/) | Interactive HTML architecture diagrams, codebase coupling analysis, PR walkthroughs, and SVG/PNG/PPTX exports. | [tt-a1i/archify](https://github.com/tt-a1i/archify) |
 
-### 7. 3D Modeling (`skills/3d/`)
+### 7. 3D Modeling
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**img2threejs**](./skills/3d/img2threejs/) | Generates procedural, animation-ready Three.js 3D models from reference images. | [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) |
 
-### 8. Browser Automation & Scraping (`skills/browser-automation/`)
+### 8. Browser Automation & Scraping
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -131,9 +178,9 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Playwright MCP**](./skills/browser-automation/playwright-mcp/) | Structured browser control and accessibility snapshots over MCP. | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) |
 | [**Firecrawl**](./skills/browser-automation/firecrawl/) | 5 skills for scraping, crawling, searching, and turning URLs into clean markdown. | [mendableai/firecrawl](https://github.com/mendableai/firecrawl) |
 | [**Apify MCP**](./skills/browser-automation/apify/) | Web scraping, search, and 1,500+ cloud actors via MCP. | [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) |
-| [**Flight Scout**](./skills/browser-automation/flight-scout/) | 3-way flight fare comparison (Round-trip, Multi-city, Alt-hub) with single-ticket and booking-page bag verification. | [AmanJozf/agent-arsenal](https://github.com/AmanJozf/agent-arsenal/tree/main/skills/browser-automation/flight-scout) |
+| [**Flight Scout**](./skills/browser-automation/flight-scout/) | 3-way flight fare comparison (round-trip, open-jaw, alt origin/dest hubs) with currency lock, single-ticket protection, booking-page bag checks, and student promo cross-checks. | Built-in |
 
-### 9. Web & Social Research (`skills/research/`)
+### 9. Web & Social Research
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -141,7 +188,7 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Agent Reach**](./skills/research/agent-reach/) | Zero-API-fee reader for Reddit, X/Twitter, YouTube transcripts, GitHub, and web pages. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
 | [**Exa Search**](./skills/research/exa-search/) | Neural/semantic search across arXiv papers, GitHub repos, benchmarks, and docs via Exa MCP & API. | [exa.ai](https://exa.ai) |
 
-### 10. Academic & Thesis (`skills/academic/`)
+### 10. Academic & Thesis
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -151,7 +198,7 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Consensus**](./skills/academic/consensus/) | Peer-reviewed academic search (400M+ papers), study-quality filters, and claim verification via Consensus MCP & API. | [consensus.app](https://consensus.app) |
 | [**ResearchRabbit**](./skills/academic/research-rabbit/) | Citation-network literature mapping (*Earlier/Later/Similar Work*) with Zotero sync and open-source MCP options. | [researchrabbit.ai](https://researchrabbit.ai) |
 
-### 11. Video (`skills/video-media/`)
+### 11. Video & Media
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -162,39 +209,39 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**FFmpeg Skill**](./skills/video-media/ffmpeg-skill/) | Local FFmpeg editing toolkit with 40+ workflows for trimming, resizing, captioning, and social exports. | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) |
 | [**Media Sorter**](./skills/video-media/media-sorter/) | Lossless photo/HEIC/Live Photo/video organizer & renamer using EXIF + `ffprobe` metadata, SHA-256 duplicate quarantine, dry-run previews, and undo manifests. | Built-in |
 
-### 12. Voice & Audio (`skills/voice-audio/`)
+### 12. Voice & Audio
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**VoiceStudio**](./skills/voice-audio/voicestudio/) | Local-first voice cloning, TTS, Whisper STT, and 600+ language video dubbing with MCP support. | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) |
 | [**Handy**](./skills/voice-audio/handy/) | Offline speech-to-text desktop app using local Whisper/Parakeet models. | [cjpais/Handy](https://github.com/cjpais/Handy) |
 
-### 13. Writing (`skills/writing/`)
+### 13. Writing
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**Humanizer**](./skills/writing/humanizer/) | Strips 26 common AI writing tells while preserving facts and voice. | [blader/humanizer](https://github.com/blader/humanizer) |
 
-### 14. Career (`skills/career/`)
+### 14. Career
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**Career Ops**](./skills/career/career-ops/) | Job-description scoring, ATS checks, and CV tailoring pipeline. | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) |
 
-### 15. Gateways & Routing (`skills/gateways/`)
+### 15. Gateways & Routing
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**OmniRoute**](./skills/gateways/omniroute/) | Unified OpenAI-compatible gateway for 375+ providers and 1,400+ models with RTK + Caveman compression. | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) |
 | [**FreeLLMAPI**](./skills/gateways/freellmapi/) | Aggregates free LLM provider endpoints behind a single `/v1` router. | [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) |
 
-### 16. Memory (`skills/memory/`)
+### 16. Memory
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**Mem0**](./skills/memory/mem0/) | Persistent cross-session memory for user preferences and project context. | [mem0ai/mem0](https://github.com/mem0ai/mem0) |
 
-### 17. Device Automation (`skills/automation/`)
+### 17. Device Automation
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -205,13 +252,13 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 | [**Obsidian Skills**](./skills/automation/obsidian-skills/) | Official Obsidian agent skills (Markdown, Bases, JSON Canvas, CLI) for vault workflows. | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) |
 | [**CouchRemote**](./skills/automation/couch-remote/) | Zero-dependency Wi-Fi phone remote for VLC, KMPlayer, and Chrome on Windows with QR pairing & optional standalone `.exe` PyInstaller build. | Built-in |
 
-### 18. Work & Productivity (`skills/work/`)
+### 18. Work & Productivity
 
 | Skill | What it does | Source |
 |---|---|---|
 | [**Knowledge Work Plugins**](./skills/work/knowledge-work-plugins/) | Anthropic's department-level playbooks (engineering, product, ops, data, finance, legal, sales, HR, support). | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) |
 
-### 19. Marketing & SEO (`skills/marketing/`)
+### 19. Marketing & SEO
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -220,40 +267,9 @@ Then copy only the suites you want from `skills/<category>/<suite>/` into your a
 
 ---
 
-## Resources (`resources/`)
+## Resources
 
 - [**MotionSites Showcase**](./resources/design-inspiration/motion-sites/): Curated gallery of motion-driven websites with prompt blueprints and video backgrounds.
-
----
-
-## Repository Layout
-
-```text
-agent-arsenal/
-├── README.md
-├── LICENSE
-├── skills/
-│   ├── coding/                  # Ponytail, Caveman, Superpowers, Karpathy, GSD, gstack, Graphify, Anthropic, Matt Pocock, Vercel, Find Skills, Planning with Files, Understand Anything, Prompt Master
-│   ├── orchestration/           # Paperclip, Arena Skill, LLM Council
-│   ├── reverse-engineering/     # Craft Anything
-│   ├── security/                # Shannon, HexStrike AI, Trail of Bits Skills
-│   ├── design/                  # Taste-Skill, Unslop, Impeccable, Emil Design Eng, UI/UX Pro Max, Awesome Design MD, Framer Motion, 21st.dev, Web Asset Generator
-│   ├── presentations-diagrams/  # PPT Master, Diagram Design, Archify
-│   ├── 3d/                      # img2threejs
-│   ├── browser-automation/      # Playwright CLI/MCP, Firecrawl, Apify, Flight Scout
-│   ├── research/                # Last 30 Days, Agent Reach, Exa Search
-│   ├── academic/                # Academic Research Skills, Academic Research Agent, Book to Skill, Consensus, ResearchRabbit
-│   ├── video-media/             # HyperFrames, OpenMontage, Brag, Watch, FFmpeg Skill, Media Sorter
-│   ├── voice-audio/             # VoiceStudio, Handy
-│   ├── writing/                 # Humanizer
-│   ├── career/                  # Career Ops
-│   ├── gateways/                # OmniRoute, FreeLLMAPI
-│   ├── memory/                  # Mem0
-│   ├── automation/              # CleanYourTV, Homedroid, RustDesk, Immich, Obsidian Skills, CouchRemote
-│   ├── work/                    # Knowledge Work Plugins
-│   └── marketing/               # Marketing Skills, Open SEO
-└── resources/
-```
 
 ---
 
