@@ -52,7 +52,7 @@ import {
   computePortals,
   findCrossLayerFileNodes,
 } from "../utils/edgeAggregation";
-import { deriveContainers } from "../utils/containers";
+import { deriveContainers, getContainerBasis } from "../utils/containers";
 import type { DerivedContainer } from "../utils/containers";
 import { computeLayerStats } from "../utils/layerStats";
 import { ungroupedOverview } from "../utils/ungroupedOverview";
@@ -577,22 +577,13 @@ function useLayerDetailTopology(): LayerDetailTopology & {
     }
 
     // Derive containers + bucket edges
-    const basisNodes = graph.nodes.filter(
-      (n) =>
-        layerNodeIds.has(n.id) &&
-        n.type === "file" &&
-        allVisibleTypes.has(n.type),
-    );
-    const basisIds = new Set(basisNodes.map((n) => n.id));
-    const basisEdges = graph.edges.filter(
-      (e) => basisIds.has(e.source) && basisIds.has(e.target),
-    );
+    const basis = getContainerBasis(graph.nodes, graph.edges, layerNodeIds);
     const { containers, ungrouped } = deriveContainers(
       filteredGraphNodes,
       filteredGraphEdges,
       activeLayer.containerLabels,
       "Cluster",
-      { nodes: basisNodes, edges: basisEdges },
+      basis,
     );
     const ungroupedSet = new Set(ungrouped);
     const nodeToContainer = new Map<string, string>();
@@ -639,6 +630,7 @@ function useLayerDetailTopology(): LayerDetailTopology & {
       data: {
         containerId: c.id,
         name: c.name,
+        description: c.description,
         childCount: c.nodeIds.length,
         strategy: c.strategy,
         colorIndex: idx % 12,
@@ -1318,16 +1310,21 @@ function useLayerDetailGraph() {
     [topo.filteredEdges, topo.nodeToContainer],
   );
 
+  const renderedContainers = useMemo(
+    () => new Set(expandedChildNodes.map((node) => node.parentId!)),
+    [expandedChildNodes],
+  );
+
   const expandedEdges = useMemo<Edge[]>(() => {
-    if (expandedContainers.size === 0) return topo.edges;
+    if (renderedContainers.size === 0) return topo.edges;
 
     const out: Edge[] = [];
     const seen = new Set<string>();
     for (const e of topo.edges) {
       const srcAtom = String(e.source);
       const tgtAtom = String(e.target);
-      const srcExpanded = expandedContainers.has(srcAtom);
-      const tgtExpanded = expandedContainers.has(tgtAtom);
+      const srcExpanded = renderedContainers.has(srcAtom);
+      const tgtExpanded = renderedContainers.has(tgtAtom);
       if (!srcExpanded && !tgtExpanded) {
         out.push(e);
         continue;
@@ -1353,7 +1350,7 @@ function useLayerDetailGraph() {
     // can see the wiring between sibling files inside an expanded folder.
     for (const e of topo.intraContainer) {
       const cid = topo.nodeToContainer.get(e.source);
-      if (!cid || !expandedContainers.has(cid)) continue;
+      if (!cid || !renderedContainers.has(cid)) continue;
       const key = `intra|${e.source}|${e.target}|${e.type}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -1372,7 +1369,7 @@ function useLayerDetailGraph() {
     containerEdgeIndex,
     topo.intraContainer,
     topo.nodeToContainer,
-    expandedContainers,
+    renderedContainers,
   ]);
 
   const edges = useMemo(() => {
