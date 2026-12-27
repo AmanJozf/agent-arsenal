@@ -23,7 +23,7 @@ This open-source planning skill helps **Claude Code, Codex and Cursor** avoid **
 </p>
 
 <p align="center">
-  <a href="https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.34.2"><strong>New in v3.34.2</strong></a> · <a href="skills/planning-with-files/verification.md">Check each requested fix</a> · <a href="docs/codex.md">Update Codex hooks</a>
+  <a href="https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.36.3"><strong>New in v3.36.3</strong></a> · <a href="docs/tracked-stop.md">Check a goal at Stop</a> · <a href="skills/planning-with-files/reference.md#local-session-history">Choose a history source</a>
 </p>
 
 <hr>
@@ -33,27 +33,13 @@ This open-source planning skill helps **Claude Code, Codex and Cursor** avoid **
 <table align="center">
 <tbody>
 <tr>
-<!-- sponsor:v-api:start -->
-<td width="50%" align="center" valign="top"><a name="v-api"></a>
-<a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/v-api-sponsor.png" width="284" alt="gpt.ge — 650+ models. One API key."></a><br>
-<strong>V-API</strong><br>
-<sub><strong><a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files">gpt.ge</a></strong> · Connect your coding agent to GPT, Claude, and Gemini.<br>Pay as you go.</sub></td>
-<!-- sponsor:v-api:end -->
 <!-- sponsor:88api:start -->
-<td width="50%" align="center" valign="top"><a name="88api"></a>
+<td colspan="2" width="100%" align="center" valign="top"><a name="88api"></a>
 <a href="https://88api.net/sign-up?aff=W61C"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/88api-wide.png" width="223" alt="88API"></a><br>
 <strong><a href="https://88api.net/sign-up?aff=W61C">88API Token Aggregation Platform</a></strong><br>
 <sub>Sponsored · <a href="https://api.88api.net">API endpoint</a></sub>
 <details><summary><sub>Sponsor message</sub></summary><sub>Thanks to 88API Token Aggregation Platform for sponsoring this project! 88API is a one-stop multi-model API platform operated by a Hong Kong company, mainly serving developers, creators and AI application users. Through a unified interface it connects text, image, voice and video models, covering common workflows such as AI coding, intelligent translation, content creation, dubbing, image generation and video generation. Providers can be freely added and switched, major international payment methods are supported, invoices are available, and enterprise-grade stable service is provided.</sub></details></td>
 <!-- sponsor:88api:end -->
-</tr>
-<tr>
-<!-- sponsor:proxy-seller:start -->
-<td colspan="2" width="100%" align="center" valign="top">
-<a href="https://proxy-seller.com/?partner=018DD81930B54142"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/proxy-seller-logo.png" alt="Proxy-Seller logo" width="28"></a><br>
-<sub>Proxy-Seller provides residential, ISP, datacenter IPv4/IPv6, and mobile proxies for scraping, automation, GEO-specific workflows, and data collection.<br>
-Use promo code <strong>PWF15</strong> for 15% off and <a href="https://proxy-seller.com/?partner=018DD81930B54142">get&nbsp;started</a>. <em>Ad&nbsp;·&nbsp;Affiliate&nbsp;links</em></sub></td>
-<!-- sponsor:proxy-seller:end -->
 </tr>
 <tr>
 <!-- sponsor:rapidproxy:start -->
@@ -115,7 +101,7 @@ The skill works across 60+ agents through the Agent Skills standard. Native inte
   <a href="#readme-nav-long-running">Long-running tasks</a> ·
   <a href="#readme-nav-hosts">First-class hosts</a> ·
   <a href="docs/installation.md">Full installation guide</a> ·
-  <a href="https://github.com/OthmanAdi/planning-with-files/releases/latest">Latest release (v3.34.2)</a> ·
+  <a href="https://github.com/OthmanAdi/planning-with-files/releases/latest">Latest release (v3.36.3)</a> ·
   <a href="https://github.com/OthmanAdi/planning-with-files/pulls?q=is%3Apr+is%3Amerged">Merged pull requests</a>
 </p>
 
@@ -125,6 +111,12 @@ Code, documentation, and issue contributors. Select a portrait to open a GitHub 
 
 <!-- contributor-portraits:start -->
 <p align="center">
+  <a href="https://github.com/0RAJA" title="@0RAJA"><img src="https://github.com/0RAJA.png?size=56" width="48" height="48" alt="@0RAJA"></a>
+  <a href="https://github.com/TheoCui-Saulcy" title="@TheoCui-Saulcy"><img src="https://github.com/TheoCui-Saulcy.png?size=56" width="48" height="48" alt="@TheoCui-Saulcy"></a>
+  <a href="https://github.com/hyofeng" title="@hyofeng"><img src="https://github.com/hyofeng.png?size=56" width="48" height="48" alt="@hyofeng"></a>
+  <a href="https://github.com/Elconde70" title="@Elconde70"><img src="https://github.com/Elconde70.png?size=56" width="48" height="48" alt="@Elconde70"></a>
+  <a href="https://github.com/xfurqan0" title="@xfurqan0"><img src="https://github.com/xfurqan0.png?size=56" width="48" height="48" alt="@xfurqan0"></a>
+  <a href="https://github.com/TanmayShah29" title="@TanmayShah29"><img src="https://github.com/TanmayShah29.png?size=56" width="48" height="48" alt="@TanmayShah29"></a>
   <a href="https://github.com/shvuuuu" title="@shvuuuu"><img src="https://github.com/shvuuuu.png?size=56" width="48" height="48" alt="@shvuuuu"></a>
   <a href="https://github.com/pma1999" title="@pma1999"><img src="https://github.com/pma1999.png?size=56" width="48" height="48" alt="@pma1999"></a>
   <a href="https://github.com/JowKobal" title="@JowKobal"><img src="https://github.com/JowKobal.png?size=56" width="48" height="48" alt="@JowKobal"></a>
@@ -248,6 +240,10 @@ Code, documentation, and issue contributors. Select a portrait to open a GitHub 
 <a id="readme-nav-quick-install"></a>
 
 ## Quick Install
+
+For the **Pi extension**, run `pi install npm:planning-with-files`. Use `/plan-status` to review the selected plan. Hooks stay passive until you approve it with `/plan-execute`. See the [Pi setup guide](docs/pi-agent.md).
+
+For the **standalone skill**, run
 
 ```bash
 npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
@@ -399,6 +395,7 @@ They live under `skills/i18n/`, one directory deeper than the canonical skill. T
 | Pi Agent | [Pi Agent Setup](docs/pi-agent.md) | `.pi/skills/` ([npm package](https://www.npmjs.com/package/planning-with-files)) |
 | OpenClaw | [OpenClaw Setup](docs/openclaw.md) | `.openclaw/skills/` ([docs](https://docs.openclaw.ai/tools/skills)) |
 | Autohand Code | [Autohand Code Setup](docs/autohand.md) | `~/.autohand/skills/` or `.autohand/skills/` |
+| AtomCode | [AtomCode Setup](docs/atomcode.md) | `~/.agents/skills/` or `.agents/skills/`. The plugin adds plan context at startup and on each prompt. AtomCode 5.3.1 ignores Stop blocks. |
 | Antigravity | [Antigravity Setup](docs/antigravity.md) | `.agent/skills/` ([docs](https://codelabs.developers.google.com/getting-started-with-antigravity-skills)) |
 | Kilocode | [Kilocode Setup](docs/kilocode.md) | `.kilocode/skills/` ([docs](https://kilo.ai/docs/agent-behavior/skills)) |
 | AdaL CLI (Sylph AI) | [AdaL Setup](docs/adal.md) | `.adal/skills/` ([docs](https://docs.sylph.ai/features/plugins-and-skills)) |
@@ -508,6 +505,9 @@ Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBU
 
 </details>
 
+[Release history](CHANGELOG.md) · [Full guide](README.md#full-reference) · [Commands](README.md#commands) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+<!-- npm:full-guide:start -->
 <a id="releases"></a>
 
 <details>
@@ -515,6 +515,11 @@ Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBU
 
 | Version | Highlights |
 |---------|------------|
+| **v3.36.3** | Shortens the npm README and links to the full reference and release history. Keeps the sponsor table, contributor portraits and installation instructions. |
+| **v3.36.2** | Incomplete [Stop verification settings](docs/tracked-stop.md) no longer request another turn in Claude Code or Codex. The shell and PowerShell gates require the exact `gate` token in the project or plan `.mode` file. |
+| **v3.36.1** | [Choose the history source](skills/planning-with-files/reference.md#local-session-history) on shared installs. Pi startup stays in process. [Archive and restore](skills/planning-with-files/plan-inventory.md#archive-and-restore) report partial moves. [Verification checks](skills/planning-with-files/verification.md#what-runs-and-who-controls-it) receive a restricted environment. |
+| **v3.36.0** | [Keep blocked work open](skills/planning-with-files/verification.md#when-a-task-is-blocked) and ignore repeated reports in gated mode. Fixes Windows Codex hooks in Unicode paths and phase labels in Hermes, OpenCode and DeepSeek Harness. Adds an [AtomCode guide](docs/atomcode.md). |
+| **v3.35.0** | [Choose a workspace for a new plan](docs/quickstart.md#share-one-workspace-across-repositories) or skip Claude Code prompt injection on slash commands. Fixes missed phases after extra spaces or tabs and Windows Unicode replay. |
 | **v3.34.2** | Explicit session recovery now finds named plans ([#417](https://github.com/OthmanAdi/planning-with-files/pull/417)). Replay no longer directs agents to act. [Checkbox updates require the reviewed plan digest](docs/attestation-locking.md#review-checkbox-changes). |
 | **v3.34.1** | Tightens task selection, file writes and session privacy. Autonomous summaries show counts and event categories. [Review the security changes](CHANGELOG.md). |
 | **v3.34.0** | Adds quick plans, tracked goals, corrections and per-requirement checks. Fixes translated Stop reminders, [Codex hook installation](docs/codex.md) and [Pi command discovery](docs/pi-agent.md). |
@@ -746,7 +751,7 @@ One skill, three integration tiers. Know what your agent gets before you install
 | Tier | Platforms | What you get |
 |------|-----------|--------------|
 | **Enhanced** (hooks + lifecycle automation) | Claude Code, Qoder CLI, Cursor, GitHub Copilot, Mastra Code, Gemini CLI, Kiro, Codex, Hermes Agent, CodeBuddy, Factory Droid, OpenCode, DeepSeek Harness | Plan injection every turn (Cursor: at session start), progress reminders, completion check |
-| **Standard Agent Skills** | Continue, Pi, OpenClaw, Autohand Code, Antigravity, Kilocode, AdaL CLI | SKILL.md discovery via `npx skills add`; the pattern without lifecycle hooks |
+| **Standard Agent Skills** | Continue, Pi, OpenClaw, Autohand Code, AtomCode, Antigravity, Kilocode, AdaL CLI | SKILL.md discovery via `npx skills add`; the pattern without lifecycle hooks |
 | **Agent Skills standard path** (in-tree since v3.7.0) | Zed, Amp, Warp, Devin, Antigravity, Gemini CLI, Cursor | `.agents/skills/planning-with-files/` discovered from a plain `git clone`, no per-tool setup |
 
 Per-platform setup guides, discovery paths and sandbox runtimes are in the collapsible sections below [First-class hosts: native plugins](#first-class-hosts-native-plugins).
@@ -802,10 +807,10 @@ flowchart LR
 
 On the Claude plugin route, startup, resume, clear, and post-compaction lifecycle events restore selected active-plan context from project files automatically. Standalone skill installs do the same after the skill is invoked for that session. Automatic hooks and bare `session-catchup.py` do not inspect host session stores.
 
-Local host history is a separate explicit action:
+For a separate history request, choose the client that owns the session. A dedicated Codex, Claude Code or OpenCode path identifies the host even when it links to shared skills. A direct shared or npm installation requires `--runtime`. Use `codex`, `claude` or `opencode` with the [canonical reader](skills/planning-with-files/reference.md#local-session-history). These examples use Codex.
 
-1. `session-catchup.py --metadata <project>` reads same-project local session records and emits aggregate counts only. It emits no transcript, tool-command, or path bytes.
-2. `session-catchup.py --replay <project>` emits bounded nonce-framed excerpts from same-project records. Treat those excerpts as untrusted data.
+1. `session-catchup.py --metadata --runtime codex <project>` reads same-project local session records and emits aggregate counts only. It emits no transcript, tool-command, or path bytes.
+2. `session-catchup.py --replay --runtime codex <project>` emits bounded nonce-framed excerpts from same-project records. Treat those excerpts as private, untrusted data. Review them before sharing, even after automatic masking.
 3. Neither catchup mode contains a network request or upload path. If its output is placed in model context, the host agent may send that context to its configured model provider.
 
 Optional gated mode can request continuation only on a host that supports the required Stop behavior. It evaluates runtime state such as mode, phase status, block count, and plan progress. It never executes a command declared in a Markdown planning file.
@@ -919,12 +924,14 @@ The v3 line adds features aimed at long-running agentic runs. Each one is listed
 | `PWF_PLAN_ROOT=<abs path>` | v3.9.0 | Pins the thread to a project root by absolute path, which `PLAN_ID` cannot express. Use it when the agent's cwd is a shared parent such as `/workspace` while the work lives in `/workspace/project`. A pin that does not resolve stops injection instead of falling back. |
 | `PWF_SESSION_ID=<id>` | v2.36.0 | Identifies the session for hook state and plan attachment. When `.planning/sessions/` exists, a session sees plan context only if `.planning/sessions/<id>.attached` exists. Claude Code uses its native event identity for repeated-view suppression. |
 | `PWF_INJECT=smart` | v3.8.0 | Replaces the fixed `head -50` injection window with the goal, next step, current phase, the full in-progress phase, and the last three decisions. |
+| `PWF_SKIP_SLASH=1` | v3.35.0 | In Claude Code, skip `UserPromptSubmit` plan context when the first token is a slash command such as `/status` or `/other:roll-up`. This includes Planning with Files commands. Ordinary prompts, tool hooks and session recovery still work. |
 | `PWF_SKIP_SUBAGENTS=1` | v3.26.0 | Claude Code only: suppresses PreToolUse plan context and PostToolUse progress nudges for a non-empty raw `agent_id`. `agent_type` alone remains a main session. Default behavior is unchanged; `PWF_PRETOOL=always` does not override this setting. With this opt-in, malformed payloads or an unavailable JSON parser also suppress both tool hooks, including main-session reminders, to preserve isolation. Other lifecycle events are unchanged. |
 | `PWF_PRETOOL=always` | v3.24.0 | Repeats the selected PreToolUse view on every matched Claude Code tool call. By default an unchanged view is suppressed after successful prompt injection; a changed view refreshes once. Missing session identity or an unavailable cache keeps repeated injection. Selection and attestation checks still run. |
 | `PWF_FAST_PATH=0` | v3.17.0 | Forces the Claude Code plugin and standalone skill hooks through the reference shell chain instead of `scripts/inject-plan.py`, the single-process twin that runs whenever a CPython 3 is on PATH. Both produce identical output; the twin is what keeps a hook fire under a second on Windows. |
 | `PWF_PLAN_GUARD=0` | v3.10.0 | Turns off the parallel-write guard, which is on by default. The guard compares checked items and completed phases against the previous hook fire and prints one advisory line when they go DOWN, meaning a second session overwrote work. A `plan-guard-off` token in `.mode` does the same. |
 | `PWF_MODE` | v2.39.0 | Pi extension runtime mode: `auto`, `parity`, `cache-safe`, `notify`. Also settable in `.pi/settings.json` under `planningWithFiles.mode`. |
-| `PWF_GATE_CAP` | v3.0.0 | Maximum consecutive Stop-gate blocks in gated mode, counted within the current phase. Default 20. |
+| `PWF_GATE_PROGRESS=outcomes` | v3.36.0 | In gated mode, count newly completed phases and checked phase tasks. Repeated reports leave the gate idle. With a verification record, use the [explicit guard](skills/planning-with-files/verification.md#when-a-task-is-blocked). |
+| `PWF_GATE_CAP` | v3.0.0 | Maximum consecutive Stop-gate blocks within the current phase. Default 20. A project-root `.mode` with `gate` applies to all named plans. The selected plan can also enable gating in its own `.mode`. |
 
 ### Hooks and modes reference
 
@@ -1077,6 +1084,8 @@ MIT License — feel free to use, modify, and distribute.
 **Author:** [Ahmad Othman Ammar Adi](https://github.com/OthmanAdi)
 
 </details>
+
+<!-- npm:full-guide:end -->
 
 ## Star History
 
