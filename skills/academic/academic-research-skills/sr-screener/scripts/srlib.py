@@ -478,7 +478,7 @@ def detect_format(text, path):
 
 
 def parse_ris(text):
-    recs, cur = [], None
+    recs, cur, last_tag = [], None, None
     for line in text.split("\n"):
         m = RIS_LINE.match(line)
         if m:
@@ -490,17 +490,18 @@ def parse_ris(text):
                 if not re.fullmatch(r"[A-Z]{3,6}", val):
                     val = "GEN"
                 cur = collections.OrderedDict()
+                last_tag = None
             elif tag == "ER":
                 if cur is not None:
                     recs.append(cur)
-                cur = None
+                cur, last_tag = None, None
                 continue
             if cur is not None:
                 cur.setdefault(tag, []).append(val)
-        elif line.strip() and cur:
-            tag = next(reversed(cur))
-            sep = " " if tag in JOIN_SPACE else "; "
-            cur[tag][-1] = (cur[tag][-1] + sep + line.strip()).strip()
+                last_tag = tag
+        elif line.strip() and cur and last_tag:
+            sep = " " if last_tag in JOIN_SPACE else "; "
+            cur[last_tag][-1] = (cur[last_tag][-1] + sep + line.strip()).strip()
     if cur:
         recs.append(cur)
     return recs
@@ -704,7 +705,7 @@ def parse_csv(text):
                     kws += [k.strip() for k in re.split(r";\s*", v) if k.strip()]
                 out["KW"] = kws
             elif tag == "PY":
-                m = re.search(r"(1[89]\d\d|20\d\d|2100)", vals[0])
+                m = re.search(r"(1[89]\d\d|20\d\d|2100)", "\n".join(vals))  # first column that holds a year
                 if m:
                     out["PY"] = [m.group(1)]
             else:
