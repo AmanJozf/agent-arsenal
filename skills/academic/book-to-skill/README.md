@@ -45,11 +45,13 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+<p align="center"><a href="#-sponsors"><strong>❤️ Partners &amp; sponsors:</strong></a> <em>your company here</em> · <a href="SPONSORS.md">Become a partner</a></p>
+
 <p align="center">
   <strong>Compile books and documentation into structured, on-demand agent skills.</strong>
 </p>
 
-> 💖 **Keep book-to-skill moving forward:** Maintained independently in personal time (1,247 tests passing, 26 skipped, on master `f5b0c05`; community PR reviews, security hardening, and releases like v2.0). If this project saves you engineering hours or tokens, **[sponsor its maintenance on GitHub →](https://github.com/sponsors/virgiliojr94)**
+> 💖 **Keep book-to-skill moving forward:** Maintained independently in personal time (1,200+ tests, run on CI on every push; community PR reviews, security hardening, and releases like v2.0). If this project saves you engineering hours or tokens, **[sponsor its maintenance on GitHub →](https://github.com/sponsors/virgiliojr94)**
 
 **How it works, in 3 steps:**
 
@@ -173,6 +175,27 @@ git clone https://github.com/virgiliojr94/book-to-skill.git ~/.claude/skills/boo
 
 ---
 
+## 🖥️ Visual interface (Book-to-Skill Studio)
+
+Prefer a browser to a terminal? **Book-to-Skill Studio** is an optional local web
+interface in [`ui/`](ui/README.md). Upload a book, review the chapters the
+extractor found, pick your agent (Claude Code, Codex or Gemini CLI) and a model,
+and follow the conversion live. It runs the same official flow as the CLI, and a
+skill joins the library only after it passes the format, security and fidelity
+checks.
+
+```bash
+cd ui
+docker compose up --build -d
+docker compose logs book-to-skill-ui | grep token   # open the printed http://127.0.0.1:8090/#token=... address
+```
+
+It runs on your machine (127.0.0.1) with your own agent login. A chat in a web
+app cannot start it for you; run it from a terminal. Details and the
+non-Docker option: [ui/README.md](ui/README.md).
+
+---
+
 ## ❓ FAQ
 
 Common questions — "why not just dump the PDF?", cost, privacy, non-book inputs, multi-file books.
@@ -252,7 +275,7 @@ book-to-skill/
 │   ├── scan_generated_skill.py # Prompt-injection & safety scanner for generated skills
 │   ├── validate_skill.py     # Checks generated SKILL.md across 6 host lenses
 │   └── ground_check.py       # Fidelity gate: claims land in their chapters + counts match lists (Step 9.5b)
-├── tests/                    # 1,247 pytest tests, passing at f5b0c05 (parsers, security, offline mock MCP E2E)
+├── tests/                    # 1,200+ pytest tests, run on CI on every push (parsers, security, offline mock MCP E2E)
 ├── docs/
 │   ├── performance.md        # Token counts (measured) vs estimates, discovery tax, cost
 │   └── architecture.md       # Pipeline + component map
@@ -288,7 +311,7 @@ When in doubt, follow the license or terms of the source document. This project 
 `book-to-skill` is free, MIT-licensed, and maintained independently on personal time. Keeping it reliable across 7 agent hosts takes steady engineering:
 
 - **Reviewing and verifying community PRs** one by one against real regressions
-- **Maintaining 1,247 automated tests** (passing at `f5b0c05`, 26 skipped) across Python 3.9–3.13, Linux/Windows, and parser fallbacks
+- **Maintaining 1,200+ automated tests** (run on CI on every push) across Python 3.9–3.13, Linux/Windows, and parser fallbacks
 - **Security hardening & new capabilities** (prompt-injection sanitization, DOCX/EPUB guards, and v2.0 MCP Search & Read)
 - **Multilingual chapter support & documentation**
 
@@ -296,10 +319,22 @@ If `book-to-skill` saves you engineering hours, study time, or model tokens — 
 
 > **💖 [Sponsor on GitHub → github.com/sponsors/virgiliojr94](https://github.com/sponsors/virgiliojr94)**
 
-- **Tiers:** Gold ($100+/mo) · Silver ($50–99/mo) · Bronze ($15–49/mo) · Backers ($5–14/mo or one-time)
+- **Tiers:** Gold ($250/mo) · Silver ($100/mo) · Bronze ($50/mo) · Generous Backer ($15/mo) · Backer ($5/mo) · Tip ($20 one-time), or a custom amount
 - **Recognition:** Sponsors are featured in [BACKERS.md](BACKERS.md) (Gold/Silver/Bronze links & logos, or anonymous on request).
 
 Thank you to our current backers ([Gui Santos](https://github.com/guiofsaints) and supporters) for helping keep open, privacy-first tooling alive. ✨
+
+### 🏢 Company sponsors
+
+<!-- Gold and Silver sponsors go here: logo (light/dark variants in docs/assets/sponsors/) + one factual sentence of up to 40 words. -->
+_No company sponsors yet. Your logo could be the first one here._
+
+`book-to-skill` is used by developers who work with coding agents (Claude Code, Codex, Copilot CLI, Amp, Hermes Agent, OpenCode, OpenClaw) and teams that turn their own documentation into agent skills. Company tiers, placements, audience numbers, and our sponsor policy are in **[SPONSORS.md](SPONSORS.md)**.
+
+- **Gold** ($250/mo): large logo at the top of the README. **Silver** ($100/mo): medium logo and a link from the docs. **Bronze** ($50/mo): name or small logo in this section. Details in [SPONSORS.md](SPONSORS.md#tiers).
+- **Sponsorship buys visibility, never influence:** it does not affect reviews, the roadmap, evaluation results, or default behavior. See the [sponsor policy](SPONSORS.md#sponsor-policy).
+
+> Want to sponsor book-to-skill as a company? [Contact us by email.](mailto:virgilio.junior94@gmail.com)
 
 ## License
 
