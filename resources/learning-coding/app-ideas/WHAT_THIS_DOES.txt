@@ -1,0 +1,5 @@
+Bookmarked coding study resource: florinpop17/app-ideas (MIT).
+
+Not an AI agent skill — saved under resources/learning-coding/ to study later while learning coding from scratch. Includes Beginner, Intermediate, and Advanced app briefs with objectives, user stories, bonus features, and starter resources.
+
+Source: https://github.com/florinpop17/app-ideas

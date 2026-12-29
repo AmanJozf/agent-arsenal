@@ -1,0 +1,5 @@
+Bookmarked coding study resource: The-Cool-Coders/Project-Ideas-And-Resources (MIT).
+
+Not an AI agent skill — saved under resources/learning-coding/ to study later while learning coding from scratch. Includes tiered project ideas (Beginner, Intermediate, Advanced) plus developer tools and learning roadmaps.
+
+Source: https://github.com/The-Cool-Coders/Project-Ideas-And-Resources

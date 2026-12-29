@@ -279,6 +279,7 @@ Click any category to expand it.
 ## Resources
 
 - [**MotionSites Showcase**](./resources/design-inspiration/motion-sites/) — Curated gallery of motion-driven websites with prompt blueprints and video backgrounds.
+- [**Learning Coding**](./resources/learning-coding/) — Bookmarked project-idea collections for learning coding from scratch: [App Ideas](./resources/learning-coding/app-ideas/) (`florinpop17/app-ideas`) and [Project Ideas and Resources](./resources/learning-coding/project-ideas-and-resources/) (`The-Cool-Coders/Project-Ideas-And-Resources`).
 
 ## License
 
