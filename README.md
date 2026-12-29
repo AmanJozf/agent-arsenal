@@ -73,9 +73,24 @@ curl -fsSL https://raw.githubusercontent.com/AmanJozf/agent-arsenal/main/skills/
 
 ---
 
+## Start Here
+
+Not sure where to look? Grab the best pick for what you're doing:
+
+| Goal | Start with |
+|---|---|
+| **Cleaner, smaller code diffs** | [**Ponytail**](./skills/coding/ponytail/) · [**Karpathy Skills**](./skills/coding/karpathy-skills/) |
+| **Lower token usage** | [**Caveman**](./skills/coding/caveman/) · [**Playwright CLI**](./skills/browser-automation/playwright-cli/) |
+| **Anti-slop UI & design** | [**Taste Skill**](./skills/design/taste-skill/) · [**Unslop**](./skills/design/unslop/) · [**Awesome Design MD**](./skills/design/awesome-design/) |
+| **Specs, planning & architecture** | [**Superpowers**](./skills/coding/superpowers/) · [**GSD**](./skills/coding/gsd/) · [**Archify**](./skills/presentations-diagrams/archify/) |
+| **Browser automation & scraping** | [**Playwright CLI**](./skills/browser-automation/playwright-cli/) · [**Firecrawl**](./skills/browser-automation/firecrawl/) |
+| **Research, thesis & writing** | [**Academic Research Skills**](./skills/academic/academic-research-skills/) · [**Consensus**](./skills/academic/consensus/) · [**Humanizer**](./skills/writing/humanizer/) |
+
+---
+
 ## Full Catalog
 
-Click any category to expand it.
+74 suites across **19 categories** — click any section to expand (the 6 single-suite categories are grouped under **14. More Categories**).
 
 <details>
 <summary><strong>1. Coding & Engineering</strong> — 15 suites</summary>
@@ -278,8 +293,13 @@ Click any category to expand it.
 
 ## Resources
 
-- [**MotionSites Showcase**](./resources/design-inspiration/motion-sites/) — Curated gallery of motion-driven websites with prompt blueprints and video backgrounds.
-- [**Learning Coding**](./resources/learning-coding/) — Bookmarked project-idea collections for learning coding from scratch: [App Ideas](./resources/learning-coding/app-ideas/) (`florinpop17/app-ideas`) and [Project Ideas and Resources](./resources/learning-coding/project-ideas-and-resources/) (`The-Cool-Coders/Project-Ideas-And-Resources`).
+Curated reference vaults and personal study bookmarks (not AI agent skills).
+
+| Resource | What it's for | Source |
+|---|---|---|
+| [**MotionSites Showcase**](./resources/design-inspiration/motion-sites/) | Curated gallery of motion-driven websites with prompt blueprints and video backgrounds. | Built-in |
+| [**App Ideas**](./resources/learning-coding/app-ideas/) | Tiered project briefs (Beginner → Advanced) with objectives, user stories, and bonus features. | [florinpop17/app-ideas](https://github.com/florinpop17/app-ideas) |
+| [**Project Ideas and Resources**](./resources/learning-coding/project-ideas-and-resources/) | Tiered coding project ideas paired with dev tools and learning roadmaps. | [The-Cool-Coders/Project-Ideas-And-Resources](https://github.com/The-Cool-Coders/Project-Ideas-And-Resources) |
 
 ## License
 
